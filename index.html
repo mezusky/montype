@@ -8,10 +8,10 @@
 <link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png">
 <meta property="og:type" content="website"><meta property="og:url" content="https://mezusky.github.io/montype/"><meta property="og:title" content="Mon type. L'amour est aveugle. Visiblement, pas toi."><meta property="og:description" content="Choisis tes critères, regarde l'amphi se vider, et découvre combien de personnes correspondent vraiment en France."><meta property="og:image" content="https://mezusky.github.io/montype/partage.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Quiz de dating humoristique en français : dix-neuf questions en cinq chapitres sur la personne idéale (âge, taille, silhouette, salaire, diplôme, tabac, type, religion, signe astro) pendant qu'une foule de silhouettes se vide. Verdict à la fin : le pourcentage et le nombre estimé de personnes en France, une carte à partager et une vanne par critère. Dégradé rose orangé et fond pêche. Aussi appelé calculateur de critères ou delusion calculator français.">
-<script src="config.js?v=2"></script>
-<script src="bonshommes.js?v=2"></script>
-<script src="gags.js?v=2"></script>
-<script src="duo.js?v=2"></script>
+<script src="config.js?v=3"></script>
+<script src="bonshommes.js?v=3"></script>
+<script src="gags.js?v=3"></script>
+<script src="duo.js?v=3"></script>
 <style>
 @font-face{font-family:Gabarito;src:url(gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
 :root{color-scheme:light dark;--g1:light-dark(#ff7184,#b83a55);--g2:light-dark(#ffa152,#c2652a);--on:light-dark(#411329,#fff);--bg:light-dark(#fff0e6,#260b16);--ink:light-dark(#411329,#ffe9e2);--opt:light-dark(#fff,#431a2a);--edge:light-dark(#ba6171,#b56c80);--sel:light-dark(#ffd6df,#6d2140);--mark:light-dark(#ae164a,#ff9db4);--go:#d92b4b;--line:light-dark(#f0c8bb,#5a2a3a);--hot:light-dark(#b8193f,#ff9a8f)}
@@ -92,6 +92,8 @@ input[type=range]::-moz-range-track{background:none}
 #deal button:hover{text-decoration:none;background:var(--sel)}
 #deal b{color:var(--hot);flex:none}
 #sent{text-align:center;font-size:15px;margin:14px 0 0}
+.enc{background:var(--sel);border-radius:24px;padding:20px 22px;margin:26px 0 0}#res .enc h2{margin:0 0 6px;font-size:clamp(24px,5vw,32px)}.enc p{margin:0 0 14px}.enc small{font-size:15px;display:block}#dates{font-size:19px;font-weight:700;line-height:1.35;margin-bottom:8px}
+#moi{margin-bottom:26px}#moin{margin:0;font-weight:700;color:var(--hot)}#res #moiq{margin:4px 0 16px;outline:0}#moi .res{font-size:21px;font-weight:700;line-height:1.3;margin:0 0 14px}
 .form{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:center;align-items:center;margin:14px 0 4px}
 .seg{display:flex;background:var(--opt);border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--edge)}.seg button{font-size:16px;padding:10px 18px}.seg button[aria-pressed=true]{background:var(--sel);box-shadow:inset 0 0 0 3px var(--mark)}
 .form label{display:flex;gap:10px;align-items:center;min-height:48px;font-weight:700;cursor:pointer}.form input{width:24px;height:24px;accent-color:var(--mark)}
@@ -108,13 +110,16 @@ input[type=range]::-moz-range-track{background:none}
 </style>
 <section id="res" hidden>
 <p id="duel" hidden></p>
+<div id="moi" hidden><p id="moin"></p><h2 id="moiq" tabindex="-1"></h2><div class="pick" id="moib"></div></div>
 <div id="lache" hidden><h2>Tu lâches quoi ?</h2><div id="deal"></div></div>
 <p id="said" role="status"></p>
 <img id="card" alt="" tabindex="-1">
-<div class="form"><div class="seg" role="group" aria-label="Format de la carte"><button data-f="post">Publication</button><button data-f="story">Story</button></div><label><input type="checkbox" id="cache"> Cacher mes critères</label></div>
-<div class="acts"><button id="share" class="go">Partager ma carte</button><button id="defier" class="sec">Défier un pote</button><button id="effort" class="sec">OK, je fais un effort</button><button id="save" class="sec">Télécharger</button></div>
+<div class="form"><div class="seg" role="group" aria-label="Quelle carte" id="quelle" hidden><button data-c="0">Mon verdict</button><button data-c="1">Et moi ?</button></div><div class="seg" role="group" aria-label="Format de la carte" id="formats"><button data-f="post">Publication</button><button data-f="story">Story</button></div><label><input type="checkbox" id="cache"> Cacher mes critères</label></div>
+<div class="acts"><button id="share" class="go">Partager ma carte</button><button id="defier" class="sec">Défier un pote</button><button id="effort" class="sec">OK, je fais un effort</button><button id="revoir" class="sec">Revoir la fin</button><button id="save" class="sec">Télécharger</button></div>
 <p id="partage" role="status"></p>
 <p id="sent" role="status" hidden></p>
+<div class="enc" id="encmoi"><h2>Et toi, tu passes ?</h2><p>Tes propres critères, mais posés à toi. Sois honnête, personne ne regarde. Rien n'est envoyé.</p><button id="test" class="go">Passer mon propre test</button></div>
+<div class="enc"><h2>Combien de rencards ?</h2><p id="dates"></p><small>En moyenne, à un rencard par semaine avec des gens de cet âge pris au hasard. L'amour, lui, ne lit pas les statistiques.</small></div>
 <h2>Ton dossier, critère par critère</h2>
 <p style="margin:0">Du plus coupable au plus innocent.</p>
 <div id="rows"></div>
@@ -345,7 +350,7 @@ const dit=t=>{const [m,f]=/^[^\[]*\|/.test(t)?t.split('|'):[t,t];return g(S.sex?
 const parle=quoi=>{
   tais();const end=S.k=='end',la=!!GAGS.ou()?.b,k=dernier;
   const L=DUO[quoi&&la?quoi:end?(la?'fin':'fin_parti'):!la?'parti':S.k=='age'&&!k?'age':[S[k]==2&&k+'2',k,'divers'].find(q=>q&&DUO[q])];
-  const [rep,chute]=L[dn++%L.length];
+  const [rep,chute]=L[(end&&!quoi?S.J:dn++)%L.length];
   bulle('a',S.sex?'Toujours là, Charline ?':'Toujours là, Bob ?',1500);
   dt1=setTimeout(()=>{bulle(la?'b':'a',dit(rep),3300);dt1=setTimeout(()=>bulle('a',dit(chute),4200),3000)},1200);
 };
@@ -357,7 +362,18 @@ const FF='Gabarito,system-ui,sans-serif';
 const lines=(x,t,w)=>{const out=[];let l='';for(const m of t.split(' ')){const n=l?l+' '+m:m;if(x.measureText(n).width>w&&l&&!/^[?!:;»%€]/.test(m)){out.push(l);l=m}else l=n}out.push(l);return out};
 const write=(x,t,px,y,w,size,weight,color,lh,max)=>{let L;for(;;size-=2){x.font=`${weight} ${size}px ${FF}`;L=lines(x,t,w);if(L.length<=max||size<24)break}x.fillStyle=color;L.forEach((l,i)=>x.fillText(l,px,y+size*.8+i*size*lh));return y+L.length*size*lh};
 const ranked=()=>{const now=calc(S).n;return [...ALL.map(a=>a[0]).filter(k=>OFF[k]&&used(k)).map(k=>({k,n:calc({...S,...OFF[k]}).n})).sort((a,b)=>b.n-a.n).map(r=>({...r,now})),{k:'age'},...(S.solo?[]:[{k:'solo'}])]};
-const verdict=()=>{const r=calc(S),t=tier(r.p);return {r,rank:t[1],joke:say(t[2],S.J)}};
+/* Verdicts secrets : du plus précis au plus simple. Jamais liés au type, à la religion ou au poids */
+const SECRETS=[
+['Le dernier survivant',"Félicitations, tu viens de privatiser le célibat.",()=>steps().every(([k])=>!OFF[k]||['typ','rel','body'].includes(k)||used(k))],
+['Le sur-mesure',"À ce niveau-là, contacte directement le fabricant.",()=>S.a1-S.a0<=3&&S.h1-S.h0<=8&&S.eye.length==1],
+['Le douanier',"Même à l'aéroport, on pose moins de questions.",()=>S.smoke==1&&S.drink==3&&S.ink==2&&S.kid==1],
+['Le paradoxe',"Tout le monde mérite sa chance. Sauf onze douzièmes de la planète.",()=>S.astro.length==1&&nbCrit()==1],
+['Le recruteur',"Il manque juste les trois dernières fiches de paie.",()=>S.dip>=2&&PAY[S.pay]>=3000&&S.nest==1],
+['Le directeur artistique',"Tu veux aussi choisir la police de son prénom ?",()=>used('size')&&S.eye.length==1&&S.tint.length==1],
+['Le comité olympique',"Tu prépares un mariage ou les Jeux de 2032 ?",()=>S.sport==2&&S.smoke==1&&S.drink==3],
+['Le milliardaire mystique',"Tu veux que les planètes et les virements soient alignés.",()=>PAY[S.pay]>=5000&&S.astro.length>0&&S.astro.length<4]];
+const secret=()=>SECRETS.find(q=>q[2]());
+const verdict=()=>{const r=calc(S),t=tier(r.p),q=secret();return {r,rank:q?q[0]:t[1],joke:q?q[1]:say(t[2],S.J),secret:!!q}};
 const SITE='https://mezusky.github.io/montype/';
 /* À quoi ressemble ce nombre de gens, en vrai */
 const image=n=>n<1?"Même l'ascenseur est vide.":n<=8?'Ça tient dans un ascenseur.':n<=60?'Ça tient dans un bus.':n<=500?'Ça tient dans un TGV.':n<=2000?'Ça tient dans une salle des fêtes. Une grande.':n<=20000?'Ça tient dans une salle de concert.':n<=80000?'Ça tient dans le Stade de France.':`De quoi remplir ${nf(round(n/80000))} Stade${n>=120000?'s':''} de France.`;
@@ -365,15 +381,16 @@ let format=matchMedia('(pointer:coarse)').matches?'story':'post',cache=false,fic
 /* e : place à répartir, nb : critères affichés. Un premier passage mesure, le second remplit */
 const dessine=fmt=>{let nb=3;dessine1(fmt,0,3);if(dessine.marge<30){nb=2;dessine1(fmt,0,2)}return dessine1(fmt,Math.max(0,dessine.marge-34),nb)};
 const dessine1=(fmt,e,nb)=>{const E=Math.min(e,240);
-  const {r,rank,joke}=verdict(),st=fmt=='story',H=st?1920:1350,c=document.createElement('canvas'),x=c.getContext('2d');c.width=1080;c.height=H;
+  const {r,rank,joke,secret:sec}=verdict(),st=fmt=='story',H=st?1920:1350,c=document.createElement('canvas'),x=c.getContext('2d');c.width=1080;c.height=H;
   const G=x.createLinearGradient(0,0,1080,H*.45);G.addColorStop(0,'#ff7184');G.addColorStop(1,'#ffa152');x.fillStyle=G;x.fillRect(0,0,1080,H);
   let y=42;if(st){y=write(x,'Mon type',64,196,952,96,900,'#411329',1,1)+26}
   const B=st?232:150;x.save();x.translate(0,y);BON.bande(x,1080,B,r.p);x.restore();y+=B+(st?34:22);
   y=write(x,pct(r.p),60,y,960,st?176:160,900,'#411329',1,1)+(st?14:6);
   y=write(x,`des ${who()} ${ages()}, soit ${env(r.n)} en France`,64,y,952,38,700,'#411329',1.2,1);
   y=write(x,image(r.n)+(S.eff?` Et encore, après ${S.eff} effort${S.eff>1?'s':''}.`:''),64,y+2,952,34,700,'#6d1f38',1.2,1)+24;
-  const bas=H-(st?300:88);x.fillStyle='#fff8f3';x.beginPath();x.roundRect(36,y,1008,bas-y,44);x.fill();
-  y=write(x,rank,84,y+34+E*.12,912,62,900,'#b8193f',1.05,1)+18+E*.12;
+  const y0=y,bas=H-(st?300:88);x.fillStyle='#fff8f3';x.beginPath();x.roundRect(36,y,1008,bas-y,44);x.fill();
+  y=write(x,rank,84,y+34+E*.12,sec?640:912,62,900,'#b8193f',1.05,1)+18+E*.12;
+  if(sec){x.fillStyle='#b8193f';x.beginPath();x.roundRect(740,y0+26,260,46,23);x.fill();x.textAlign='center';write(x,'Verdict secret',870,y0+34,230,28,700,'#fff',1,1);x.textAlign='left'}
   /* Bob ou Charline balance la vanne */
   x.font=`700 46px ${FF}`;const n=Math.min(3,lines(x,joke,640).length),h=Math.max(150,n*54+56);
   x.fillStyle='#ffd6df';x.beginPath();x.roundRect(270,y,734,h,34);x.fill();x.beginPath();x.moveTo(282,y+66);x.lineTo(244,y+92);x.lineTo(282,y+112);x.closePath();x.fill();
@@ -393,13 +410,32 @@ const dessine1=(fmt,e,nb)=>{const E=Math.min(e,240);
   else write(x,'mezusky.github.io/montype',540,bas+22,952,40,900,'#411329',1,1);
   return c;
 };
+/* La carte « et moi ? » : seulement le score, jamais le détail des réponses */
+let bilan=null,surMoi=false;
+const dessineMoi=fmt=>{
+  const r=calc(S),st=fmt=='story',H=st?1920:1350,c=document.createElement('canvas'),x=c.getContext('2d');c.width=1080;c.height=H;const D=st?170:0;
+  const G=x.createLinearGradient(0,0,1080,H*.45);G.addColorStop(0,'#ff7184');G.addColorStop(1,'#ffa152');x.fillStyle=G;x.fillRect(0,0,1080,H);x.textBaseline='alphabetic';
+  let y=write(x,'Mes exigences',64,56+D,952,64,900,'#6d1f38',1,1)+8;
+  y=write(x,pct(r.n<1?0:r.p),60,y,960,st?190:170,900,'#411329',1,1)+8;
+  y=write(x,`des ${who()} ${ages()} correspondent.`,64,y,952,40,700,'#411329',1.2,1)+(st?56:30);
+  const bas=H-(st?300:88),h=bas-y,ok=bilan.oui==bilan.sur;x.fillStyle='#fff8f3';x.beginPath();x.roundRect(36,y,1008,h,44);x.fill();
+  let z=write(x,'Et moi ?',84,y+40,912,64,900,'#b8193f',1,1)+16;
+  x.save();x.translate(540,z+106);x.rotate(-.05);x.textAlign='center';const m=ok?'JE PASSE.':'JE PASSE PAS.';x.font=`900 118px ${FF}`;const w=Math.min(900,x.measureText(m).width);x.strokeStyle=ok?'#2f8f5f':'#d92b4b';x.lineWidth=12;x.beginPath();x.roundRect(-w/2-34,-88,w+68,170,26);x.stroke();x.fillStyle=x.strokeStyle;x.fillText(m,0,40,900);x.restore();
+  z=z+232;x.textAlign='center';z=write(x,`${bilan.oui} sur ${bilan.sur} de mes propres critères`,540,z,912,44,700,'#411329',1.2,1)+30;x.textAlign='left';
+  x.font=`700 46px ${FF}`;const n=Math.min(3,lines(x,bilan.mot,640).length),q=Math.max(150,n*54+56),R=bas-z,P=Math.min(R-40,360),t=z+(R-P)/2-14;
+  x.fillStyle='#ffd6df';x.beginPath();x.roundRect(290,t+20,714,q,34);x.fill();x.beginPath();x.moveTo(302,t+86);x.lineTo(258,t+112);x.lineTo(302,t+132);x.closePath();x.fill();write(x,bilan.mot,330,t+20+(q-n*53)/2,640,46,700,'#411329',1.16,3);
+  BON.bon(x,160,t+P,P*.84,{...GAGS.perso(!S.sex),f:ok?'choc':'rire',g:[1,0]});dessineMoi.marge=Math.min(R-P,bas-(t+20+q));
+  x.textAlign='center';if(st){write(x,'Et toi, tu passes ?',540,bas+28,952,50,900,'#411329',1,1);x.fillStyle='#411329';x.beginPath();x.roundRect(190,bas+92,700,74,37);x.fill();write(x,'mezusky.github.io/montype',540,bas+107,660,40,700,'#fff',1,1)}else write(x,'mezusky.github.io/montype',540,bas+22,952,40,900,'#411329',1,1);
+  return c;
+};
 const drawCard=()=>{
-  const {r,rank,joke}=verdict(),c=dessine(format),nom=`mon-type-${format}.png`;fichier=null;
+  const {r,rank,joke}=verdict(),moi=surMoi&&bilan,c=moi?dessineMoi(format):dessine(format),nom=`mon-type-${moi?'et-moi-':''}${format}.png`;fichier=null;
+  $('quelle').hidden=!bilan;$('quelle').querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',(o.dataset.c=='1')==!!moi));$('cache').parentNode.hidden=!!moi;
   $('card').src=c.toDataURL('image/png');$('card').className=format;
-  $('card').alt=`${pct(r.p)} des ${who()} ${ages()}, soit ${env(r.n)} en France. ${rank} ${joke}`;
+  $('card').alt=moi?`Mes exigences : ${pct(r.p)}. Et moi ? ${bilan.oui} sur ${bilan.sur}. ${bilan.mot}`:`${pct(r.p)} des ${who()} ${ages()}, soit ${env(r.n)} en France. ${rank} ${joke}`;
   c.toBlob(q=>{fichier=new File([q],nom,{type:'image/png'});
     const ok=navigator.canShare?.({files:[fichier]});$('share').textContent=ok?'Partager ma carte':'Télécharger ma carte';$('save').hidden=!ok},'image/png');
-  document.querySelectorAll('.seg button').forEach(o=>o.setAttribute('aria-pressed',o.dataset.f==format));
+  $('formats').querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o.dataset.f==format));
 };
 /* Le défi : le lien contient seulement un pourcentage arrondi, après le #, donc jamais envoyé à un serveur */
 const lireDefi=()=>{const m=/^#defi=(\d{1,3}(?:\.\d{1,14})?)$/.exec(location.hash),v=m?+m[1]:NaN;return v>=0&&v<=100?v/100:null};
@@ -409,11 +445,40 @@ const duel=()=>{
   const [g,m]=p<defi?[p,defi]:[defi,p],f=g?m/g:0,fois=f>=1.15?` ${nf(f<10?Math.round(f*10)/10:round(f))} fois`:'';
   d.textContent=`Ton pote : ${a}. Toi : ${q}. `+(f&&f<1.15||p==defi?"Égalité. Vous êtes invivables pareil, sortez ensemble.":p<defi?`${fois?`T'es${fois} plus difficile.`:"C'est toi le plus difficile."} Champagne, tu le boiras seul.`:`${fois?`Ton pote est${fois} plus difficile.`:"C'est ton pote le plus difficile."} T'as gagné le droit de te moquer.`);
 };
+/* Combien de rencards : 1/p rencontres en moyenne, une par semaine */
+const rencards=()=>{
+  const r=calc(S);if(r.n<1)return "Jamais. T'auras beau dîner tous les soirs, y a personne au bout.";const s=1/r.p,a=s/52;
+  const d=s<1.5?'Une semaine':s<9?`${Math.round(s)} semaines`:a<2?`${Math.round(s/4.345)} mois`:a<1e6?`${nf(round(a))} ans`:`${nf(round(a/1e6))} million${a>=2e6?'s':''} d'années`;
+  return d+'. '+(s<9?'Libère ton jeudi.':a<1?'Prévois un budget resto.':a<8?"T'auras le temps de changer trois fois de téléphone.":a<60?'Rendez-vous en maison de retraite.':a<300?'Il fallait commencer sous Napoléon.':a<1500?'Il fallait commencer au Moyen Âge.':a<6000?'Il fallait commencer avec les pyramides.':a<1e5?'Il fallait commencer chez les mammouths.':'Il fallait commencer avec les dinosaures.');
+};
+/* Et toi, tu passes ? Les mêmes critères, posés au joueur. Sans type, religion ni silhouette. Tout reste ici */
+const mesQ=()=>{
+  const bas=a=>a.map(q=>q.toLowerCase()).join(' ou '),Q={
+  age:()=>S.a0==S.a1?`T'as pile ${S.a0} ans ?`:`T'as entre ${S.a0} et ${S.a1} ans ?`,solo:()=>"T'es libre, toi, au moins ?",kid:()=>S.kid==1?"T'as zéro enfant ?":"T'as déjà des enfants ?",
+  size:()=>`Tu fais ${sizeTxt()} ? Sans les chaussures.`,eye:()=>`T'as les yeux ${bas(S.eye.map(i=>EYES[i]))} ?`,hair:()=>S.hair==1?"T'as encore tous tes cheveux ?":'Toi aussi, ça se dégarnit ?',tint:()=>`T'as les cheveux ${bas(S.tint.map(i=>TINTS[i]))} ? Au naturel.`,
+  sport:()=>`Tu fais du sport ${PICKS.sport[S.sport].toLowerCase()} ? L'abonnement seul, ça compte pas.`,dip:()=>`T'as ${PICKS.dip[S.dip].replace('Le','le').replace('Bac','bac')} ?`,pay:()=>`Tu gagnes ${payTxt()}${PAY[S.pay]<83333?' par mois':''} ?`,nest:()=>"T'as quitté tes parents, toi ?",
+  smoke:()=>S.smoke==1?'Tu fumes jamais ? Même en soirée ?':'Tu fumes ?',drink:()=>['','Tu bois toutes les semaines ?','Tu bois peu ou pas ? Vraiment ?','Tu bois zéro alcool ?'][S.drink],ink:()=>S.ink==1?"T'as des tatouages ?":"T'as zéro tatouage ?",astro:()=>`T'es ${S.astro.map(i=>SIGNS[i]).join(' ou ')} ?`};
+  return ranked().map(q=>q.k).filter(k=>k!='age'&&Q[k]&&used(k)).slice(0,6).concat('age').map(k=>Q[k]());
+};
+const haut=()=>scrollTo(0,0);
+const MOTS=[[0,"Même toi, tu te bloques."],[.2,"T'as rédigé une offre à laquelle tu ne peux pas postuler."],[.3,"Ton miroir vient de déposer une réclamation."],[.4,"T'as des exigences de luxe et un dossier incomplet."],[.5,"Tu pourrais au moins faire la moitié du chemin."],[.65,"Tu commences à devenir fréquentable. Selon toi-même."],[.8,"Encore un effort et tu pourras t'adresser la parole."],[.999,"Même toi, tu rates le casting d'un cheveu."],[1,"Bonne nouvelle, t'as trouvé quelqu'un. C'est toi."]];
+const passe=()=>{
+  GAGS.stop();tais();const Q=mesQ();let i=0,oui=0,sur=0;$('lache').hidden=true;$('said').textContent='';$('moi').hidden=false;haut();
+  const suite=v=>{if(v!==null){sur++;oui+=v}i++;i<Q.length?pose():bilanFin()};
+  const pose=()=>{$('moin').textContent=`Ton propre test, ${i+1} sur ${Q.length}`;$('moiq').textContent=Q[i].replace(/ \?/g,'\u00a0?');$('moib').innerHTML='<button>Oui</button><button>Non</button><button>Ça me concerne pas</button>';[...$('moib').children].forEach((o,n)=>o.onclick=()=>suite([1,0,null][n]));$('moiq').focus({preventScroll:true})};
+  const bilanFin=()=>{
+    const s=sur?oui/sur:0;if(!sur){$('moin').textContent='Ton propre test';$('moiq').textContent="Rien ne te concerne. Pratique.";$('moib').innerHTML='';return}
+    bilan={oui,sur,mot:MOTS.find(q=>s<=q[0])[1]};surMoi=true;drawCard();
+    $('moin').textContent=`${oui} sur ${sur} de tes propres critères`;$('moiq').textContent=oui==sur?'Tu passes.':"T'es pas sur ta propre liste.";$('moib').innerHTML='<p class="res"></p>';$('moib').firstChild.textContent=bilan.mot+(oui==sur?'':" Un seul critère raté, et tu dégages. C'est ta règle.");
+    haut();
+    GAGS.play(oui==sur?'miroir':'recale',{score:s},0,300);
+  };pose();
+};
 const result=()=>{
   drawCard();document.fonts?.load(`900 60px Gabarito`).then(()=>Promise.all([500,700].map(w=>document.fonts.load(`${w} 40px Gabarito`)))).then(()=>S.k=='end'&&drawCard()).catch(()=>{});
   $('rows').innerHTML=ranked().map(({k,n,now},i)=>{const [lab,val,j]=dossier[k](),m=n/now;
     return `<div class="row ${!i&&OFF[k]&&n?'top':''}"><p><b>${lab} : ${val}</b></p><p class="j">${say(j,S.J)}</p>${n===undefined?'':`<small>Sans ça, il en resterait ${env(n)}${now>=10&&m>=1.5?`, soit ${nf(m<10?Math.round(m*10)/10:round(m))} fois plus`:''}.</small>`}</div>`}).join('');
-  duel();
+  duel();$('dates').textContent=rencards();$('encmoi').hidden=!mesQ().length;
 };
 
 const deals=()=>{
@@ -428,7 +493,7 @@ const deals=()=>{
 const effort=()=>{
   const D=deals();$('lache').hidden=false;
   $('deal').innerHTML=D.length?D.map((d,i)=>`<button data-i="${i}"><span>${d.t}</span><b>+ ${cnt(d.g)}</b></button>`).join(''):"<p>Plus rien à lâcher. Le reste, c'est sur toi qu'il faut bosser.</p>";
-  $('deal').querySelectorAll('button').forEach(b=>b.onclick=()=>{const d=D[+b.dataset.i];const AV={...S};Object.assign(S,d.c);countDrop(d.k);S.eff=(S.eff||0)+1;const av=calc(AV).p;result();live();effort();$('said').textContent=`${cnt(d.g).replace(/^m/,'M')}${/^m/.test(cnt(d.g))?'':' personnes'} de plus. Avant : ${pct(av)}. Maintenant : ${pct(calc(S).p)}. ${d.j}`;GAGS.stop();tais();scrollTo({top:0,behavior:still.matches?'auto':'smooth'});dt1=setTimeout(()=>parle('effort'),1500)});
+  $('deal').querySelectorAll('button').forEach(b=>b.onclick=()=>{const d=D[+b.dataset.i];const AV={...S};Object.assign(S,d.c);countDrop(d.k);S.eff=(S.eff||0)+1;const av=calc(AV).p;result();live();effort();$('said').textContent=`${cnt(d.g).replace(/^m/,'M')}${/^m/.test(cnt(d.g))?'':' personnes'} de plus. Avant : ${pct(av)}. Maintenant : ${pct(calc(S).p)}. ${d.j}`;GAGS.stop();tais();haut();dt1=setTimeout(()=>parle('effort'),1500)});
 };
 
 /* ---------- Stats : uniquement des compteurs, jamais une fiche ---------- */
@@ -459,7 +524,8 @@ const GAG={
 /* On laisse d'abord les gens quitter l'amphi, puis le gag se joue */
 const gag=(k,apres)=>{const a=!joues.has(k)&&GAG[k]?.();if(a){joues.add(k);tais();GAGS.play(a[0],a[1],apres,650)}return !!a};
 const fuite=()=>GAGS.duo(nbCrit(),S.k=='end',!!S.sex);
-const fin=()=>{const r=calc(S);GAGS.play(r.n<1?'fin_valise':r.p<.001?'fin_recul':r.p<.03?'fin_survivants':r.p<.25?'fin_trio':'fin_foule',{},()=>{if(S.k=='end'){clearTimeout(dt1);dt1=setTimeout(()=>parle(),900)}},1500)};
+let rare=null;const tire=()=>rare=Math.random()<.14?['rare_lettre','rare_valise','rare_mur'][Math.floor(Math.random()*3)]:null;
+const fin=re=>{const r=calc(S),der=()=>{if(S.k=='end'&&$('moi').hidden){clearTimeout(dt1);dt1=setTimeout(()=>parle(),900)}};tais();GAGS.play(r.n<1?'fin_valise':r.p<.001?'fin_recul':r.p<.03?'fin_survivants':r.p<.25?'fin_trio':'fin_foule',{},()=>rare=='rare_mur'&&mesQ().length&&!S.eff?GAGS.play(rare,{elle:!!S.sex}):der(),re?200:1500)};
 
 /* ---------- Écrans ---------- */
 const live=()=>{
@@ -507,17 +573,21 @@ const draw=()=>{
   }
   live();
 };
-const go=k=>{S.k=k;tais();GAGS.stop();if(k=='end'){S.J=Math.floor(Math.random()*840);S.eff=0;$('lache').hidden=true;$('said').textContent='';$('partage').textContent=''}draw();if(k=='end')fin();scrollTo(0,0);$(k=='end'?'card':'q').focus({preventScroll:true})};
+const go=k=>{S.k=k;tais();GAGS.stop();if(k=='end'){S.J=Math.floor(Math.random()*840);S.eff=0;$('lache').hidden=true;$('moi').hidden=true;bilan=null;surMoi=false;$('said').textContent='';$('partage').textContent=''}draw();if(k=='end')fin();scrollTo(0,0);$(k=='end'?'card':'q').focus({preventScroll:true})};
 const step=d=>{const L=steps(),i=L.findIndex(x=>x[0]==S.k);if(d>0&&!S.seen.includes(S.k))S.seen.push(S.k);const q=S.k;if(OFF[q]&&used(q)&&d>0)dernier=q;go(L[i+d]?.[0]||'end');
   if(d<0||S.k=='end')return;const n=S.k,cause=()=>{if(S.k==n)dt1=setTimeout(()=>parle(),500)},tour=n=='age'||L[i+1][3]!=L[i][3];
+  if(n=='dip'&&rare&&rare!='rare_mur'){const a=()=>S.k==n&&GAGS.play(rare,{elle:!!S.sex},0,300);if(!gag(q,a))dt1=setTimeout(a,900);return}
   if(!gag(q,tour?cause:0)&&tour)dt1=setTimeout(()=>parle(),1200)};
 $('next').onclick=()=>step(1);
 $('back').onclick=()=>step(-1);
 $('skip').onclick=()=>{const L=steps(),c=L.find(x=>x[0]==S.k)[3];L.forEach(x=>{if(x[3]==c&&!S.seen.includes(x[0]))S.seen.push(x[0])});go(L.find(x=>x[3]==c+1)?.[0]||'end')};
-$('effort').onclick=()=>{GAGS.stop();tais();effort();scrollTo({top:0,behavior:still.matches?'auto':'smooth'})};
+$('effort').onclick=()=>{GAGS.stop();tais();$('moi').hidden=true;bilan=null;surMoi=false;drawCard();effort();haut()};
 $('fast').onclick=()=>go('end');
-$('reset').onclick=()=>{joues=new Set();dernier='';dn=0;S={...FRESH(),ok:S.ok};go('sex')};
-document.querySelectorAll('.seg button').forEach(o=>o.onclick=()=>{format=o.dataset.f;drawCard()});
+$('reset').onclick=()=>{joues=new Set();dernier='';dn=0;tire();S={...FRESH(),ok:S.ok};go('sex')};
+$('formats').querySelectorAll('button').forEach(o=>o.onclick=()=>{format=o.dataset.f;drawCard()});
+$('quelle').querySelectorAll('button').forEach(o=>o.onclick=()=>{surMoi=o.dataset.c=='1';drawCard()});
+$('revoir').onclick=()=>{haut();fin(1)};
+$('test').onclick=passe;
 $('cache').onchange=e=>{cache=e.target.checked;drawCard()};
 const mot=t=>$('partage').textContent=t;
 const telecharge=()=>{if(!fichier)return;const a=document.createElement('a');a.href=URL.createObjectURL(fichier);a.download=fichier.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);mot("Carte téléchargée. Plus qu'à la poster.")};
@@ -532,6 +602,7 @@ $('defier').onclick=async()=>{
   try{await navigator.clipboard.writeText(t+' '+url);mot('Défi copié. Colle-le à ton pote.')}catch{mot(url)}
 };
 addEventListener('hashchange',()=>{defi=lireDefi();draw()});
+tire();
 const start=d=>{if(d?.S?.k)S={...FRESH(),...d.S};if(S.k=='ori')S.k='typ';draw()};
 window.claude?.hot?.snapshot(()=>({S}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);

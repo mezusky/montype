@@ -18,6 +18,9 @@ const billet=(X,Y,r,k=1,aile=-1)=>place(X,Y,r,k,()=>{
   x.beginPath();x.roundRect(-10,-5.5,20,11,1.5);trait(P,2.2);x.fillStyle='#7fd3a4';x.fill();x.beginPath();x.rect(-7.8,-3.5,15.6,7);trait('#2c7a55',.8);rond(0,0,3.2,'#dff7e8');x.fillStyle='#1d5c3f';x.font='900 5.6px Gabarito,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('€',0,.4)});
 const texte=(m,X,Y,t,c=P)=>{x.fillStyle=c;x.font=`900 ${t}px Gabarito,system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(m,X,Y)};
 /* Les douze signes, en déguisement. Repère : pieds en 0,0, tête en 0,-.8, hauteur 1 */
+/* Bulle dessinée dans la scène */
+const dire=(m,X,Y,t,a,b)=>{if(!entre(t,a,b))return;const k=e(t,a,a+.012),T=7.6;x.font=`700 ${T}px Gabarito,system-ui,sans-serif`;const L=[];let l='';for(const q of m.split(' ')){const n=l?l+' '+q:q;if(x.measureText(n).width>76&&l&&!/^[?!:]/.test(q)){L.push(l);l=q}else l=n}L.push(l);
+  const W=Math.max(...L.map(q=>x.measureText(q).width))+14,H=L.length*9+8,bx=cl(X,W/2+3,w-W/2-3),by=Math.max(H+3,Y-6);alpha(k,()=>{x.beginPath();x.moveTo(cl(X-4,bx-W/2+8,bx+W/2-14),by-1);x.lineTo(cl(X,bx-W/2+10,bx+W/2-10),by+6);x.lineTo(cl(X+4,bx-W/2+14,bx+W/2-8),by-1);x.closePath();trait(P,2.6);x.beginPath();x.roundRect(bx-W/2,by-H,W,H,6);trait(P,2.6);x.fillStyle=W0;x.fill();x.beginPath();x.moveTo(cl(X-4,bx-W/2+8,bx+W/2-14),by-1.5);x.lineTo(cl(X,bx-W/2+10,bx+W/2-10),by+5.4);x.lineTo(cl(X+4,bx-W/2+14,bx+W/2-8),by-1.5);x.closePath();x.fill();x.fillStyle=P;x.textAlign='center';x.textBaseline='middle';L.forEach((q,i)=>x.fillText(q,bx,by-H+9+i*9))})};
 const SG=['Bélier','Taureau','Gémeaux','Cancer','Lion','Vierge','Balance','Scorpion','Sagittaire','Capricorne','Verseau','Poissons'],
 SC=[CREME,'#d9a27c',LILAS,CORAIL,'#ffd2a1',ROSE,MENTHE,'#c9a0e8',CIEL,'#e6ded8',CIEL,MENTHE];
 const signe=(i,X,Y,h,o={},s=0)=>{
@@ -47,6 +50,7 @@ const signe=(i,X,Y,h,o={},s=0)=>{
   });
 };
 
+const GARS={h:38,c:LILAS,l:.9,a:[['houppe','#6b3f2a'],['moustache','#6b3f2a']]},FILLE={h:33,c:'#ffc2d2',l:.92,a:[['chignon','#c9582b']],cils:1};
 const G={
 taille:[3.6,(t,s,o)=>{
   const c=w/2-6,h=27,n=28,b=SOL-3*n-1,ch=t>.66,wob=e(t,.46,.66)*sin(t*62)*.06;
@@ -167,6 +171,44 @@ cheveux:[3.8,(t,s,o)=>{
   const g=(a,m)=>{const v=lin(t,a,a+.16);if(v>0&&v<1)for(let i=0;i<m;i++){const d=(i/(m-1)-.5)*2;rond(B+d*(38+i*5%17)*v,SOL-HH-4*(16+i*7%19)*v*(1-v)+v*v*30,2.4+i%3-v*1.4,H);trait(P,1.2)}};g(.33,11);g(.53,11);
   bon(c+63,SOL,40,{c:MENTHE,a:[['noeud','#7a2748']],f:t<.34?'content':ded?'peur':t>.68?'rire':'choc',g:[-1,0],bras:t>.7?[[-.2,-.85+sin(s*18)*.08],[.2,-.85-sin(s*18)*.08]]:null});
 }],
+/* ---- Et toi, tu passes ? ---- */
+recale:[4.8,(t,s,o)=>{ // le jury, la trappe
+  const c=w/2-26,h=54,tr=e(t,.58,.62),ch=lin(t,.62,.76),oh=entre(t,.44,.62);
+  const pan=(X,Y,m,k)=>place(X,Y,0,1,()=>{ligne(0,0,0,14);trait(P,3.4);rond(0,-7,12,m?'#2f9e6e':R);trait(P,2.4);texte(m?'OUI':'NON',0,-6.4,9,W0)});
+  [[c+58,FILLE,.3],[c+88,GARS,.4]].forEach(([X,q,a],i)=>{const v=e(t,a,a+.05);bon(X,SOL,q.h*1.12,{...q,f:v<1?'louche':t>.64?'rire':'fier',g:[-1.2,0],bras:v>0?[[-.36,-.6-.45*v],null]:null});if(v>0)pan(X-q.h*.42,SOL-q.h*1.12*(.62+.45*v)-8,o.score&&i==0&&o.score>=.5,1)});
+  const g=20*tr;x.beginPath();x.rect(c-21,SOL-1,42,8);x.fillStyle=P;if(tr)x.fill();ligne(c-23,SOL,c-23+(tr?3:22),SOL+g*.5);trait(P,4);ligne(c+23,SOL,c+23-(tr?3:22),SOL+g*.5);trait(P,4);
+  x.save();x.beginPath();x.rect(-20,-60,w+40,60+SOL+1);x.clip();bon(c,SOL+ch*ch*120,h,{c:CIEL,a:[['houppe','#6b3f2a']],f:t<.3?'fier':t<.44?'gene':oh?'choc':'peur',g:t<.58?[1.1,0]:[0,1.2],bras:ch>0?[[-.24,-1.15],[.24,-1.15]]:t<.28?[[-.4,-.36],[.4,-.36]]:oh?[[-.42,-.78],[.42,-.78]]:null});x.restore();
+  if(ch>.8)nuage(c,SOL-4,7,.9*(1-lin(t,.76,.92)));
+}],
+miroir:[5,(t,s)=>{ // coup de foudre avec soi-même
+  const c=w/2,h=58,so=e(t,.1,.2),am=t>.4,go=lin(t,.8,1),X=c-24+go*go*(w*.5+50),A={c:CIEL,a:[['houppe','#6b3f2a']]};
+  bon(X,SOL,h,{...A,f:t<.12?'neutre':t<.3?'choc':am?'amour':'content',g:[1,0],m:go?s*13:undefined,bras:so?[null,[.4,-.55]]:null,tx:am&&!go?.03*sin(s*5):0});
+  if(so)place(X+h*.72,SOL-h*.62,go?sin(s*13)*.05:0,so,()=>{ligne(0,24,0,38);trait(P,8);trait('#c9582b',4.4);x.beginPath();x.ellipse(0,0,20,26,0,0,7);trait(P,8);trait('#ffd36b',4);x.fillStyle='#dff1fb';x.fill();x.save();x.clip();place(0,46,0,1,()=>bon(0,0,52,{...A,f:am?'amour':'content',g:[-1,0],tx:am?-.03*sin(s*5):0}));ligne(-12,-10,-4,-19);trait(W0,2.6);x.restore()});
+  if(am)for(let i=0;i<5;i++){const v=(s*.6+i/5)%1;alpha(1-v,()=>coeur(X+h*.38+sin(v*6+i*2)*12,SOL-h*.9-v*34,4+i%3))}
+}],
+/* ---- Scènes rares ---- */
+rare_lettre:[8.4,(t,s,o)=>{
+  const [A,B]=o.elle?[GARS,FILLE]:[FILLE,GARS],xa=w*.24,xb=w*.68,hk=1.42,don=e(t,.3,.36),tam=entre(t,.62,.68),mort=e(t,.76,.81);
+  bon(xb+mort*24,SOL-mort*11,B.h*hk,{...B,rot:-mort*1.5,f:mort?'ko':t<.3?'fier':'content',g:[-1,0],bras:don<1||t<.4?[[-.4-.12*don,-.5],null]:null});
+  bon(xa,SOL,A.h*hk,{...A,f:t<.34?'neutre':t<.62?'louche':t<.76?'fier':'rire',g:[1,0],bras:t>.36?[null,[tam?.42:.34,tam?-.4+.12*sin(s*30):-.62]]:null});
+  const ex=mix(xb-B.h*hk*.5,xa+A.h*hk*.56,don),ey=SOL-B.h*hk*.48;if(t>.12&&t<.9)place(ex,ey,-.06,1,()=>{x.beginPath();x.rect(-13,-9,26,18);trait(P,2.6);x.fillStyle=W0;x.fill();ligne(-13,-9,0,2,13,-9);trait(P,1.8);if(t>.66){place(0,2,-.25,1,()=>{x.beginPath();x.rect(-12,-5,24,10);trait(R,1.8);texte('REFUSÉ',0,.6,5.6,R)})}});
+  if(mort==1)etourdi(xb+24-B.h*hk*.8,SOL-32,s);
+  dire(o.elle?'Toujours là, Charline ?':'Toujours là, Bob ?',xa,SOL-A.h*hk*1.16,t,.02,.15);dire('Non. Je présente ma démission.',xb,SOL-B.h*hk*1.16,t,.16,.38);dire(o.elle?"T'étais même pas retenue.":"T'étais même pas retenu.",xa,SOL-A.h*hk*1.16,t,.42,.62);
+}],
+rare_valise:[8.4,(t,s,o)=>{
+  const [A,B]=o.elle?[GARS,FILLE]:[FILLE,GARS],xa=w*.2,hk=1.36,ar=e(t,.02,.14),fu=lin(t,.7,.8),xb=mix(w*.5,w*.62,ar)+fu*w*.62,ou=t>.76;
+  bon(xa,SOL,A.h*hk,{...A,f:t<.44?'louche':t<.7?'fier':'rire',g:[1,0]});
+  bon(xb,SOL,B.h*hk,{...B,f:t<.4?'siffle':t<.7?'gene':'peur',g:t<.7?[-1,-.6]:[1,0],m:(ar>0&&ar<1)||fu>0&&fu<1?s*(fu?22:9):undefined,rot:fu?.14:0,bras:[null,[.36,-.34]]});
+  const vx=ou?w*.8:xb+B.h*hk*.4;place(vx,SOL,ou?.2:fu?sin(s*18)*.1:0,1,()=>{x.beginPath();x.arc(0,-19,5,PI,0);trait(P,3);x.beginPath();x.roundRect(-14,-19,28,19,4);trait(P,3);x.fillStyle=R;x.fill();if(ou){ligne(-14,-19,-22,-38);trait(P,7);trait(R,4)}});
+  if(ou)[[-26,CIEL,0],[-8,ROSE,1],[12,MENTHE,2],[-40,'#ffd36b',3]].forEach(([d,q,i])=>{const v=lin(t,.76,.86+i*.01);place(vx+d*v,SOL-5-60*v*(1-v)*1.6,v*(i+2)*2,1,()=>{if(i==3){bon(0,6,14,{c:'#c9935f',f:'content',a:[['boucles','#c9935f']]})}else{x.beginPath();x.rect(-6,-5,12,10);trait(P,2);x.fillStyle=q;x.fill()}})});
+  dire(o.elle?'Toujours là, Charline ?':'Toujours là, Bob ?',xa,SOL-A.h*hk*1.16,t,.12,.24);dire('Je préfère partir avant la prochaine question.',Math.min(xb,w-46),SOL-B.h*hk*1.16,t,.26,.48);dire("Pour une fois que tu anticipes quelque chose.",xa,SOL-A.h*hk*1.16,t,.5,.7);
+}],
+rare_mur:[9,(t,s,o)=>{
+  const [A,B]=o.elle?[GARS,FILLE]:[FILLE,GARS],z=mix(1.3,1.62,e(t,.62,.74)),xa=w*.3,xb=w*.7,ri=t>.8,j=ri?abs(sin(s*16))*2.5:0;
+  bon(xa,SOL-j,A.h*z,{...A,f:ri?'rire':t<.3?'neutre':'louche',g:t<.26?[1,0]:[0,.4],bras:t>.58&&t<.8?[null,[.1,-.62]]:null});
+  bon(xb,SOL-(ri?abs(sin(s*16+1))*2.5:0),B.h*z,{...B,f:ri?'rire':t<.3?'neutre':'louche',g:t<.26?[-1,0]:[0,.4],bras:t>.28&&t<.55?[[-.42,-.72],null]:null});
+  dire(o.elle?'Toujours là, Charline ?':'Toujours là, Bob ?',xa,SOL-A.h*z*1.16,t,.03,.16);dire("Oui. Mais t'as vu ses critères ?",xb,SOL-B.h*z*1.16,t,.18,.42);dire("Attends qu'on lui demande si ça marche dans les deux sens.",xa,SOL-A.h*z*1.16,t,.46,.78);
+}],
 /* ---- Les fins ---- */
 fin_foule:[4.2,(t,s)=>{
   const n=Math.max(7,Math.floor(w/21)),sq=e(t,.7,.78)*(1-e(t,.86,.94));
@@ -211,7 +253,7 @@ fin_valise:[7.4,(t,s)=>{
 }]};
 
 /* Bob et Charline, le couple du premier rang : l'un reste, l'autre se rapproche de la porte à chaque critère */
-const AX=12,BX=31,GARS={h:38,c:LILAS,l:.9,a:[['houppe','#6b3f2a'],['moustache','#6b3f2a']]},FILLE={h:33,c:'#ffc2d2',l:.92,a:[['chignon','#c9582b']],cils:1};
+const AX=12,BX=31;
 let LA=FILLE,LB=GARS;
 const duo=(dt,n)=>{
   if(fg===null)return false;
