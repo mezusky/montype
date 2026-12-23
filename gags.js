@@ -254,7 +254,7 @@ fin_valise:[7.4,(t,s)=>{
 
 /* Bob et Charline, le couple du premier rang : l'un reste, l'autre se rapproche de la porte à chaque critère */
 const AX=12,BX=31;
-let LA=FILLE,LB=GARS;
+let LA=FILLE,LB=GARS,mine=null,fmine=0;
 const duo=(dt,n)=>{
   if(fg===null)return false;
   const D=w-14,parti=fg>=10,but=fg<3?BX:parti?w+22:mix(BX+16,D-24,(fg-3)/6);
@@ -262,8 +262,8 @@ const duo=(dt,n)=>{
   const ob=fg<3||seul?0:1;porte+=(ob-porte)*Math.min(1,dt*6);if(abs(ob-porte)<.01)porte=ob;
   if(porte>.02)alpha(porte,()=>{const ou=fx>w+8?0:fg>6?.62:.28;x.beginPath();x.roundRect(D-11,SOL-46,22,46,[3,3,0,0]);trait(P,3);x.fillStyle=P;x.fill();x.beginPath();x.moveTo(D-11,SOL-46);x.lineTo(D+11-22*ou,SOL-46+ou*5);x.lineTo(D+11-22*ou,SOL+ou*3);x.lineTo(D-11,SOL);x.closePath();x.fillStyle='#8a5bb0';x.fill();trait(P,1.8);x.beginPath();x.roundRect(D-13.5,SOL-59,27,10,2.5);trait(P,2.2);x.fillStyle='#2f9e6e';x.fill();texte('SORTIE',D,SOL-53.6,6.6,W0)});
   if(fx<w+12)bon(fx,SOL,LB.h,{...LB,f:m?'louche':fg<3?'neutre':fg<7?'gene':'peur',g:m?[-1.3,0]:fg<3?[-.4,0]:[-1.2,0],m:m?fx*.35:undefined,bras:m?[[-.3,-.7],[.3,-.7]]:fg<3?[[-.1,-.42],[.1,-.42]]:null});
-  bon(AX,SOL,LA.h,{...LA,f:parti&&!m?'enerve':fx>AX+30?'louche':'content',g:[fx>AX+30?1.2:.3,0],bras:parti&&!m?[[-.36,-.36],[.36,-.36]]:null});
-  return m||porte!=ob;
+  const mi=mine&&n<fmine;bon(AX,SOL-(mi?abs(sin(n/70))*2.4:0),LA.h,{...LA,f:mi?mine:parti&&!m?'enerve':fx>AX+30?'louche':'content',g:[fx>AX+30?1.2:.3,0],bras:parti&&!m?[[-.36,-.36],[.36,-.36]]:null});
+  return m||porte!=ob||mi;
 };
 const taille=()=>{const d=Math.min(2.5,devicePixelRatio||1),a=cv.clientWidth,b=cv.clientHeight;if(!b)return 0;if(cv.width!=Math.round(a*d)||cv.height!=Math.round(b*d)){cv.width=Math.round(a*d);cv.height=Math.round(b*d)}x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);const u=b/100;w=a/u;x.scale(d*u,d*u);return 1};
 const boucle=n=>{
@@ -282,7 +282,8 @@ return {
   play(k,o={},fin,delai=0){clearTimeout(att);if(!G[k])return;if(calme.matches){fin&&fin();return}if(delai)att=setTimeout(()=>lance(k,o,fin),delai);else lance(k,o,fin)},
   stop(){clearTimeout(att);cur=null;scene.classList.remove('dim');suite()},
   duo(n,s=false,elle=false){fg=n;seul=s;LA=elle?GARS:FILLE;LB=elle?FILLE:GARS;if(calme.matches){fx=null}if(!raf)vu=performance.now();suite()},
-  occupe:()=>!!cur,perso:elle=>elle?FILLE:GARS,
+  occupe:()=>!!cur,
+  mine(f){if(calme.matches)return;mine=f;fmine=performance.now()+1100;if(!raf)vu=performance.now();suite()},perso:elle=>elle?FILLE:GARS,
   /* positions du duo en pixels, pour les bulles */
   ou(){const u=cv.clientHeight/100;return fg===null?null:{a:{x:AX*u,y:(SOL-LA.h*1.16)*u,r:15*u},b:fx!==null&&fx<w-2?{x:fx*u,y:(SOL-LB.h*1.16)*u,r:18*u}:null}},
   image(k,t,o={}){clearTimeout(att);if(raf)cancelAnimationFrame(raf);raf=0;taille();scene.classList.add('dim');x.globalAlpha=1;G[k][1](t,t*G[k][0],o)}
