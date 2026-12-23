@@ -268,13 +268,14 @@ const duo=(dt,n)=>{
 const taille=()=>{const d=Math.min(2.5,devicePixelRatio||1),a=cv.clientWidth,b=cv.clientHeight;if(!b)return 0;if(cv.width!=Math.round(a*d)||cv.height!=Math.round(b*d)){cv.width=Math.round(a*d);cv.height=Math.round(b*d)}x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);const u=b/100;w=a/u;x.scale(d*u,d*u);return 1};
 const boucle=n=>{
   raf=0;const dt=Math.min(.05,(n-vu)/1000);vu=n;if(!taille())return cur?suite():0;let encore=false;
-  if(cur){cur.t0??=n;const s=(n-cur.t0)/1000,t=s/cur.g[0];
+  if(cur){cur.t0??=n;const s=(n-cur.t0)/1000*cur.v,t=s/cur.g[0];
     if(t>=1){const f=cur.fin;cur=null;scene.classList.remove('dim');f&&f();encore=true}
     else{x.globalAlpha=t>.95?(1-t)/.05:1;const k=Math.min(1,w/158);x.save();if(k<1){x.translate(0,SOL*(1-k));x.scale(k,k);w/=k}cur.g[1](t,s,cur.o);x.restore();x.globalAlpha=1;return suite()}}
   encore=duo(dt,n)||encore;if(encore)suite()};
 const suite=()=>{if(!raf)raf=requestAnimationFrame(boucle)};
 const calme=matchMedia('(prefers-reduced-motion:reduce)');
-const lance=(k,o,fin)=>{cur={g:G[k],o,fin};scene.classList.add('dim');vu=performance.now();suite()};
+/* o.max : durée maximale en secondes, le gag accélère s'il le faut */
+const lance=(k,o,fin)=>{cur={g:G[k],o,fin,v:o.max?Math.max(1,G[k][0]/o.max):1};scene.classList.add('dim');vu=performance.now();suite()};
 return {
   noms:Object.keys(G),SIGNES:SG,
   signe(c,...q){const a=x;x=c;signe(...q);x=a},
