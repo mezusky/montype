@@ -8,10 +8,10 @@
 <link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png">
 <meta property="og:type" content="website"><meta property="og:url" content="https://mezusky.github.io/montype/"><meta property="og:title" content="Mon type. L'amour est aveugle. Visiblement, pas toi."><meta property="og:description" content="Choisis tes critères, regarde l'amphi se vider, et découvre combien de personnes correspondent vraiment en France."><meta property="og:image" content="https://mezusky.github.io/montype/partage.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Quiz de dating humoristique en français : dix-neuf questions en cinq chapitres sur la personne idéale (âge, taille, silhouette, salaire, diplôme, tabac, type, religion, signe astro) pendant qu'une foule de silhouettes se vide. Verdict à la fin : le pourcentage et le nombre estimé de personnes en France, une carte à partager et une vanne par critère. Dégradé rose orangé et fond pêche. Aussi appelé calculateur de critères ou delusion calculator français.">
-<script src="config.js?v=11"></script>
-<script src="bonshommes.js?v=11"></script>
-<script src="gags.js?v=11"></script>
-<script src="duo.js?v=11"></script>
+<script src="config.js?v=12"></script>
+<script src="bonshommes.js?v=12"></script>
+<script src="gags.js?v=12"></script>
+<script src="duo.js?v=12"></script>
 <style>
 @font-face{font-family:Gabarito;src:url(gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
 :root{color-scheme:light dark;--g1:light-dark(#ff7184,#b83a55);--g2:light-dark(#ffa152,#c2652a);--on:light-dark(#411329,#fff);--bg:light-dark(#fff0e6,#260b16);--ink:light-dark(#411329,#ffe9e2);--opt:light-dark(#fff,#431a2a);--edge:light-dark(#ba6171,#b56c80);--sel:light-dark(#ffd6df,#6d2140);--mark:light-dark(#ae164a,#ff9db4);--go:#d92b4b;--line:light-dark(#f0c8bb,#5a2a3a);--hot:light-dark(#b8193f,#ff9a8f)}
@@ -618,7 +618,7 @@ const draw=()=>{
     $('back').hidden=!i;$('next').hidden=k in PICKS||k=='ok'||k=='qui';
     $('next').textContent=i==L.length-1?'Détruire mes illusions':'Suivant';document.querySelector('#quiz .nav').classList.toggle('final',i==L.length-1);
     if(k=='ok'){
-      $('body').innerHTML='<div class="pick"><button data-v="1" aria-pressed="'+(S.ok===true)+'">Oui, j\'ai 18 ans ou plus</button><button data-v="0" aria-pressed="'+(S.ok===false)+'">Non</button></div><p id="okp"><a href="mentions.html#donnees">Ce qu\'on compte exactement</a></p>';
+      $('body').innerHTML='<div class="pick"><button data-v="1" aria-pressed="'+(S.ok===true)+'">Oui, j\'ai 18 ans ou plus</button><button data-v="0" aria-pressed="'+(S.ok===false)+'">Non</button></div>';
       $('body').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.ok=b.dataset.v=='1';if(S.ok)debut();step(1)});
     }
     else if(k=='qui'){
