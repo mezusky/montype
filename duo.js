@@ -22,6 +22,7 @@ nest:[["Moi, j'ai quitté mes parents.","Tu leur ramènes ton linge le dimanche.
 astro:[["Moi, l'astrologie, j'y crois pas.","Typique de ton signe."]],
 divers:[["Toujours là. Mais j'ai repéré la sortie.","Tu l'as repérée avant de repérer ma place."],["Toujours là. Je commence à avoir peur pour toi, derrière l'écran.","Parle pas aux gens, tu vas encore les faire fuir."],["Toujours là. J'ai enlevé ma veste, là, c'est sérieux.","Tu l'as posée sur mon sac."]],
 parti:[["… [Il est parti|Elle est partie].","Et c'est moi qui ai les clés de la voiture."],["… Même pas un bisou.","[Il|Elle] a pris les chips."]],
+effort:[["On m'a rappelé. C'est qui ?","Quelqu'un qui redescend sur Terre."],["Je peux me rasseoir ?","T'étais au buffet, fais pas genre."],["Encore un effort et je reste.","Tu restes pour les chips, oui."],["Tu vois, on peut changer.","Vas-y, commence."]],
 fin:[["T'aurais mis quoi, toi, comme critères ?","Toi. En mieux."],["On rentre ?","On rentre. Nous, au moins, on s'est trouvés."]],
 fin_parti:[["… Bravo. Même [lui|elle], tu me l'as fait fuir.","Bon, j'y vais. C'est moi qui conduis, apparemment."],["… [Bob|Charline] ?","Remarque, à la maison non plus, [il|elle] répond pas."]]
 };
