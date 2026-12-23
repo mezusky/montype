@@ -8,10 +8,10 @@
 <link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png">
 <meta property="og:type" content="website"><meta property="og:url" content="https://mezusky.github.io/montype/"><meta property="og:title" content="Mon type. L'amour est aveugle. Visiblement, pas toi."><meta property="og:description" content="Choisis tes critères, regarde l'amphi se vider, et découvre combien de personnes correspondent vraiment en France."><meta property="og:image" content="https://mezusky.github.io/montype/partage.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Quiz de dating humoristique en français : dix-neuf questions en cinq chapitres sur la personne idéale (âge, taille, silhouette, salaire, diplôme, tabac, type, religion, signe astro) pendant qu'une foule de silhouettes se vide. Verdict à la fin : le pourcentage et le nombre estimé de personnes en France, une carte à partager et une vanne par critère. Dégradé rose orangé et fond pêche. Aussi appelé calculateur de critères ou delusion calculator français.">
-<script src="config.js?v=15"></script>
-<script src="bonshommes.js?v=15"></script>
-<script src="gags.js?v=15"></script>
-<script src="duo.js?v=15"></script>
+<script src="config.js?v=16"></script>
+<script src="bonshommes.js?v=16"></script>
+<script src="gags.js?v=16"></script>
+<script src="duo.js?v=16"></script>
 <style>
 @font-face{font-family:Gabarito;src:url(gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
 :root{color-scheme:light dark;--g1:light-dark(#ff7184,#b83a55);--g2:light-dark(#ffa152,#c2652a);--on:light-dark(#411329,#fff);--bg:light-dark(#fff0e6,#260b16);--ink:light-dark(#411329,#ffe9e2);--opt:light-dark(#fff,#431a2a);--edge:light-dark(#ba6171,#b56c80);--sel:light-dark(#ffd6df,#6d2140);--mark:light-dark(#ae164a,#ff9db4);--go:#d92b4b;--line:light-dark(#f0c8bb,#5a2a3a);--hot:light-dark(#b8193f,#ff9a8f)}
@@ -135,7 +135,7 @@ input[type=range]::-moz-range-track{background:none}
 <div class="acts petit"><button id="save" class="nu">Télécharger la carte</button><label><input type="checkbox" id="cache"> Cacher mes critères</label></div>
 <p id="partage" role="status"></p>
 <p id="sent" role="status" hidden></p>
-<div class="enc" id="encmoi"><h2>Et toi, tu coches tes propres critères ?</h2><p>On te repose tes questions, mais sur toi. Sois honnête, personne ne regarde et rien n'est envoyé.</p><button id="test" class="go">Je me teste</button></div>
+<div class="enc" id="encmoi"><h2>Et toi, tu coches tes propres critères ?</h2><p id="testp"></p><button id="test" class="go">Je me teste</button></div>
 <h2>Tout ton dossier</h2>
 <p style="margin:0">Mêmes réponses, même chiffre. Mais un an ou un centimètre de différence, et ça change vite.</p>
 <div id="rows"></div>
@@ -472,7 +472,7 @@ const dessineAdd=fmt=>{
   if(st){ff("Et toi, c'est quoi ton type ?",540,h1+76,50,900,'#411329','center',900)}ff('mezusky.github.io/montype',540,st?h1+146:H-44,40,900,'#411329','center',900);x.textAlign='left';return c;
 };
 /* Avant le test, on pousse le test. Après, on pousse le partage */
-const boutons=()=>{const q=mesQ().length>0;$('encmoi').hidden=!q;$('test').className=bilan?'sec':'go';$('test').textContent=bilan?'Refaire mon test':'Je me teste'};
+const boutons=()=>{const q=mesQ().length>0;$('encmoi').hidden=!q;$('testp').textContent='On te repose tes questions, mais sur toi. '+(testCompte()?'Sois honnête : on compte juste, sans ton nom, qui coche ses propres critères, chez les filles et chez les garçons.':"Sois honnête, rien n'est envoyé.");$('test').className=bilan?'sec':'go';$('test').textContent=bilan?'Refaire mon test':'Je me teste'};
 const drawCard=()=>{
   const {r,rank,joke}=verdict(),moi=surMoi==1&&bilan,add=surMoi==2,c=moi?dessineMoi(format):add?dessineAdd(format):dessine(format),nom=`mon-type-${moi?'et-moi-':add?'addition-':''}${format}.png`;fichier=null;
   $('quelle').querySelectorAll('button').forEach(o=>{o.hidden=o.dataset.c=='1'&&!bilan||o.dataset.c=='2'&&!nbCrit();o.setAttribute('aria-pressed',o.dataset.c==(moi?1:add?2:0))});$('cache').parentNode.hidden=moi||add;boutons();
@@ -496,14 +496,15 @@ const rencards=()=>{
   const d=s<1.5?'Une semaine':s<9?`${Math.round(s)} semaines`:a<2?`${Math.round(s/4.345)} mois`:a<1e6?`${nf(round(a))} ans`:`${nf(round(a/1e6))} million${a>=2e6?'s':''} d'années`;
   return d+'. '+(s<9?'Libère ton jeudi.':a<1?'Prévois un budget resto.':a<8?"T'auras le temps de changer trois fois de téléphone.":a<60?'Rendez-vous en maison de retraite.':a<300?'Il fallait commencer sous Napoléon.':a<1500?'Il fallait commencer au Moyen Âge.':a<6000?'Il fallait commencer avec les pyramides.':a<1e5?'Il fallait commencer chez les mammouths.':'Il fallait commencer avec les dinosaures.');
 };
-/* Et toi, tu coches tes propres critères ? Les mêmes critères, posés au joueur. Sans type, religion ni silhouette. Tout reste ici */
+/* Et toi, tu coches tes propres critères ? Les mêmes critères, posés au joueur. Sans type, religion ni silhouette */
 const mesQ=()=>{
   const bas=a=>a.map(q=>q.toLowerCase()).join(' ou '),Q={
   age:()=>S.a0==S.a1?`T'as pile ${S.a0} ans ?`:`T'as entre ${S.a0} et ${S.a1} ans ?`,solo:()=>"T'es libre, toi, au moins ?",kid:()=>S.kid==1?"T'as zéro enfant ?":"T'as déjà des enfants ?",
   size:()=>`Tu fais ${sizeTxt()} ? Sans les chaussures.`,eye:()=>`T'as les yeux ${bas(S.eye.map(i=>EYES[i]))} ?`,hair:()=>S.hair==1?"T'as encore tous tes cheveux ?":'Toi aussi, ça se dégarnit ?',tint:()=>`T'as les cheveux ${bas(S.tint.map(i=>TINTS[i]))} ? Au naturel.`,
   sport:()=>`Tu fais du sport ${PICKS.sport[S.sport].toLowerCase()} ? L'abonnement seul, ça compte pas.`,dip:()=>`T'as ${PICKS.dip[S.dip].replace('Le','le').replace('Bac','bac')} ?`,pay:()=>`Tu gagnes ${payTxt()}${PAY[S.pay]<83333?' par mois':''} ?`,nest:()=>"T'as quitté tes parents, toi ?",
   smoke:()=>S.smoke==1?'Tu fumes jamais ? Même en soirée ?':'Tu fumes ?',drink:()=>['','Tu bois au moins une fois par semaine ?',"Tu bois moins d'une fois par semaine ? Vraiment ?",'Pas un verre depuis un an ? Vraiment ?'][S.drink],ink:()=>S.ink==1?"T'as des tatouages ?":"T'as zéro tatouage ?",astro:()=>`T'es ${S.astro.map(i=>SIGNS[i]).join(' ou ')} ?`};
-  return ranked().map(q=>q.k).filter(k=>k!='age'&&Q[k]&&used(k)).slice(0,6).concat('age').map(k=>[k,Q[k]()]);
+  const T=ranked().map(q=>q.k).filter(k=>k!='age'&&Q[k]&&used(k)),sur=T.filter(k=>k=='pay'||k=='dip'),autres=T.filter(k=>!sur.includes(k)).slice(0,6-sur.length); // salaire et diplôme toujours posés
+  return T.filter(k=>sur.includes(k)||autres.includes(k)).concat('age').map(k=>[k,Q[k]()]);
 };
 const haut=()=>scrollTo(0,0);
 const MOTS=[[0,"Même toi, tu te bloques."],[.2,"T'as rédigé une offre à laquelle tu ne peux pas postuler."],[.3,"Ton miroir vient de déposer une réclamation."],[.4,"T'as des exigences de luxe et un dossier incomplet."],[.5,"Tu pourrais au moins faire la moitié du chemin."],[.65,"Tu commences à devenir fréquentable. Selon toi-même."],[.8,"Encore un effort et tu pourras t'adresser la parole."],[.999,"Même toi, tu rates le casting d'un cheveu."],[1,"Bonne nouvelle, t'as trouvé quelqu'un. C'est toi."]];
@@ -516,7 +517,7 @@ const passe=()=>{
   const pose=()=>{const libre=['tint','hair'].includes(Q[i][0]);$('moin').textContent=`Ton propre test, ${i+1} sur ${Q.length}`;$('moiq').textContent=Q[i][1].replace(/ \?/g,'\u00a0?');$('moib').innerHTML='<button>Oui</button><button>Non</button>'+(libre?'<button>Ça me concerne pas</button>':'')+'<button id="stop" class="nu">Arrêter le test</button>';[...$('moib').children].forEach((o,n)=>o.onclick=o.id?()=>{$('moi').hidden=true;tais()}:()=>suite([1,0,null][n]));$('moiq').focus({preventScroll:true})};
   const bilanFin=debut=>{
     const sur=R.length,oui=R.filter(q=>q[1]).length;if(!sur){$('moin').textContent='Ton propre test';$('moiq').textContent='Rien ne te concerne. Pratique.';$('moib').innerHTML='';return}
-    const s=oui/sur,ok=oui==sur,rate=ok?null:R.find(q=>!q[1])[0];bilan={oui,sur,mot:MOTS.find(q=>s<=q[0])[1]};surMoi=true;drawCard();
+    const s=oui/sur,ok=oui==sur,rate=ok?null:R.find(q=>!q[1])[0];bilan={oui,sur,mot:MOTS.find(q=>s<=q[0])[1]};surMoi=true;drawCard();if(debut)compteTest(R);
     $('moin').textContent=`${oui} sur ${sur} de tes propres critères`;$('moiq').textContent=ok?'Tu passes.':"T'es pas sur ta propre liste.";
     $('moib').innerHTML='<p class="res"></p>'+(rate?'<div class="std"><p><b>Ton plus beau double standard</b><br><span></span></p></div>':'')+'<p class="vrai"></p>';
     const m=$('moib');m.querySelector('.res').textContent=bilan.mot;m.querySelector('.vrai').textContent='Blague à part. '+VRAI.find(q=>s<=q[0])[1];
@@ -587,6 +588,10 @@ const count=()=>{
   const cles=statKeys(); // les critères du verdict, avant tout « effort »
   post(cles).then(q=>{if(q?.v>1)compteQui(cles);$('sent').hidden=false;$('sent').textContent=CFG.demo?"Aperçu : ici, rien n'est envoyé. Sur le vrai site, tes choix seraient comptés.":'Tes choix sont comptés dans les stats, sans ton nom.'}).catch(()=>{given=false});
 };
+/* Le test sur soi : un oui ou un non par critère exigé, ajouté aux totaux des joueuses ou des joueurs. Sans calvitie, qui dirait qu'on cherche un homme */
+let testEnvoye=false;
+const testCompte=()=>ON&&S.ok===true&&!!S.qui;
+const compteTest=R=>{if(!testCompte()||testEnvoye)return;const L=R.filter(q=>q[0]!='hair');if(!L.length)return;testEnvoye=true;post([S.qui+'|test|1',...L.map(([k,v])=>`${S.qui}|${v?'oui':'non'}|${k}`)]).catch(()=>{})};
 const countDrop=k=>{if(!ON||!S.ok||!given||dropped||PRIVE.includes(k))return;dropped=true;post([(S.sex?'f':'h')+'|lache|'+k]).catch(()=>{})};
 
 /* ---------- Animations : une fois par partie, selon la réponse ---------- */
