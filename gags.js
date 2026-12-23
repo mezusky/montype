@@ -240,7 +240,7 @@ return {
   play(k,o={},fin,delai=0){clearTimeout(att);if(!G[k])return;if(calme.matches){fin&&fin();return}if(delai)att=setTimeout(()=>lance(k,o,fin),delai);else lance(k,o,fin)},
   stop(){clearTimeout(att);cur=null;scene.classList.remove('dim');suite()},
   duo(n,s=false,elle=false){fg=n;seul=s;LA=elle?GARS:FILLE;LB=elle?FILLE:GARS;if(calme.matches){fx=null}if(!raf)vu=performance.now();suite()},
-  occupe:()=>!!cur,
+  occupe:()=>!!cur,perso:elle=>elle?FILLE:GARS,
   /* positions du duo en pixels, pour les bulles */
   ou(){const u=cv.clientHeight/100;return fg===null?null:{a:{x:AX*u,y:(SOL-LA.h*1.16)*u,r:15*u},b:fx!==null&&fx<w-2?{x:fx*u,y:(SOL-LB.h*1.16)*u,r:18*u}:null}},
   image(k,t,o={}){clearTimeout(att);if(raf)cancelAnimationFrame(raf);raf=0;taille();scene.classList.add('dim');x.globalAlpha=1;G[k][1](t,t*G[k][0],o)}
