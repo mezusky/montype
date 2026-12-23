@@ -8,10 +8,10 @@
 <link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png">
 <meta property="og:type" content="website"><meta property="og:url" content="https://mezusky.github.io/montype/"><meta property="og:title" content="Mon type. L'amour est aveugle. Visiblement, pas toi."><meta property="og:description" content="Choisis tes critères, regarde l'amphi se vider, et découvre combien de personnes correspondent vraiment en France."><meta property="og:image" content="https://mezusky.github.io/montype/partage.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Quiz de dating humoristique en français : dix-neuf questions en cinq chapitres sur la personne idéale (âge, taille, silhouette, salaire, diplôme, tabac, type, religion, signe astro) pendant qu'une foule de silhouettes se vide. Verdict à la fin : le pourcentage et le nombre estimé de personnes en France, une carte à partager et une vanne par critère. Dégradé rose orangé et fond pêche. Aussi appelé calculateur de critères ou delusion calculator français.">
-<script src="config.js?v=5"></script>
-<script src="bonshommes.js?v=5"></script>
-<script src="gags.js?v=5"></script>
-<script src="duo.js?v=5"></script>
+<script src="config.js?v=6"></script>
+<script src="bonshommes.js?v=6"></script>
+<script src="gags.js?v=6"></script>
+<script src="duo.js?v=6"></script>
 <style>
 @font-face{font-family:Gabarito;src:url(gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
 :root{color-scheme:light dark;--g1:light-dark(#ff7184,#b83a55);--g2:light-dark(#ffa152,#c2652a);--on:light-dark(#411329,#fff);--bg:light-dark(#fff0e6,#260b16);--ink:light-dark(#411329,#ffe9e2);--opt:light-dark(#fff,#431a2a);--edge:light-dark(#ba6171,#b56c80);--sel:light-dark(#ffd6df,#6d2140);--mark:light-dark(#ae164a,#ff9db4);--go:#d92b4b;--line:light-dark(#f0c8bb,#5a2a3a);--hot:light-dark(#b8193f,#ff9a8f)}
@@ -94,7 +94,7 @@ input[type=range]::-moz-range-track{background:none}
 #sent{text-align:center;font-size:15px;margin:14px 0 0}
 #dates{font-size:19px;font-weight:700;line-height:1.35;margin-bottom:8px}
 .pli{border-top:2px solid var(--line);padding:4px 0}.pli:last-of-type{border-bottom:2px solid var(--line)}.pli summary{font-size:18px;min-height:56px;justify-content:space-between;gap:12px;list-style:none}.pli summary::-webkit-details-marker{display:none}.pli summary::after{content:"+";font-size:28px;line-height:1;color:var(--hot)}.pli[open] summary::after{content:"–"}.pli>small{font-size:15px;display:block}.pli[open]{padding-bottom:18px}#effort,#revoir{text-decoration:underline;text-underline-offset:5px}
-.std{background:var(--sel);border-radius:22px;padding:16px 20px;margin:0 0 14px}.std p{margin:0 0 10px;font-size:18px;line-height:1.35}.std b{color:var(--hot)}#qui{margin:22px 0}#qui .fin{font-size:15px;margin:12px 0 0}#qui a{color:var(--hot);font-weight:700}#moi .vrai{font-size:19px;line-height:1.4;margin:0 0 4px;padding-left:16px;border-left:4px solid var(--mark)}#moib #stop{background:none;box-shadow:none;text-align:center;font-size:16px;min-height:48px;text-decoration:underline;text-underline-offset:5px}
+.std{background:var(--sel);border-radius:22px;padding:16px 20px;margin:0 0 14px}.std p{margin:0 0 10px;font-size:18px;line-height:1.35}.std b{color:var(--hot)}#moi .vrai{font-size:19px;line-height:1.4;margin:0 0 4px;padding-left:16px;border-left:4px solid var(--mark)}#moib #stop{background:none;box-shadow:none;text-align:center;font-size:16px;min-height:48px;text-decoration:underline;text-underline-offset:5px}
 #moi{margin-bottom:26px}#moin{margin:0;font-weight:700;color:var(--hot)}#res #moiq{margin:4px 0 16px;outline:0}#moi .res{font-size:21px;font-weight:700;line-height:1.3;margin:0 0 14px}
 .form{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:center;align-items:center;margin:14px 0 4px}
 .seg{display:flex;background:var(--opt);border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--edge)}.seg button{font-size:16px;padding:10px 18px}.seg button[aria-pressed=true]{background:var(--sel);box-shadow:inset 0 0 0 3px var(--mark)}
@@ -122,7 +122,6 @@ input[type=range]::-moz-range-track{background:none}
 <div class="acts" style="margin-top:10px"><button id="share" class="sec">Partager ma carte</button><button id="effort">OK, je fais un effort</button></div>
 <p id="partage" role="status"></p>
 <p id="sent" role="status" hidden></p>
-<div class="std" id="qui" hidden><p><b>Une dernière, pour nos stats et nos vidéos. Tu es…</b></p><div class="opts"><button data-q="jh">Un homme</button><button data-q="jf">Une femme</button><button data-q="ja">Autre</button><button data-q="">Je préfère pas dire</button></div><p class="fin">Facultatif. En répondant, tu acceptes que tes critères soient comptés une deuxième fois, dans un total à part : joueurs, joueuses ou autres. On ne l'enregistre pas avec le sexe que tu cherches. <a href="mentions.html#donnees">Le détail</a></p></div>
 <details class="pli"><summary>Défier un pote et autres options</summary><div class="form"><label><input type="checkbox" id="cache"> Cacher mes critères sur la carte</label></div><div class="acts"><button id="defier" class="sec">Défier un pote</button><button id="save" class="sec">Télécharger</button></div></details>
 <details class="pli"><summary id="dosn">Voir tout mon dossier</summary>
 <h2>Combien de rencards ?</h2><p id="dates"></p><small>En moyenne, à un rencard par semaine avec des gens de cet âge pris au hasard. L'amour, lui, ne lit pas les statistiques.</small>
@@ -310,14 +309,14 @@ const BODY=['Mince','Normale','Ronde','Très ronde'];
 const CFG=window.TROP_CONFIG||{},ON=!!(CFG.demo||CFG.url);
 const PICKS={sex:['Un homme','Une femme'],solo:["Je m'en fous",'Libre, évidemment'],kid:["Je m'en fous",'Sans enfant','Déjà parent'],sport:["Je m'en fous",'Au moins une fois par semaine','Au moins deux fois par semaine'],hair:["Je m'en fous",'Tous ses cheveux','Dégarni ou chauve'],dip:["Je m'en fous",'Le bac ou plus','Bac+2 ou plus','Bac+3 ou plus'],nest:["Je m'en fous",'A quitté le nid'],smoke:["Je m'en fous",'Ne fume pas','Fume'],drink:["Je m'en fous",'Boit toutes les semaines','Boit peu ou pas','Zéro alcool'],ink:["Je m'en fous",'Avec','Sans']};
 const CHAP=[
-['Les bases','L\'amour est aveugle. Visiblement, pas toi.',[['ok','Tu nous prêtes tes réponses ?','Pour savoir ce que les gens demandent vraiment. Sans ton nom, sans compte, sans cookie. Tu joues pareil si tu dis non.'],['sex','Tu cherches qui ?','Décris la personne idéale. On va voir si elle existe.'],['age','Quel âge ?','Fais glisser les deux bouts.'],['solo',"Libre, ou on s'en arrange ?"],['kid','Des enfants ?']]],
+['Les bases','L\'amour est aveugle. Visiblement, pas toi.',[['ok','Tu nous prêtes tes réponses ?','Pour savoir ce que les gens demandent vraiment. Sans ton nom, sans compte, sans cookie. Tu joues pareil si tu dis non.'],['qui','Et toi, tu es… ?','Facultatif. Pour comparer ce que demandent joueuses et joueurs, tes critères seront aussi comptés dans un total à part, sans le sexe que tu cherches.'],['sex','Tu cherches qui ?','Décris la personne idéale. On va voir si elle existe.'],['age','Quel âge ?','Fais glisser les deux bouts.'],['solo',"Libre, ou on s'en arrange ?"],['kid','Des enfants ?']]],
 ['Le physique',"Maintenant, voyons si c'est vraiment l'intérieur qui compte.",[['size','Quelle taille ?','Le minimum à gauche, le maximum à droite.'],['body','Quelle silhouette ?','Coche tout ce qui te va.'],['eye','Quelle couleur, les yeux ?','Coche tout ce qui te va.'],['hair','Et niveau cheveux ?'],['tint','Quelle couleur, les cheveux ?','Coche tout ce qui te va. Couleur naturelle.']]],
 ['Le quotidien','La personne est jolie. Reste à lui expliquer comment vivre.',[['sport','Du sport ?'],['smoke','Et la clope ?'],['drink',"Et l'alcool ?"],['ink','Des tatouages ?']]],
 ['La situation',"L'argent ne fait pas le bonheur. Mais tu vas quand même demander.",[['dip','Quel diplôme, minimum ?'],['pay','Combien par mois, minimum ?','Salaire net. Aucun plafond.'],['nest','Encore chez ses parents ?']]],
 ['Les derniers caprices','Il reste quelques personnes. Tu veux finir le travail ?',[['typ','Quel type ?',"Coche tout ce qui te va. On parle d'apparence, pas de nationalité."],['rel','Quelle religion ?','Coche tout ce qui te va.'],['astro','Allez, le signe astro','Coche tout ce qui te va. Oui, on en est là.']]]];
 const ALL=CHAP.flatMap((c,i)=>c[2].map((q,j)=>[...q.concat(['']).slice(0,3),i,j]));
-const steps=()=>ALL.filter(([k])=>k=='ok'?ON:k=='hair'?!S.sex:k=='tint'?S.sex||S.hair!=2:true);
-const FRESH=()=>({k:ON?'ok':'sex',seen:[],sex:0,a0:25,a1:35,solo:0,kid:0,h0:HMIN,h1:HMAX,body:[],eye:[],tint:[],sport:0,hair:0,dip:0,pay:0,nest:0,smoke:0,drink:0,ink:0,typ:[],rel:[],astro:[],J:0,ok:null});
+const steps=()=>ALL.filter(([k])=>k=='ok'?ON:k=='qui'?ON&&S.ok===true:k=='hair'?!S.sex:k=='tint'?S.sex||S.hair!=2:true);
+const FRESH=()=>({k:ON?'ok':'sex',seen:[],sex:0,a0:25,a1:35,solo:0,kid:0,h0:HMIN,h1:HMAX,body:[],eye:[],tint:[],sport:0,hair:0,dip:0,pay:0,nest:0,smoke:0,drink:0,ink:0,typ:[],rel:[],astro:[],J:0,ok:null,qui:null});
 const OFF={solo:{solo:0},kid:{kid:0},size:{h0:HMIN,h1:HMAX},body:{body:[]},eye:{eye:[]},tint:{tint:[]},sport:{sport:0},hair:{hair:0},dip:{dip:0},pay:{pay:0},nest:{nest:0},smoke:{smoke:0},drink:{drink:0},ink:{ink:0},typ:{typ:[]},rel:{rel:[]},astro:{astro:[]}};
 let S=FRESH();
 const used=k=>k=='size'?S.h0>HMIN||S.h1<HMAX:Array.isArray(S[k])?S[k].length>0:!!S[k];
@@ -524,18 +523,12 @@ const statKeys=()=>{
 };
 let given=false,dropped=false; // une participation par visite, pour ne pas fausser les totaux
 const post=cles=>CFG.demo?Promise.resolve():fetch(CFG.url+'/compter',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cles}),credentials:'omit',referrerPolicy:'no-referrer'}).then(q=>{if(!q.ok)throw 0;return q.json()});
-/* « Tu es… » : facultatif, compté à part, sans rien qui dise le sexe recherché */
-const demande=cles=>{
-  const d=$('qui');d.hidden=false;
-  d.querySelectorAll('button').forEach(b=>b.onclick=()=>{
-    d.hidden=true;const q=b.dataset.q;if(!q)return;
-    post(cles.map(k=>k.slice(2)).filter(k=>!/hair/.test(k)).map(k=>q+'|'+k)).then(()=>{$('sent').textContent='Merci, ta réponse est comptée à part.'}).catch(()=>{$('sent').textContent="Ta réponse n'est pas passée. Tant pis, on t'aime quand même."});
-  });
-};
+/* « Et toi, tu es… » : facultatif, compté à part, sans rien qui dise le sexe recherché */
+const compteQui=cles=>S.qui&&post(cles.map(k=>k.slice(2)).filter(k=>!/hair/.test(k)).map(k=>S.qui+'|'+k)).catch(()=>{});
 const count=()=>{
   if(!ON||!S.ok||given)return;given=true;
   const cles=statKeys(); // les critères du verdict, avant tout « effort »
-  post(cles).then(q=>{if(q?.v>1||CFG.demo)demande(cles);$('sent').hidden=false;$('sent').textContent=CFG.demo?"Aperçu : ici, rien n'est envoyé. Sur le vrai site, tes choix seraient comptés.":'Tes choix sont comptés dans les stats, sans ton nom.'}).catch(()=>{given=false});
+  post(cles).then(q=>{if(q?.v>1)compteQui(cles);$('sent').hidden=false;$('sent').textContent=CFG.demo?"Aperçu : ici, rien n'est envoyé. Sur le vrai site, tes choix seraient comptés.":'Tes choix sont comptés dans les stats, sans ton nom.'}).catch(()=>{given=false});
 };
 const countDrop=k=>{if(!ON||!S.ok||!given||dropped||PRIVE.includes(k))return;dropped=true;post([(S.sex?'f':'h')+'|lache|'+k]).catch(()=>{})};
 
@@ -583,11 +576,15 @@ const draw=()=>{
   else{
     const [k,q,h]=L[i],first=inC[0]==L[i];$('trans').textContent=CHAP[ch][1];$('trans').hidden=!first;$('q').textContent=q;$('help').textContent=h||'';$('help').hidden=!h;
     $('defi').hidden=defi===null||i>1;if(defi!==null)$('defi').textContent=`Ton pote en est à ${pct(defi)}. Qui est le plus difficile de vous deux ?`;
-    $('back').hidden=!i;$('next').hidden=k in PICKS||k=='ok';$('fast').hidden=ch<2;
+    $('back').hidden=!i;$('next').hidden=k in PICKS||k=='ok'||k=='qui';$('fast').hidden=ch<2;
     $('next').textContent=i==L.length-1?'Détruire mes illusions':'Suivant';
     if(k=='ok'){
       $('body').innerHTML='<div class="pick"><button data-v="1" aria-pressed="'+(S.ok===true)+'">Oui, j\'ai 18 ans ou plus</button><button data-v="0" aria-pressed="'+(S.ok===false)+'">Non, je joue sans</button></div><p id="okp">On ajoute seulement +1 à des totaux, comme « 1,80 m : 412 personnes ». Ton type et ta religion ne sont jamais envoyés. <a href="mentions.html#donnees">Le détail</a></p>';
       $('body').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.ok=b.dataset.v=='1';step(1)});
+    }
+    else if(k=='qui'){
+      $('body').innerHTML='<div class="pick">'+[['jh','Un homme'],['jf','Une femme'],['ja','Autre'],['','Je préfère pas dire']].map(([v,t])=>`<button data-v="${v}" aria-pressed="${S.qui===v}">${t}</button>`).join('')+'</div><p id="okp">En choisissant une réponse, tu acceptes ce comptage. « Je préfère pas dire » n\'ajoute rien. <a href="mentions.html#donnees">Le détail</a></p>';
+      $('body').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.qui=b.dataset.v;step(1)});
     }
     else if(k in PICKS)pick(k);
     else if(k=='age')dual(18,59,'a0','a1','Âge minimum','Âge maximum');
@@ -606,7 +603,7 @@ $('next').onclick=()=>step(1);
 $('back').onclick=()=>step(-1);
 $('effort').onclick=()=>{GAGS.stop();tais();$('moi').hidden=true;bilan=null;surMoi=false;drawCard();effort();haut()};
 $('fast').onclick=()=>go('end');
-$('reset').onclick=()=>{joues=new Set();dernier='';dn=0;tire();$('qui').hidden=true;$('sent').hidden=true;S={...FRESH(),ok:S.ok};go('sex')};
+$('reset').onclick=()=>{joues=new Set();dernier='';dn=0;tire();$('sent').hidden=true;S={...FRESH(),ok:S.ok,qui:S.qui};go('sex')};
 $('formats').querySelectorAll('button').forEach(o=>o.onclick=()=>{format=o.dataset.f;drawCard()});
 $('quelle').querySelectorAll('button').forEach(o=>o.onclick=()=>{surMoi=o.dataset.c=='1';drawCard()});
 $('revoir').onclick=()=>{haut();fin(1)};
