@@ -1,7 +1,7 @@
 /* Mon type : Bob et Charline, le couple du premier rang. [au masculin|au féminin] : celui ou celle qui s'inquiète est du sexe recherché.
    Chaque échange s'ouvre sur « Toujours là, Bob ? » ou « Toujours là, Charline ? », puis une réponse, puis la chute. */
 window.DUO={
-age:[["Je le sens pas. Je vais dégager en premier, comme au foot.","T'inquiète. Moi non plus, je t'aurais pas pris[|e]."],["Oui. Si c'était à refaire, tu me choisirais ?","Je referais quoi, l'erreur ?"]],
+age:[["Je le sens pas. Je vais dégager en premier.","Normal. Moi aussi, je t'aurais [viré|virée]."],["Oui. Si c'était à refaire, tu me choisirais ?","Je referais quoi, l'erreur ?"]],
 solo:[["Faut être libre. Du coup, je peux partir ?","La porte est ouverte depuis trois ans."]],
 kid:[["Sans enfant. Là, je suis tranquille.","J'en ai déjà [un|une]. [Il|Elle] est en train de me parler."]],
 kid2:[["Déjà parent. Ça compte, le chat ?","Le chat, lui, il est propre."]],

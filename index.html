@@ -8,10 +8,10 @@
 <link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png">
 <meta property="og:type" content="website"><meta property="og:url" content="https://mezusky.github.io/montype/"><meta property="og:title" content="Mon type. L'amour est aveugle. Visiblement, pas toi."><meta property="og:description" content="Choisis tes critères, regarde l'amphi se vider, et découvre combien de personnes correspondent vraiment en France."><meta property="og:image" content="https://mezusky.github.io/montype/partage.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Quiz de dating humoristique en français : dix-neuf questions en cinq chapitres sur la personne idéale (âge, taille, silhouette, salaire, diplôme, tabac, type, religion, signe astro) pendant qu'une foule de silhouettes se vide. Verdict à la fin : le pourcentage et le nombre estimé de personnes en France, une carte à partager et une vanne par critère. Dégradé rose orangé et fond pêche. Aussi appelé calculateur de critères ou delusion calculator français.">
-<script src="config.js?v=13"></script>
-<script src="bonshommes.js?v=13"></script>
-<script src="gags.js?v=13"></script>
-<script src="duo.js?v=13"></script>
+<script src="config.js?v=14"></script>
+<script src="bonshommes.js?v=14"></script>
+<script src="gags.js?v=14"></script>
+<script src="duo.js?v=14"></script>
 <style>
 @font-face{font-family:Gabarito;src:url(gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
 :root{color-scheme:light dark;--g1:light-dark(#ff7184,#b83a55);--g2:light-dark(#ffa152,#c2652a);--on:light-dark(#411329,#fff);--bg:light-dark(#fff0e6,#260b16);--ink:light-dark(#411329,#ffe9e2);--opt:light-dark(#fff,#431a2a);--edge:light-dark(#ba6171,#b56c80);--sel:light-dark(#ffd6df,#6d2140);--mark:light-dark(#ae164a,#ff9db4);--go:#d92b4b;--line:light-dark(#f0c8bb,#5a2a3a);--hot:light-dark(#b8193f,#ff9a8f)}
@@ -367,14 +367,15 @@ const bulle=(q,t,ms)=>{
 };
 const tais=()=>{clearTimeout(dt1);clearTimeout(dt2);$('egg').hidden=true};
 const dit=t=>{const [m,f]=/^[^\[]*\|/.test(t)?t.split('|'):[t,t];return g(S.sex?f:m)};
-const dejaDit=new Set(),redit=k=>dejaDit.has(k)||(dejaDit.add(k),false);
+let dialogues=0;const dejaDit=new Set(),redit=k=>dejaDit.has(k)||(dejaDit.add(k),false);
 const parle=(quoi,pret)=>{ // pret : appelé à la chute, la question suivante peut arriver
   tais();const end=S.k=='end',la=!!GAGS.ou()?.b,k=dernier;
   const L=DUO[quoi&&la?quoi:end?(la?'fin':'fin_parti'):!la?'parti':S.k=='age'&&!k?'age':redit(k)?'divers':[S[k]==2&&k+'2',k,'divers'].find(q=>q&&DUO[q])];
   const [rep,chute]=L[(end&&!quoi?S.J:dn++)%L.length];
-  const v=pret?[850,1750,1150]:[1200,3000,0];
-  bulle('a',S.sex?'Toujours là, Charline ?':'Toujours là, Bob ?',v[0]+300);
-  dt1=setTimeout(()=>{bulle(la?'b':'a',dit(rep),v[1]+300);dt1=setTimeout(()=>{bulle('a',dit(chute),4200);if(pret)dt3=setTimeout(pret,v[2])},v[1])},v[0]);
+  /* Chaque bulle reste le temps d'être lue : plus la phrase est longue, plus elle dure. La toute première laisse le temps de repérer le couple */
+  const A=S.sex?'Toujours là, Charline ?':'Toujours là, Bob ?',R=dit(rep),C=dit(chute),lire=t=>Math.max(1900,1000+t.length*46),t0=dialogues++?1400:2000;
+  bulle('a',A,t0+300);
+  dt1=setTimeout(()=>{bulle(la?'b':'a',R,lire(R)+300);dt1=setTimeout(()=>{bulle('a',C,lire(C)+1800);if(pret)dt3=setTimeout(pret,lire(C))},lire(R))},t0);
 };
 cv.addEventListener('pointerdown',e=>{const b=cv.getBoundingClientRect(),X=e.clientX-b.left,Y=e.clientY-b.top,o=GAGS.ou();if(o&&!GAGS.occupe()&&[o.a,o.b].some(p=>p&&Math.abs(X-p.x)<Math.max(26,p.r)&&Y>p.y-14))parle()});
 cv.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||!$('egg').hidden)return;const b=cv.getBoundingClientRect(),X=e.clientX-b.left,Y=e.clientY-b.top,o=GAGS.ou();const s=o&&!GAGS.occupe()&&[o.a,o.b].some(p=>p&&Math.abs(X-p.x)<p.r*.8&&Y>p.y);if(s&&!cv.vu)parle();cv.vu=s;cv.style.cursor=s?'pointer':''});
@@ -534,7 +535,7 @@ const result=()=>{
   const hors=k=>{const h=NOMS[k]?.filter((_,i)=>!S[k].includes(i))||[];return h.length&&h.length<4?`Tu as écarté : ${h.join(', ')}. `:''};
   /* Gravité : la part éliminée parmi les gens qui cochent tout le reste. Silhouette, type et religion restent à part, sans jugement */
   const R=ranked().map(o=>({...o,e:o.n>0&&o.now<=o.n?1-o.now/o.n:null})),niv=o=>['body','typ','rel'].includes(o.k)?3:o.e===null?2:o.e>=.6?0:o.e>=.3?1:2;
-  const NIV=[["T'as fumé quoi ?","Ceux-là vident la salle à eux seuls."],['Ça se discute','Pas délirant. Mais pas gratuit.'],['Bon, ça passe','Tu peux souffler. Pas longtemps.'],['Ça, ça te regarde','On compte, on juge pas.']];
+  const NIV=[["T'as fumé quoi ?","Chacun de ces critères élimine plus de 6 personnes sur 10."],['Ça se discute','Chacun élimine entre 3 et 6 personnes sur 10.'],['Bon, ça passe','Chacun élimine moins de 3 personnes sur 10.'],['Ça, ça te regarde','On compte, on juge pas.']];
   const G=[0,1,2,3].flatMap(v=>R.filter(o=>niv(o)==v).map(o=>({...o,v}))),vus=G.length>8&&!tout?5:G.length;let v0=-1;
   $('rows').innerHTML=G.slice(0,vus).map(({k,n,now,e,v})=>{const [lab,val,j]=dossier[k](),p=e===null?0:Math.min(99,Math.round(e*100)),t=v!=v0?`<div class="niv n${v}"><h3>${NIV[v][0]}</h3><p>${NIV[v][1]}</p></div>`:'';v0=v;
     return `${t}<div class="row n${v}"><p><b>${lab} : ${val}</b></p><p class="j">${say(j,S.J).replace(/ ([?!:])/g,"\u00a0$1")}</p>${e===null?'':`<div class="jauge"><i style="width:${Math.max(2,p)}%"></i></div><small><strong>${p<1?'Presque personne éliminé':e>.99?"Plus de 99 % d'éliminés":p+" % d'éliminés"}</strong> parmi ceux qui restaient. ${hors(k)}${n>=10?`Sans ça : ${env(n)}${now>=10?` au lieu de ${env(now).replace('environ ','')}`:''}.`:''}</small>`}</div>`}).join('');
@@ -594,7 +595,7 @@ const GAG={
   tint:()=>S.tint.length&&['cheveux',{teinte:['#6b3f2a','#e2b77c','#c9582b'][S.tint[0]]}],sport:()=>S.sport&&[S.sport==2?'course':'sport'],smoke:()=>S.smoke==1&&['tabac'],
   dip:()=>S.dip>1&&['diplome'],pay:()=>PAY[S.pay]>=2500&&['salaire'],astro:()=>S.astro.length&&['astro',{signe:S.astro[0]}]};
 /* Un seul spectacle par réponse, puis la question suivante arrive. Un gag déjà vu ne fait plus attendre */
-const vusDeja=new Set(),DUREE={tabac:3,astro:3.2,salaire:2.9,yeux:2.8,rare_lettre:5,rare_valise:5};
+const vusDeja=new Set(),DUREE={tabac:3.8,astro:4.4,salaire:3.6,yeux:3.6,rare_lettre:8.4,rare_valise:8.4};
 let cumul=0,passe1=null,nbSpec=0,dt3=0;
 const choisir=k=>{const a=!joues.has(k)&&GAG[k]?.();if(!a)return null;joues.add(k);return a};
 const attendre=(suite,garde,muet)=>{ // cache la question, et renvoie la fonction qui passe à la suite
@@ -668,12 +669,12 @@ const step=d=>{
   const L2=steps(),n=L2[L2.findIndex(x=>x[0]==q)+1]?.[0]||'end',ch=k=>L2.find(x=>x[0]==k)?.[3],suite=g=>go(n,g);
   if(still.matches)return go(n);
   live();const a=choisir(q),speciale=n=='dip'&&rare&&rare!='rare_mur';
-  if(a&&(vusDeja.has(a[0])||cumul>13&&!['pay','astro'].includes(q))){go(n);if(n!='end')GAGS.play(a[0],{...a[1],max:DUREE[a[0]]||2.5},0,300);return}
+  if(a&&(vusDeja.has(a[0])||cumul>22&&!['pay','astro'].includes(q))){go(n);if(n!='end')GAGS.play(a[0],{...a[1],max:DUREE[a[0]]||3.2},0,300);return}
   if(a||speciale){
     const nom=a?a[0]:rare,o=a?a[1]:{elle:!!S.sex},f=attendre(suite);vusDeja.add(nom);tais();if(!a)rare=null;
-    return GAGS.play(nom,{...o,max:DUREE[nom]||2.5},()=>f(),crit?420:150);
+    return GAGS.play(nom,{...o,max:DUREE[nom]||3.2},()=>f(),crit?420:150);
   }
-  if(n!='end'&&(n=='age'||ch(n)!=ch(q))&&cumul<13){const f=attendre(suite,true);dt3=setTimeout(()=>parle(null,()=>f()),crit?500:150);return}
+  if(n!='end'&&(n=='age'||ch(n)!=ch(q))&&cumul<24){const f=attendre(suite,true);dt3=setTimeout(()=>parle(null,()=>f()),crit?500:150);return}
   if(crit){const f=attendre(suite,false,true);dt3=setTimeout(()=>f(),480);return}
   go(n);
 };
