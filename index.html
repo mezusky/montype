@@ -8,10 +8,10 @@
 <link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png">
 <meta property="og:type" content="website"><meta property="og:url" content="https://mezusky.github.io/montype/"><meta property="og:title" content="Mon type. L'amour est aveugle. Visiblement, pas toi."><meta property="og:description" content="Choisis tes critères, regarde l'amphi se vider, et découvre combien de personnes correspondent vraiment en France."><meta property="og:image" content="https://mezusky.github.io/montype/partage.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Quiz de dating humoristique en français : dix-neuf questions en cinq chapitres sur la personne idéale (âge, taille, silhouette, salaire, diplôme, tabac, type, religion, signe astro) pendant qu'une foule de silhouettes se vide. Verdict à la fin : le pourcentage et le nombre estimé de personnes en France, une carte à partager et une vanne par critère. Dégradé rose orangé et fond pêche. Aussi appelé calculateur de critères ou delusion calculator français.">
-<script src="config.js?v=3"></script>
-<script src="bonshommes.js?v=3"></script>
-<script src="gags.js?v=3"></script>
-<script src="duo.js?v=3"></script>
+<script src="config.js?v=4"></script>
+<script src="bonshommes.js?v=4"></script>
+<script src="gags.js?v=4"></script>
+<script src="duo.js?v=4"></script>
 <style>
 @font-face{font-family:Gabarito;src:url(gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
 :root{color-scheme:light dark;--g1:light-dark(#ff7184,#b83a55);--g2:light-dark(#ffa152,#c2652a);--on:light-dark(#411329,#fff);--bg:light-dark(#fff0e6,#260b16);--ink:light-dark(#411329,#ffe9e2);--opt:light-dark(#fff,#431a2a);--edge:light-dark(#ba6171,#b56c80);--sel:light-dark(#ffd6df,#6d2140);--mark:light-dark(#ae164a,#ff9db4);--go:#d92b4b;--line:light-dark(#f0c8bb,#5a2a3a);--hot:light-dark(#b8193f,#ff9a8f)}
@@ -22,12 +22,12 @@ body{margin:0;background:linear-gradient(100deg,var(--g1),var(--g2)) no-repeat,v
 h1,h2,h3{font-weight:900;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
 .in{max-width:760px;margin:auto;padding-inline:max(16px,4vw)}
 button{font:700 17px/1.2 Gabarito,system-ui,sans-serif;color:var(--ink);background:none;border:0;border-radius:999px;padding:12px 18px;min-height:48px;cursor:pointer;transition:background .15s,box-shadow .15s}
-button:hover{text-decoration:underline;text-underline-offset:4px}
+@media (hover:hover){button:hover{text-decoration:underline;text-underline-offset:4px}}
 button.go{background:var(--go);color:#fff;padding-inline:26px;box-shadow:0 4px 0 #8f1431}
-button.go:hover{background:#c51f3f;text-decoration:none}
+@media (hover:hover){button.go:hover{background:#c51f3f;text-decoration:none}}
 button.sec{background:var(--opt);box-shadow:inset 0 0 0 1.5px var(--edge)}
 .opts button,.pick button{background:var(--opt);box-shadow:inset 0 0 0 1.5px var(--edge),0 3px 0 var(--line)}
-.opts button:hover,.pick button:hover{box-shadow:inset 0 0 0 3px var(--edge),0 3px 0 var(--line);text-decoration:none}
+@media (hover:hover){.opts button:hover,.pick button:hover{box-shadow:inset 0 0 0 3px var(--edge),0 3px 0 var(--line);text-decoration:none}}
 .opts button[aria-pressed=true],.pick button[aria-pressed=true]{background:var(--sel);box-shadow:inset 0 0 0 3px var(--mark)}
 [aria-pressed=true]::before{content:"✓";color:var(--mark);font-weight:900;margin-right:8px}
 :focus-visible{outline:3px solid var(--hot);outline-offset:3px}
@@ -80,7 +80,7 @@ input[type=range]::-moz-range-track{background:none}
 <section id="quiz">
 <p id="defi" hidden></p><p id="trans"></p><h2 id="q" tabindex="-1"></h2><p id="help"></p>
 <div id="body"></div>
-<div class="nav"><button id="back">Retour</button><button id="skip" aria-label="Passer ce chapitre">Passer</button><button id="fast">Verdict direct</button><button id="next" class="go">Suivant</button></div>
+<div class="nav"><button id="back">Retour</button><button id="fast">Verdict direct</button><button id="next" class="go">Suivant</button></div>
 </section>
 <style>
 #card{display:block;width:min(100%,460px);aspect-ratio:4/5;margin:0 auto 10px;border-radius:26px;outline:0;background:var(--line)}
@@ -89,10 +89,12 @@ input[type=range]::-moz-range-track{background:none}
 #said{text-align:center;font-weight:700;margin:12px 0 0;min-height:1.5em}
 #deal{display:grid;gap:10px;max-width:520px;margin:18px auto 0}
 #deal button{background:var(--opt);box-shadow:inset 0 0 0 1.5px var(--edge),0 3px 0 var(--line);border-radius:20px;text-align:left;display:flex;justify-content:space-between;gap:14px;align-items:center}
-#deal button:hover{text-decoration:none;background:var(--sel)}
+@media (hover:hover){#deal button:hover{text-decoration:none;background:var(--sel)}}
 #deal b{color:var(--hot);flex:none}
 #sent{text-align:center;font-size:15px;margin:14px 0 0}
-.enc{background:var(--sel);border-radius:24px;padding:20px 22px;margin:26px 0 0}#res .enc h2{margin:0 0 6px;font-size:clamp(24px,5vw,32px)}.enc p{margin:0 0 14px}.enc small{font-size:15px;display:block}#dates{font-size:19px;font-weight:700;line-height:1.35;margin-bottom:8px}
+#dates{font-size:19px;font-weight:700;line-height:1.35;margin-bottom:8px}
+.pli{border-top:2px solid var(--line);padding:4px 0}.pli:last-of-type{border-bottom:2px solid var(--line)}.pli summary{font-size:18px;min-height:56px;justify-content:space-between;gap:12px;list-style:none}.pli summary::-webkit-details-marker{display:none}.pli summary::after{content:"+";font-size:28px;line-height:1;color:var(--hot)}.pli[open] summary::after{content:"–"}.pli>small{font-size:15px;display:block}.pli[open]{padding-bottom:18px}#effort,#revoir{text-decoration:underline;text-underline-offset:5px}
+.std{background:var(--sel);border-radius:22px;padding:16px 20px;margin:0 0 14px}.std p{margin:0 0 10px;font-size:18px;line-height:1.35}.std b{color:var(--hot)}#moi .vrai{font-size:19px;line-height:1.4;margin:0 0 4px;padding-left:16px;border-left:4px solid var(--mark)}#moib #stop{background:none;box-shadow:none;text-align:center;font-size:16px;min-height:48px;text-decoration:underline;text-underline-offset:5px}
 #moi{margin-bottom:26px}#moin{margin:0;font-weight:700;color:var(--hot)}#res #moiq{margin:4px 0 16px;outline:0}#moi .res{font-size:21px;font-weight:700;line-height:1.3;margin:0 0 14px}
 .form{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:center;align-items:center;margin:14px 0 4px}
 .seg{display:flex;background:var(--opt);border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--edge)}.seg button{font-size:16px;padding:10px 18px}.seg button[aria-pressed=true]{background:var(--sel);box-shadow:inset 0 0 0 3px var(--mark)}
@@ -114,16 +116,17 @@ input[type=range]::-moz-range-track{background:none}
 <div id="lache" hidden><h2>Tu lâches quoi ?</h2><div id="deal"></div></div>
 <p id="said" role="status"></p>
 <img id="card" alt="" tabindex="-1">
-<div class="form"><div class="seg" role="group" aria-label="Quelle carte" id="quelle" hidden><button data-c="0">Mon verdict</button><button data-c="1">Et moi ?</button></div><div class="seg" role="group" aria-label="Format de la carte" id="formats"><button data-f="post">Publication</button><button data-f="story">Story</button></div><label><input type="checkbox" id="cache"> Cacher mes critères</label></div>
-<div class="acts"><button id="share" class="go">Partager ma carte</button><button id="defier" class="sec">Défier un pote</button><button id="effort" class="sec">OK, je fais un effort</button><button id="revoir" class="sec">Revoir la fin</button><button id="save" class="sec">Télécharger</button></div>
+<div class="form"><div class="seg" role="group" aria-label="Quelle carte" id="quelle" hidden><button data-c="0">Mon verdict</button><button data-c="1">Et moi ?</button></div><div class="seg" role="group" aria-label="Format de la carte" id="formats"><button data-f="post">Publication</button><button data-f="story">Story</button></div></div>
+<div class="acts" style="margin-top:12px"><button id="test" class="go">Et toi, tu passes ?</button></div>
+<p class="tip" id="testp" style="margin:8px 0 14px">Tes propres critères, mais posés à toi. Rien n'est envoyé.</p>
+<div class="acts" style="margin-top:10px"><button id="share" class="sec">Partager ma carte</button><button id="effort">OK, je fais un effort</button></div>
 <p id="partage" role="status"></p>
 <p id="sent" role="status" hidden></p>
-<div class="enc" id="encmoi"><h2>Et toi, tu passes ?</h2><p>Tes propres critères, mais posés à toi. Sois honnête, personne ne regarde. Rien n'est envoyé.</p><button id="test" class="go">Passer mon propre test</button></div>
-<div class="enc"><h2>Combien de rencards ?</h2><p id="dates"></p><small>En moyenne, à un rencard par semaine avec des gens de cet âge pris au hasard. L'amour, lui, ne lit pas les statistiques.</small></div>
-<h2>Ton dossier, critère par critère</h2>
-<p style="margin:0">Du plus coupable au plus innocent.</p>
-<div id="rows"></div>
-<div class="acts" style="margin-top:28px"><button id="reset" class="go">Nouvelle partie, nouvelle vanne</button></div>
+<details class="pli"><summary>Défier un pote et autres options</summary><div class="form"><label><input type="checkbox" id="cache"> Cacher mes critères sur la carte</label></div><div class="acts"><button id="defier" class="sec">Défier un pote</button><button id="save" class="sec">Télécharger</button></div></details>
+<details class="pli"><summary id="dosn">Voir tout mon dossier</summary>
+<h2>Combien de rencards ?</h2><p id="dates"></p><small>En moyenne, à un rencard par semaine avec des gens de cet âge pris au hasard. L'amour, lui, ne lit pas les statistiques.</small>
+<h2>Critère par critère</h2><p style="margin:0">Du plus coupable au plus innocent.</p><div id="rows"></div></details>
+<div class="acts" style="margin-top:28px"><button id="reset" class="sec">Nouvelle partie, nouvelle vanne</button><button id="revoir">Revoir la fin</button></div>
 </section>
 <style>
 footer{border-top:2px solid var(--line);margin-top:40px;padding-top:18px;font-size:15px}
@@ -377,7 +380,7 @@ const verdict=()=>{const r=calc(S),t=tier(r.p),q=secret();return {r,rank:q?q[0]:
 const SITE='https://mezusky.github.io/montype/';
 /* À quoi ressemble ce nombre de gens, en vrai */
 const image=n=>n<1?"Même l'ascenseur est vide.":n<=8?'Ça tient dans un ascenseur.':n<=60?'Ça tient dans un bus.':n<=500?'Ça tient dans un TGV.':n<=2000?'Ça tient dans une salle des fêtes. Une grande.':n<=20000?'Ça tient dans une salle de concert.':n<=80000?'Ça tient dans le Stade de France.':`De quoi remplir ${nf(round(n/80000))} Stade${n>=120000?'s':''} de France.`;
-let format=matchMedia('(pointer:coarse)').matches?'story':'post',cache=false,fichier=null;
+let format='post',cache=false,fichier=null;
 /* e : place à répartir, nb : critères affichés. Un premier passage mesure, le second remplit */
 const dessine=fmt=>{let nb=3;dessine1(fmt,0,3);if(dessine.marge<30){nb=2;dessine1(fmt,0,2)}return dessine1(fmt,Math.max(0,dessine.marge-34),nb)};
 const dessine1=(fmt,e,nb)=>{const E=Math.min(e,240);
@@ -428,9 +431,11 @@ const dessineMoi=fmt=>{
   x.textAlign='center';if(st){write(x,'Et toi, tu passes ?',540,bas+28,952,50,900,'#411329',1,1);x.fillStyle='#411329';x.beginPath();x.roundRect(190,bas+92,700,74,37);x.fill();write(x,'mezusky.github.io/montype',540,bas+107,660,40,700,'#fff',1,1)}else write(x,'mezusky.github.io/montype',540,bas+22,952,40,900,'#411329',1,1);
   return c;
 };
+/* Avant le test, on pousse le test. Après, on pousse le partage */
+const boutons=()=>{const q=mesQ().length>0;$('test').hidden=!q;$('testp').hidden=!q||!!bilan;$('test').className=bilan?'sec':'go';$('test').textContent=bilan?'Refaire mon test':'Et toi, tu passes ?';$('share').className=bilan||!q?'go':'sec'};
 const drawCard=()=>{
   const {r,rank,joke}=verdict(),moi=surMoi&&bilan,c=moi?dessineMoi(format):dessine(format),nom=`mon-type-${moi?'et-moi-':''}${format}.png`;fichier=null;
-  $('quelle').hidden=!bilan;$('quelle').querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',(o.dataset.c=='1')==!!moi));$('cache').parentNode.hidden=!!moi;
+  $('quelle').hidden=!bilan;$('quelle').querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',(o.dataset.c=='1')==!!moi));$('cache').parentNode.hidden=!!moi;boutons();
   $('card').src=c.toDataURL('image/png');$('card').className=format;
   $('card').alt=moi?`Mes exigences : ${pct(r.p)}. Et moi ? ${bilan.oui} sur ${bilan.sur}. ${bilan.mot}`:`${pct(r.p)} des ${who()} ${ages()}, soit ${env(r.n)} en France. ${rank} ${joke}`;
   c.toBlob(q=>{fichier=new File([q],nom,{type:'image/png'});
@@ -458,27 +463,36 @@ const mesQ=()=>{
   size:()=>`Tu fais ${sizeTxt()} ? Sans les chaussures.`,eye:()=>`T'as les yeux ${bas(S.eye.map(i=>EYES[i]))} ?`,hair:()=>S.hair==1?"T'as encore tous tes cheveux ?":'Toi aussi, ça se dégarnit ?',tint:()=>`T'as les cheveux ${bas(S.tint.map(i=>TINTS[i]))} ? Au naturel.`,
   sport:()=>`Tu fais du sport ${PICKS.sport[S.sport].toLowerCase()} ? L'abonnement seul, ça compte pas.`,dip:()=>`T'as ${PICKS.dip[S.dip].replace('Le','le').replace('Bac','bac')} ?`,pay:()=>`Tu gagnes ${payTxt()}${PAY[S.pay]<83333?' par mois':''} ?`,nest:()=>"T'as quitté tes parents, toi ?",
   smoke:()=>S.smoke==1?'Tu fumes jamais ? Même en soirée ?':'Tu fumes ?',drink:()=>['','Tu bois toutes les semaines ?','Tu bois peu ou pas ? Vraiment ?','Tu bois zéro alcool ?'][S.drink],ink:()=>S.ink==1?"T'as des tatouages ?":"T'as zéro tatouage ?",astro:()=>`T'es ${S.astro.map(i=>SIGNS[i]).join(' ou ')} ?`};
-  return ranked().map(q=>q.k).filter(k=>k!='age'&&Q[k]&&used(k)).slice(0,6).concat('age').map(k=>Q[k]());
+  return ranked().map(q=>q.k).filter(k=>k!='age'&&Q[k]&&used(k)).slice(0,6).concat('age').map(k=>[k,Q[k]()]);
 };
 const haut=()=>scrollTo(0,0);
 const MOTS=[[0,"Même toi, tu te bloques."],[.2,"T'as rédigé une offre à laquelle tu ne peux pas postuler."],[.3,"Ton miroir vient de déposer une réclamation."],[.4,"T'as des exigences de luxe et un dossier incomplet."],[.5,"Tu pourrais au moins faire la moitié du chemin."],[.65,"Tu commences à devenir fréquentable. Selon toi-même."],[.8,"Encore un effort et tu pourras t'adresser la parole."],[.999,"Même toi, tu rates le casting d'un cheveu."],[1,"Bonne nouvelle, t'as trouvé quelqu'un. C'est toi."]];
+/* Quand on exige et qu'on répond non : on vise l'exigence, jamais la personne */
+const NON={age:"Le calendrier, c'est que pour les autres ?",solo:"Ah. Et la personne à la maison, elle est au courant ?",kid:"Ah. Ton règlement prévoit des dérogations.",size:"Tu mets la barre haute. Pour les autres.",eye:"Le nuancier, c'est que pour les candidatures ?",tint:"Le cahier des charges s'arrête au miroir.",hair:"Encore une règle écrite sans consulter les intéressés.",sport:"Ton sport préféré, c'est fixer des objectifs aux autres.",dip:"T'as demandé les copies sans rendre la tienne.",pay:"Tu recrutes au-dessus de ta propre grille salariale.",nest:"Le règlement intérieur vaut surtout pour l'extérieur.",smoke:"Ton exigence vient de partir en fumée.",drink:"On trinque à la cohérence ?",ink:"T'as pas lu les petites lignes de ton propre contrat.",astro:"Même les étoiles demandent des explications."};
+const VRAI=[[.2,"Et si t'accordais aux autres un peu de la souplesse que tu t'accordes ?"],[.4,"Quelqu'un de différent de toi, c'est pas un défaut. C'est même souvent le principe."],[.6,"Dans toute ta liste, qu'est-ce qui compte vraiment pour être bien à deux ?"],[.8,"Tu sais ce que tu cherches. Garde juste une place pour les bonnes surprises."],[1,"Tu cherches quelqu'un qui te ressemble. Pense aussi à ce qui serait différent."]];
 const passe=()=>{
-  GAGS.stop();tais();const Q=mesQ();let i=0,oui=0,sur=0;$('lache').hidden=true;$('said').textContent='';$('moi').hidden=false;haut();
-  const suite=v=>{if(v!==null){sur++;oui+=v}i++;i<Q.length?pose():bilanFin()};
-  const pose=()=>{$('moin').textContent=`Ton propre test, ${i+1} sur ${Q.length}`;$('moiq').textContent=Q[i].replace(/ \?/g,'\u00a0?');$('moib').innerHTML='<button>Oui</button><button>Non</button><button>Ça me concerne pas</button>';[...$('moib').children].forEach((o,n)=>o.onclick=()=>suite([1,0,null][n]));$('moiq').focus({preventScroll:true})};
-  const bilanFin=()=>{
-    const s=sur?oui/sur:0;if(!sur){$('moin').textContent='Ton propre test';$('moiq').textContent="Rien ne te concerne. Pratique.";$('moib').innerHTML='';return}
-    bilan={oui,sur,mot:MOTS.find(q=>s<=q[0])[1]};surMoi=true;drawCard();
-    $('moin').textContent=`${oui} sur ${sur} de tes propres critères`;$('moiq').textContent=oui==sur?'Tu passes.':"T'es pas sur ta propre liste.";$('moib').innerHTML='<p class="res"></p>';$('moib').firstChild.textContent=bilan.mot+(oui==sur?'':" Un seul critère raté, et tu dégages. C'est ta règle.");
-    haut();
-    GAGS.play(oui==sur?'miroir':'recale',{score:s},0,300);
+  GAGS.stop();tais();const Q=mesQ(),R=[];let i=0;$('lache').hidden=true;$('said').textContent='';$('moi').hidden=false;haut();
+  const suite=v=>{const k=Q[i][0];if(v!==null)R.push([k,v]);if(v===0){GAGS.mine('rire');bulle('a',NON[k],3800)}else{$('egg').hidden=true;if(v)GAGS.mine('amour')}i++;i<Q.length?pose():bilanFin(1)};
+  const pose=()=>{const libre=['tint','hair'].includes(Q[i][0]);$('moin').textContent=`Ton propre test, ${i+1} sur ${Q.length}`;$('moiq').textContent=Q[i][1].replace(/ \?/g,'\u00a0?');$('moib').innerHTML='<button>Oui</button><button>Non</button>'+(libre?'<button>Ça me concerne pas</button>':'')+'<button id="stop" class="nu">Arrêter le test</button>';[...$('moib').children].forEach((o,n)=>o.onclick=o.id?()=>{$('moi').hidden=true;tais()}:()=>suite([1,0,null][n]));$('moiq').focus({preventScroll:true})};
+  const bilanFin=debut=>{
+    const sur=R.length,oui=R.filter(q=>q[1]).length;if(!sur){$('moin').textContent='Ton propre test';$('moiq').textContent='Rien ne te concerne. Pratique.';$('moib').innerHTML='';return}
+    const s=oui/sur,ok=oui==sur,rate=ok?null:R.find(q=>!q[1])[0];bilan={oui,sur,mot:MOTS.find(q=>s<=q[0])[1]};surMoi=true;drawCard();
+    $('moin').textContent=`${oui} sur ${sur} de tes propres critères`;$('moiq').textContent=ok?'Tu passes.':"T'es pas sur ta propre liste.";
+    $('moib').innerHTML='<p class="res"></p>'+(rate?'<div class="std"><p><b>Ton plus beau double standard</b><br><span></span></p></div>':'')+'<p class="vrai"></p>';
+    const m=$('moib');m.querySelector('.res').textContent=bilan.mot;m.querySelector('.vrai').textContent='Blague à part. '+VRAI.find(q=>s<=q[0])[1];
+    if(rate){const [lab,val]=dossier[rate]();m.querySelector('.std span').textContent=`${lab} : ${val}. Tu l'exiges. Toi, non.`;
+      if(OFF[rate]){const o=document.createElement('button');o.className='sec';o.textContent='Du coup, je lâche ce critère';m.querySelector('.std').append(o);
+        o.onclick=()=>{const av=calc(S);Object.assign(S,OFF[rate]);S.eff=(S.eff||0)+1;const ap=calc(S);R.splice(R.findIndex(q=>q[0]==rate),1);result();live();GAGS.stop();tais();bilanFin(0);
+          const g=ap.n-av.n;$('said').textContent=`${cnt(g).replace(/^m/,'M')}${/^m/.test(cnt(g))?'':' personnes'} de plus. Avant : ${pct(av.p)}. Maintenant : ${pct(ap.p)}.`}}}
+    haut();const dialogue=()=>{if($('moi').hidden)return;if(!ok&&GAGS.ou()?.b){bulle('b','On lui dit ?',2200);dt1=setTimeout(()=>bulle('a',"Je crois que c'est compris.",3600),2000)}else if(!ok)bulle('a',"Je crois que c'est compris.",3600)};
+    if(ok)GAGS.play('miroir',{},0,debut?300:1500);else if(debut)GAGS.play('recale',{score:s},()=>{dt1=setTimeout(dialogue,400)},900);else dt1=setTimeout(()=>parle('effort'),1500);
   };pose();
 };
 const result=()=>{
   drawCard();document.fonts?.load(`900 60px Gabarito`).then(()=>Promise.all([500,700].map(w=>document.fonts.load(`${w} 40px Gabarito`)))).then(()=>S.k=='end'&&drawCard()).catch(()=>{});
   $('rows').innerHTML=ranked().map(({k,n,now},i)=>{const [lab,val,j]=dossier[k](),m=n/now;
     return `<div class="row ${!i&&OFF[k]&&n?'top':''}"><p><b>${lab} : ${val}</b></p><p class="j">${say(j,S.J)}</p>${n===undefined?'':`<small>Sans ça, il en resterait ${env(n)}${now>=10&&m>=1.5?`, soit ${nf(m<10?Math.round(m*10)/10:round(m))} fois plus`:''}.</small>`}</div>`}).join('');
-  duel();$('dates').textContent=rencards();$('encmoi').hidden=!mesQ().length;
+  duel();$('dates').textContent=rencards();$('dosn').textContent=`Voir tout mon dossier (${ranked().length+1} vannes)`;boutons();
 };
 
 const deals=()=>{
@@ -557,9 +571,9 @@ const draw=()=>{
   [...$('prog').children].forEach((b,j)=>b.style.setProperty('--p',(j<ch?100:j>ch?0:(inC.indexOf(L[i])+1)/inC.length*100)+'%'));
   if(end){result();count()}
   else{
-    const [k,q,h]=L[i],first=inC[0]==L[i];$('trans').textContent=CHAP[ch][1];$('trans').hidden=!first;$('skip').hidden=!ch;$('q').textContent=q;$('help').textContent=h||'';$('help').hidden=!h;
+    const [k,q,h]=L[i],first=inC[0]==L[i];$('trans').textContent=CHAP[ch][1];$('trans').hidden=!first;$('q').textContent=q;$('help').textContent=h||'';$('help').hidden=!h;
     $('defi').hidden=defi===null||i>1;if(defi!==null)$('defi').textContent=`Ton pote en est à ${pct(defi)}. Qui est le plus difficile de vous deux ?`;
-    $('back').hidden=!i;$('next').hidden=k in PICKS||k=='ok';$('fast').hidden=!S.seen.includes('astro');
+    $('back').hidden=!i;$('next').hidden=k in PICKS||k=='ok';$('fast').hidden=ch<2;
     $('next').textContent=i==L.length-1?'Détruire mes illusions':'Suivant';
     if(k=='ok'){
       $('body').innerHTML='<div class="pick"><button data-v="1" aria-pressed="'+(S.ok===true)+'">Oui, j\'ai 18 ans ou plus</button><button data-v="0" aria-pressed="'+(S.ok===false)+'">Non, je joue sans</button></div><p id="okp">On ajoute seulement +1 à des totaux, comme « 1,80 m : 412 personnes ». Ton type et ta religion ne sont jamais envoyés. <a href="mentions.html#donnees">Le détail</a></p>';
@@ -580,7 +594,6 @@ const step=d=>{const L=steps(),i=L.findIndex(x=>x[0]==S.k);if(d>0&&!S.seen.inclu
   if(!gag(q,tour?cause:0)&&tour)dt1=setTimeout(()=>parle(),1200)};
 $('next').onclick=()=>step(1);
 $('back').onclick=()=>step(-1);
-$('skip').onclick=()=>{const L=steps(),c=L.find(x=>x[0]==S.k)[3];L.forEach(x=>{if(x[3]==c&&!S.seen.includes(x[0]))S.seen.push(x[0])});go(L.find(x=>x[3]==c+1)?.[0]||'end')};
 $('effort').onclick=()=>{GAGS.stop();tais();$('moi').hidden=true;bilan=null;surMoi=false;drawCard();effort();haut()};
 $('fast').onclick=()=>go('end');
 $('reset').onclick=()=>{joues=new Set();dernier='';dn=0;tire();S={...FRESH(),ok:S.ok};go('sex')};
