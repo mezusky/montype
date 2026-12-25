@@ -36,6 +36,7 @@ button.sec{background:var(--opt);box-shadow:inset 0 0 0 1.5px var(--edge)}
 </style>
 </head>
 <body>
+<script src="onglets.js" data-ici="quiz"></script>
 <style>
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;color:var(--on)}
 header h1{font-size:22px}
@@ -142,6 +143,9 @@ input[type=range]::-moz-range-track{background:none}
 <button id="suite" class="sec" hidden></button>
 <div class="enc"><h2>Combien de rencards ?</h2><p id="dates"></p><small>En moyenne, à un rencard par semaine avec des gens de cet âge pris au hasard. L'amour, lui, ne lit pas les statistiques.</small></div>
 <div class="enc"><h2>Et ton pote, il est pire que toi ?</h2><p>Envoie-lui ton score. Il joue, et on voit qui est le plus difficile.</p><button id="defier" class="go">Défier un pote</button><p id="defit" role="status"></p></div>
+<div class="enc" id="avis"><h2>Alors, tu t'es marré ?</h2><div class="opts"><button data-v="2" aria-pressed="false">Oui, trop</button><button data-v="1" aria-pressed="false">Un peu</button><button data-v="0" aria-pressed="false">Pas vraiment</button></div><p id="avisr" role="status" style="margin:14px 0 0;font-weight:700"></p></div>
+<style>#loin{margin-top:34px}#loin p{margin:0;max-width:60ch}#loin .deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:16px}#loin a{color:var(--ink);text-decoration:none;display:block}#loin img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:22px;margin-bottom:12px}#loin h3{font-size:24px;margin-bottom:4px}#loin span{display:inline-block;margin-top:8px;color:var(--hot);font-weight:700;text-decoration:underline;text-underline-offset:4px}</style>
+<div id="loin"><h2>Et si on parlait de toi ?</h2><p>Ici, t'as dit qui tu cherches. La suite raconte comment tu aimes. C'est gratuit, et t'as besoin d'aucun compte.</p><div class="deux"><a id="lv"><img src="suite-villa.webp" alt="" loading="lazy"><h3>Villa Mon type</h3><p>Ton ex saute dans la piscine. Tu fais quoi ? Tes choix dessinent ton portrait.</p><span>Entrer dans la villa</span></a><a id="lc"><img src="suite-ciel.webp" alt="" loading="lazy"><h3>Ta carte du ciel</h3><p>Le vrai ciel de ta naissance, et ce que l'astrologie y lit. À faire seul ou à deux.</p><span>Voir mon ciel</span></a></div></div>
 <div class="acts petit" style="margin-top:22px"><button id="revoir" class="nu">Revoir la fin</button><button id="reset" class="nu">Recommencer</button></div>
 </section>
 <style>
@@ -576,6 +580,10 @@ const post=cles=>CFG.demo?Promise.resolve():fetch(CFG.url+'/compter',{method:'PO
 /* Où les gens s'arrêtent : seulement après un oui, sans aucune réponse ni le sexe cherché. Un départ suivi d'un retour s'annule */
 let suivi=false,parti='',tours=0;
 const trace=(c,v)=>CFG.demo||fetch(CFG.url+'/compter',{method:'POST',body:JSON.stringify({cles:[`tous|${c}|${v}`]}),keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});
+/* Avis et envie d'aller plus loin : un simple +1, et seulement après un oui aux stats */
+let avisDit=false;const suiteVue=new Set(),plusUn=(c,v)=>{if(ON&&S.ok===true)trace(c,v)};
+$('avis').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;$('avis').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));$('avisr').innerHTML={2:"Parfait. T'as bien choisi tes critères, alors. Enfin, « bien ».",1:"On prend. Un peu, c'est déjà mieux que certains rencards.",0:'C\'est noté, et merci de le dire. Si t\'as une idée pour faire mieux, <a href="mailto:contact.mezusky@gmail.com?subject=Mon%20type" style="color:var(--hot)">écris-nous</a>.'}[v];if(!avisDit){avisDit=true;plusUn('avis',v)}};
+for(const [i,k] of [['lv','villa'],['lc','ciel']]){$(i).href=ONGLETS.L[k];if(ONGLETS.cible)$(i).target='_blank';$(i).addEventListener('click',()=>{if(!suiteVue.has(k)){suiteVue.add(k);plusUn('suite',k)}})}
 const debut=()=>{if(!suivi){suivi=true;trace('debut',1)}};
 const enRoute=()=>suivi&&S.ok===true&&!given&&S.k!='end'&&S.k!='ok';
 const absent=()=>{if(enRoute()&&!parti&&tours<3){tours++;parti=S.k;trace('quitte',parti)}};
@@ -640,7 +648,7 @@ const pick=k=>{
 };
 const draw=()=>{
   const L=steps(),i=L.findIndex(x=>x[0]==S.k),end=i<0;
-  $('quiz').hidden=end;$('res').hidden=!end;
+  $('quiz').hidden=end;$('res').hidden=!end;ONGLETS.joue(!end&&i>0);
   const ch=end?5:L[i][3],inC=L.filter(x=>x[3]==ch);
   $('stepn').textContent=end?'Verdict':`${ch+1}/5 · ${CHAP[ch][0]}`;
   [...$('prog').children].forEach((b,j)=>b.style.setProperty('--p',(j<ch?100:j>ch?0:(inC.indexOf(L[i])+1)/inC.length*100)+'%'));
