@@ -207,7 +207,7 @@ rare_mur:[9,(t,s,o)=>{
   const [A,B]=o.elle?[GARS,FILLE]:[FILLE,GARS],z=mix(1.3,1.62,e(t,.62,.74)),xa=w*.3,xb=w*.7,ri=t>.8,j=ri?abs(sin(s*16))*2.5:0;
   bon(xa,SOL-j,A.h*z,{...A,f:ri?'rire':t<.3?'neutre':'louche',g:t<.26?[1,0]:[0,.4],bras:t>.58&&t<.8?[null,[.1,-.62]]:null});
   bon(xb,SOL-(ri?abs(sin(s*16+1))*2.5:0),B.h*z,{...B,f:ri?'rire':t<.3?'neutre':'louche',g:t<.26?[-1,0]:[0,.4],bras:t>.28&&t<.55?[[-.42,-.72],null]:null});
-  dire(o.elle?'Toujours là, Charline ?':'Toujours là, Bob ?',xa,SOL-A.h*z*1.16,t,.03,.16);dire("Oui. Mais t'as vu ses critères ?",xb,SOL-B.h*z*1.16,t,.18,.42);dire("Attends qu'on lui demande si ça marche dans les deux sens.",xa,SOL-A.h*z*1.16,t,.46,.78);
+  dire(o.elle?'Toujours là, Charline ?':'Toujours là, Bob ?',xa,SOL-A.h*z*1.16,t,.03,.16);dire("Oui. Mais t'as vu ses critères ?",xb,SOL-B.h*z*1.16,t,.18,.42);dire("Attends. On va lui faire passer son propre test.",xa,SOL-A.h*z*1.16,t,.46,.78);
 }],
 /* ---- Les fins ---- */
 fin_foule:[4.2,(t,s)=>{
