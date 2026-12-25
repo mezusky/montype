@@ -1,0 +1,10 @@
+/* Les onglets communs aux modules. Cachés pendant qu'on joue. */
+window.ONGLETS=(()=>{
+const ici=document.currentScript.dataset.ici,f=location.protocol=='file:',en=/github\.io$|^localhost$|^127\./.test(location.hostname),r=ici=='quiz'?'./':'../';
+const L=f?{quiz:'Mon-type-quiz.html',villa:'Villa-Mon-type.html',ciel:'Carte-du-ciel.html',espace:'Mon-espace.html'}:en?{quiz:r,villa:r+'villa/',ciel:r+'ciel/',espace:r+'compte/'}:{quiz:'https://claude.ai/artifact/JwVo5vyAfZtxRyM1nsHgfr',villa:'https://claude.ai/artifact/LuoNEAht6xphHLKLmTcbNX',ciel:'https://claude.ai/artifact/VbzYtBTwVrKtRtbtjXPpDc',espace:'https://claude.ai/artifact/QwrVLTMNzZ9qdUraM7tVAx'};
+const cible=f||en?'':' target="_blank" rel="noopener"',N={quiz:'Le quiz',villa:'La villa',ciel:'Le ciel',espace:'Mon espace'};
+const s=document.createElement('style');s.textContent=`#onglets{background:#411329;color:#fff0e6;position:relative;z-index:30;font:700 16px/1.2 Gabarito,system-ui,sans-serif}#onglets div{max-width:1040px;margin:auto;padding:6px 8px;display:flex;justify-content:center;gap:2px}#onglets a{color:inherit;text-decoration:none;font-weight:700;min-height:44px;padding:0 clamp(9px,2.6vw,20px);display:flex;align-items:center;border-radius:999px;white-space:nowrap}#onglets a:hover{background:#6d2140}#onglets a[aria-current]{background:#fff0e6;color:#411329}#onglets a:focus-visible{outline:3px solid #ffc23d;outline-offset:-3px}.joue #onglets{display:none}@media print{#onglets{display:none}}@media (max-width:350px){#onglets{font-size:14.5px}}`;
+document.head.append(s);const n=document.createElement('nav');n.id='onglets';n.setAttribute('aria-label','Les modules de Mon type');n.innerHTML='<div>'+Object.keys(N).map(k=>k==ici?`<a href="#" aria-current="page">${N[k]}</a>`:`<a href="${L[k]}"${cible}>${N[k]}</a>`).join('')+'</div>';
+n.querySelector('[aria-current]').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})};document.body.prepend(n);
+return {L,cible,joue:v=>document.documentElement.classList.toggle('joue',v)};
+})();

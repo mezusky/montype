@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Villa Mon type</title>
+<meta name="claude:search" content="Villa Mon type, un petit jeu à choix en français, façon télé-réalité. On entre dans une villa, on choisit ses répliques face à des prétendants, à Kelly et à son ex, et on reçoit un profil amoureux piquant avec un arbre et une carte à partager. Toutes les répliques sont dites à voix haute dans des bulles de bande dessinée. Personnages en rendu 3D, décors animés, jouable au téléphone.">
+<link rel="icon" href="icone.png">
+<style>
+@font-face{font-family:Gabarito;src:url(gabarito.woff2) format('woff2');font-weight:400 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff0e6,#260b16);--ink:light-dark(#411329,#ffe9e2);--opt:light-dark(#fff,#431a2a);--edge:light-dark(#ba6171,#b56c80);--line:light-dark(#f0c8bb,#5a2a3a);--hot:light-dark(#b8193f,#ff9a8f);--sel:light-dark(#ffd6df,#6d2140);--go:#d92b4b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Gabarito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:900;line-height:1.05;text-wrap:balance}
+button{font:700 17px/1.25 Gabarito,system-ui,sans-serif;color:var(--ink);background:none;border:0;border-radius:18px;padding:13px 18px;min-height:48px;cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.go{background:var(--go);color:#fff;box-shadow:0 4px 0 #8f1531;font-size:20px;border-radius:999px}.go:active{transform:translateY(3px);box-shadow:0 1px 0 #8f1531}
+.opt{background:var(--opt);box-shadow:inset 0 0 0 1.5px var(--edge),0 3px 0 var(--line);text-align:left}
+.lien{text-decoration:underline;font-size:16px;font-weight:500;padding:10px 6px}
+@media (hover:hover){.opt:hover{background:var(--sel)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.ecran{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;max-width:760px;margin:auto}
+#accueil .affiche{position:relative;flex:1 1 260px;min-height:260px;overflow:hidden}
+#accueil .decor,#scene .decor{position:absolute;inset:0}.decor svg{display:block;width:100%;height:100%}
+#accueil h1{position:relative;text-align:center;color:#fff;font-size:clamp(46px,13vw,84px);padding-top:26px;text-shadow:-3px -3px 0 #411329,3px -3px 0 #411329,-3px 3px 0 #411329,3px 3px 0 #411329,0 -4px 0 #411329,-4px 0 0 #411329,4px 0 0 #411329,0 8px 0 #411329;line-height:.94}
+#accueil .ep{position:relative;display:block;width:fit-content;margin:16px auto 0;background:#411329;color:#fff;padding:7px 16px;border-radius:999px;font-weight:700}
+#vite{background:none;border:0;color:inherit;font:inherit;font-size:16px;text-decoration:underline;min-height:44px;cursor:pointer}#qst small{display:block;font-size:.82em;font-weight:500;margin-bottom:6px}
+#accueil .ep{z-index:2}@media (max-width:639px){#accueil h1{font-size:11.5vw;padding-top:12px}#accueil .ep{margin-top:8px;font-size:16px;padding:4px 14px 5px}#troupe svg{width:42%}}
+@media (min-width:640px) and (max-height:900px){#accueil h1{font-size:min(84px,9.5vh);padding-top:14px}#accueil .ep{margin-top:8px;z-index:2}#troupe svg{width:min(36%,26vh)!important}}
+#troupe{position:absolute;left:0;right:0;bottom:-6px;display:flex;justify-content:center}#troupe svg{width:46%;flex:none;margin-inline:-9.5%}@media (min-width:640px){#troupe svg{width:36%;margin-inline:-6%}}
+.bas{padding:22px 18px 28px;display:grid;gap:10px}.bas h2{font-size:26px}.bas p{max-width:60ch}.trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.trois .opt{text-align:center;padding-inline:8px}
+</style>
+<script src="onglets.js" data-ici="villa"></script>
+<section class="ecran" id="accueil">
+<div class="affiche"><div class="decor" id="d0"></div><h1>Villa<br>Mon type</h1><span class="ep">Épisode 1 : ton ex est dans la piscine</span><div id="troupe"></div></div>
+<div class="bas" id="b1"><h2>Ce soir, tu repars avec quelqu’un.</h2><p>Deux personnes te plaisent. Tu dois en choisir une avant ce soir. Et ton ex vient de sauter dans la piscine.</p><button class="go" id="entrer">Entrer dans la villa</button><p style="text-align:center;font-size:16px">Mets le son : ils parlent. Les voix sont fabriquées par ordinateur.</p><button class="opt" id="ep2" style="text-align:center">Épisode 2 : qui a invité Kelly ?</button><button class="lien" id="vite">Version rapide pour tester (environ 2 minutes)</button></div>
+<div class="bas" id="b3" hidden><h2>Qui te fait craquer ?</h2><div class="trois"><button class="opt" data-g="0">Les hommes</button><button class="opt" data-g="1">Les femmes</button><button class="opt" data-g="2">Les deux</button></div></div>
+<div class="bas" id="b5" hidden><h2>Une dernière chose avant d’entrer</h2><p>On peut utiliser tes choix, sans ton nom, pour nos statistiques ? Seulement tes réponses : ni nom, ni date, ni qui te fait craquer. Si tu dis non, tu joues pareil.</p><div class="trois" style="grid-template-columns:1fr 1fr"><button class="opt" data-s="oui">Oui, d’accord</button><button class="opt" data-s="non">Non merci</button></div></div>
+<div class="bas" id="b4" hidden><h2>À la fin de l’épisode 1, tu pars avec qui ?</h2><p>L’histoire reprend là où tu l’as laissée.</p><div id="qui4" style="display:grid;gap:8px"></div></div>
+</section>
+
+<style>
+#jeu{position:relative;height:100vh;height:100svh;overflow:hidden}
+#scene{position:relative;flex:1 1 0;min-height:180px;overflow:hidden;background:#411329}
+#monde{position:absolute;inset:0;transition:transform .7s cubic-bezier(.2,.8,.3,1);transform-origin:50% 45%}#monde.zoom{transform:scale(1.16)}#monde.tremble{animation:tremble .5s 2}@keyframes tremble{20%{translate:-7px 3px}40%{translate:6px -4px}60%{translate:-5px -2px}80%{translate:4px 3px}}
+.plan{position:absolute;inset:-3% -7%;transition:transform .9s cubic-bezier(.2,.8,.3,1);will-change:transform}.plan svg{display:block;width:100%;height:100%}
+.pf{transform:translateX(calc(var(--px,0)*5px))}.pm{transform:translateX(calc(var(--px,0)*11px))}.pa{transform:translateX(calc(var(--px,0)*26px))}
+.fondu{animation:fondu .6s}@keyframes fondu{from{opacity:0;scale:1.07}}
+.vent,.flotte,.eau,.nuage,.tourne,.lum,.flamme,.fumee,.petale,.proj,.scint,.cli{transform-box:fill-box}
+.vent{transform-origin:50% 100%;animation:vent 5s ease-in-out infinite alternate}@keyframes vent{from{transform:rotate(-2.5deg)}to{transform:rotate(3deg)}}
+.flotte{animation:flotte 4s ease-in-out infinite alternate}@keyframes flotte{from{transform:translate(-8px,3px) rotate(-3deg)}to{transform:translate(10px,-6px) rotate(3deg)}}
+.eau{animation:eau 3.4s ease-in-out infinite alternate}@keyframes eau{to{transform:translateX(26px)}}
+.nuage{animation:nuage 80s linear infinite alternate}@keyframes nuage{to{transform:translateX(260px)}}.tourne{transform-origin:center;animation:tourne 60s linear infinite}@keyframes tourne{to{transform:rotate(360deg)}}
+.lum{animation:lum 3s ease-in-out infinite}@keyframes lum{50%{opacity:.55}}.scint{animation:lum 2.2s ease-in-out infinite}.cli{animation:cli 1.4s infinite}
+.flamme{transform-origin:50% 100%;animation:flamme .5s ease-in-out infinite alternate}@keyframes flamme{from{transform:scale(1,.92) skewX(-4deg)}to{transform:scale(.92,1.1) skewX(5deg)}}
+.fumee{animation:fumee 2.4s ease-in-out infinite}@keyframes fumee{from{transform:translateY(8px);opacity:0}40%{opacity:1}to{transform:translateY(-14px);opacity:0}}
+.petale{animation:petale 9s linear infinite}@keyframes petale{to{transform:translate(60px,700px) rotate(300deg)}}.proj{transform-origin:50% 0;animation:vent 6s ease-in-out infinite alternate}
+#scene .p{position:absolute;bottom:-4px;height:min(92%,430px);aspect-ratio:400/420;left:50%;transform:translateX(-50%);transition:left .3s,filter .3s,opacity .3s}
+#scene .p svg{display:block;width:100%;height:100%}#scene .p.g{left:29%}#scene .p.dr{left:71%}#scene .p.flou{filter:brightness(.62) saturate(.8)}
+#scene .p>div{height:100%;animation:souffle 3.8s ease-in-out infinite alternate;transform-origin:50% 100%}@keyframes souffle{to{transform:scale(1.012,1.018)}}
+#scene .p.entre{animation:entre .5s cubic-bezier(.2,.9,.3,1.15)}@keyframes entre{from{translate:var(--de,-60%) 0;opacity:0}}
+#scene .p.parle>div{animation:saute .34s,souffle 3.8s .34s ease-in-out infinite alternate}@keyframes saute{40%{transform:translateY(-10px)}}
+.yeux,.bouche{transform-box:fill-box;transform-origin:center}.yeux{animation:cligne 4.6s infinite}@keyframes cligne{0%,95%,100%{transform:none}97.5%{transform:scaleY(.08)}}
+.p.parle .bouche{animation:cause .2s 7 alternate}@keyframes cause{to{transform:scale(.92,1.35)}}
+#gens,#dev{position:absolute;inset:0}#dev{pointer-events:none}
+.leger .plan *{animation:none!important}.leger .petale{display:none}
+#public{position:absolute;left:12px;right:12px;bottom:12px;display:grid;gap:7px;justify-items:start;z-index:4;pointer-events:none}#public p{background:rgb(38 11 22/.9);color:#fff;border-radius:16px;padding:7px 13px 8px;font-size:16px;line-height:1.25;font-weight:500;max-width:min(330px,88%);animation:avis 7s forwards}#public b{color:#ffd45c;display:block;font-size:14px}#public p:nth-child(2){animation-delay:1.1s;opacity:0}@keyframes avis{0%{opacity:0;transform:translateX(-30px)}6%,88%{opacity:1;transform:none}100%{opacity:0}}
+#tel{position:absolute;inset:0;z-index:5;background:rgb(28 11 52/.72);display:grid;place-items:end center}#tel>div{width:min(300px,78%);max-height:94%;background:#2b2440;border:6px solid #411329;border-bottom:0;border-radius:34px 34px 0 0;padding:26px 14px 64px;display:grid;gap:9px;animation:vibre .4s 2,monteT .4s}@keyframes monteT{from{transform:translateY(60%)}}@keyframes vibre{25%{rotate:-1.5deg}75%{rotate:1.5deg}}
+#tel p{background:#fff;color:#411329;border-radius:18px;padding:9px 13px;font-size:17px;line-height:1.28;font-weight:500}#tel p b{display:block;font-size:14px;color:#b8193f}#tel p+p{animation:monte .4s backwards 1s}#tel p+p+p{animation-delay:2.4s}
+#tel.tout p{animation:none!important}
+#tel .photo{padding:7px;position:relative;height:118px;overflow:hidden;background:#fff}#tel .photo i{position:absolute;inset:7px;border-radius:12px;overflow:hidden;background:linear-gradient(#7b2a62,#d9557f)}#tel .photo svg{position:absolute;width:58%;bottom:-34px}#tel .photo svg:first-child{left:-2%}#tel .photo svg:last-child{right:-2%}
+#clip{position:absolute;inset:0;z-index:5;background:#1c0a1c;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:50px 30px 26px;text-align:center;animation:fondu .35s}#clip::before{content:"";position:absolute;inset:14px;border:3px solid rgb(255 255 255/.55);border-radius:10px;-webkit-mask:conic-gradient(#000 0 0) 0 0/36px 36px,conic-gradient(#000 0 0) 100% 0/36px 36px,conic-gradient(#000 0 0) 0 100%/36px 36px,conic-gradient(#000 0 0) 100% 100%/36px 36px;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}#clip::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#fff1 0 1px,transparent 1px 4px);pointer-events:none}
+#clip b{color:#ffd45c;font-size:17px}#clip span{font-size:clamp(23px,6.4vw,34px);font-weight:900;line-height:1.15;text-wrap:balance}
+#titre{position:absolute;inset:0;z-index:9;background:#1c0a1c;color:#fff;display:grid;align-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;animation:fondu .5s;cursor:pointer}#titre b{font-size:clamp(46px,13vw,84px);font-weight:900;line-height:.95;color:#ff7184}#titre span{font-size:clamp(22px,5.5vw,30px);font-weight:700;max-width:20ch}#titre svg{width:110px}
+#temps{height:12px;border-radius:9px;background:var(--line);overflow:hidden;box-shadow:inset 0 0 0 2px var(--edge)}#temps i{display:block;height:100%;width:100%;background:#d92b4b}
+#son,#son0{min-height:44px;padding:0 6px}#son{background:#411329;color:#fff;font-size:14px;min-height:30px;border-radius:999px;padding:3px 12px}
+#regie.parle{animation:saute .34s}
+#regie{position:absolute;inset:0;width:100%;height:100%}
+#hautj{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;padding:12px 14px;z-index:3}
+#pts{display:flex;gap:4px;flex:1}#pts i{height:7px;flex:1;border-radius:9px;background:rgb(255 255 255/.45);box-shadow:0 0 0 2px #411329}#pts i.ok{background:#ffd45c}
+#rec{background:#411329;color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:3px 11px 3px 9px;display:flex;align-items:center;gap:6px}#rec::before{content:"";width:9px;height:9px;border-radius:9px;background:#ff3b52;animation:cli 1.4s infinite}@keyframes cli{50%{opacity:.25}}
+#boite{position:relative;background:var(--bg);border-top:4px solid #411329;padding:22px 18px 16px;min-height:178px;display:flex;flex-direction:column;gap:10px}
+#bulle{position:absolute;z-index:6;left:var(--g,12px);bottom:var(--b,50%);width:max-content;max-width:min(88%,430px);background:#fff;color:#411329;border:4px solid #411329;border-radius:26px;padding:12px 18px 14px;font-size:21px;line-height:1.28;font-weight:500;filter:drop-shadow(0 4px 0 rgb(65 19 41/.35));animation:bulle .26s cubic-bezier(.2,.9,.3,1.3);transform-origin:var(--t,50%) 100%}@keyframes bulle{from{transform:scale(.6);opacity:0}}
+#bulle::before,#bulle::after{content:"";position:absolute;left:var(--t,50%);top:100%;border:solid transparent;border-top-color:#411329;border-width:24px 15px 0;margin-left:-15px}#bulle::after{border-top-color:#fff;border-width:16px 9px 0;margin:-1px 0 0 -9px}
+#nom{display:block;font-size:16px;font-weight:900;color:#b8193f;line-height:1.2;margin-bottom:2px}#nom:empty{display:none}#nom i{font-weight:500;font-style:normal;opacity:.85}
+#bulle.narr{left:14px;right:14px;bottom:auto;top:58px;width:auto;max-width:none;border-radius:8px;background:#fff0e6;font-style:italic;animation:fondu .3s}#bulle.narr::before,#bulle.narr::after{display:none}
+#qst{font-size:21px;line-height:1.3;font-weight:700}
+#suite{position:absolute;z-index:6;left:50%;bottom:12px;translate:-50%;min-height:0;padding:6px 15px 7px;font-size:15px;background:#411329;color:#fff;border-radius:999px;pointer-events:none;white-space:nowrap}
+#public:has(p)~#suite{display:none}
+#scene.parole .p{height:min(60%,430px)}
+.voix .p.parle>div{translate:0 calc(var(--o,0)*-7px)}#scene .p>div{transition:translate .09s}
+#scene .p.img.flou{filter:brightness(.76) saturate(.85)}#scene .p.img svg{animation:ondule 4.4s ease-in-out infinite alternate;transform-origin:50% 100%}#scene .p.img.parle svg{animation-duration:2.3s}@keyframes ondule{0%{transform:rotate(-1.3deg) translateX(-3px)}55%{transform:rotate(.5deg) scale(1.012)}100%{transform:rotate(1.6deg) translateX(4px)}}
+.ouvre,.ferme{opacity:0}.ferme{animation:ferme 4.6s infinite}@keyframes ferme{0%,95.5%,99.5%,100%{opacity:0}96%,99%{opacity:1}}
+.p.parle .ouvre{animation:ouvre .24s 6 steps(2,jump-none) alternate}@keyframes ouvre{to{opacity:1}}
+.voix .p.parle .ouvre{animation:none;opacity:var(--m,0)}.voix .p.parle .bouche{animation:none;transform:scale(calc(1 - var(--o,0)*.08),calc(.85 + var(--o,0)*.75))}
+#choix{display:grid;gap:8px}#choix .opt{animation:monte .28s backwards}@keyframes monte{from{opacity:0;translate:0 12px}}
+#retour{align-self:flex-start;min-height:32px;padding:4px 2px}
+#scene{cursor:pointer}
+@media (min-width:640px){#boite{min-height:200px;padding-inline:28px}#choix{grid-template-columns:1fr 1fr}#bulle,#qst{font-size:23px}}
+@media (max-height:620px){#tel>div{padding:16px 12px 54px;gap:6px}#tel p{font-size:15px;padding:7px 12px}#tel .photo{height:88px;padding:6px}#bulle,#qst{font-size:18px}#bulle{padding:8px 14px 10px}#choix .opt{padding-block:9px;min-height:44px;font-size:16px}#boite{min-height:150px}}
+</style>
+<section class="ecran" id="jeu" hidden>
+<div id="scene"><div id="monde"><div id="d1"></div><div id="nuit2"></div><div id="gens"></div><canvas id="regie" hidden aria-hidden="true"></canvas><div id="dev"></div></div><div id="public" aria-live="polite"></div><div id="tel" hidden></div><div id="clip" role="status" hidden></div><div id="bulle" role="status" aria-live="polite" hidden><b id="nom"></b><span id="txt"></span></div><button id="suite">Touche pour continuer</button><div id="hautj"><div id="pts" aria-hidden="true"></div><button id="son" aria-pressed="true">Son activé</button></div></div>
+<div id="boite" hidden><div id="temps" hidden><i></i></div><div id="qst" role="status" aria-live="polite"></div><div id="choix"></div><button id="retour" class="lien" hidden>Refaire le choix d’avant</button></div>
+<div id="titre" hidden></div></section>
+
+<style>
+#bilan{max-width:none}#bilan .in{max-width:1040px;margin:auto;padding:0 20px}#bilan section{padding:52px 0}
+#bilan h2{font-size:clamp(31px,6.4vw,50px);line-height:1.02;font-weight:900;letter-spacing:-.01em;margin-bottom:14px;text-wrap:balance}#bilan h3{font-size:22px;line-height:1.15;font-weight:900}
+#bilan .chapo{font-size:clamp(19px,2.6vw,23px);line-height:1.42;max-width:60ch}#bilan p{text-wrap:pretty}
+#nuit2{position:absolute;inset:0;pointer-events:none;background:#4a46a8;mix-blend-mode:multiply;opacity:0}#jeu.minuit #nuit2{opacity:1}#jeu.minuit #gens{filter:brightness(.92) saturate(.95)!important}
+/* La couverture */
+#couv{background:linear-gradient(115deg,#ff7184,#ffa152 85%);color:#411329;overflow:hidden;padding:0!important}
+#couv .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end;gap:10px;min-height:440px}
+#couv .txt{padding:40px 0 44px;align-self:center}#couv p{font-weight:700;font-size:19px}#couv h1{font-size:clamp(46px,9vw,104px);line-height:.88;letter-spacing:-.025em;margin:12px 0 18px;text-wrap:balance}#couv .v{font-size:clamp(21px,3vw,29px);line-height:1.2;font-weight:700;max-width:22ch}
+#couv .avec{align-self:end;display:flex;justify-content:center;margin-bottom:-8px}#couv .avec svg,#couv .avec img{display:block;width:min(100%,400px);height:auto}
+#tampon{display:inline-block;border:4px solid #8e1230;color:#8e1230;border-radius:10px;padding:5px 14px 7px;font-weight:900;font-size:21px;transform:rotate(-3deg);margin-top:22px;animation:tamp .45s .5s cubic-bezier(.2,1.6,.4,1) backwards}@keyframes tamp{from{opacity:0;transform:rotate(9deg) scale(2.2)}}
+@media (max-width:639px){#tampon{font-size:17.5px;padding:5px 11px 6px;white-space:nowrap}#couv .in{grid-template-columns:1fr;min-height:0}#couv .txt{padding:34px 0 0}#couv .avec svg,#couv .avec img{width:min(76%,300px)}}
+/* La rosace */
+#etat .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:34px;align-items:center}#rosace svg{display:block;width:100%;max-width:430px;margin:auto}
+#sommaire{list-style:none;margin:20px 0 0;padding:0}#sommaire li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:baseline;padding:11px 0;border-top:2px solid var(--line);font-size:19px}#sommaire b{font-weight:900}#sommaire .on{color:var(--hot);font-weight:900}#sommaire .off{opacity:.78}
+@media (max-width:760px){#etat .g,#plan .g{grid-template-columns:1fr!important}}
+/* Le plan rassuré / air */
+#plan{background:var(--sel)}#plan .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}#carteA svg{display:block;width:100%;max-width:460px;margin:auto}#plan h3{font-size:32px;margin-bottom:8px}#plan .g p{font-size:19px}
+.jauge{margin-top:26px}.jauge b{font-size:19px;font-weight:900}.jauge p{font-size:18px}.rail{position:relative;height:22px;border-radius:99px;background:var(--bg);margin:9px 0 7px}.rail i{position:absolute;top:0;bottom:0;border-radius:99px;background:#ff9d8f}.rail svg{position:absolute;top:-7px;width:36px;height:36px;margin-left:-18px}
+.note{font-size:16.5px;opacity:.88;margin-top:22px;max-width:60ch}
+#sommaire button{background:var(--sel);border-radius:999px;padding:6px 16px;min-height:44px;font-weight:700;box-shadow:none;color:var(--hot)}
+#t4{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}#t4 .porte{height:92px;border-radius:16px 16px 0 0;background:#411329;overflow:hidden;border:4px solid #411329;border-bottom-width:7px;margin-bottom:12px}#t4 .porte i{display:block;height:100%;background:linear-gradient(90deg,#ffc23d,#ffa152)}#t4 h3{font-size:20px;margin-bottom:5px}#t4 p{font-size:18.5px}@media (max-width:760px){#t4{grid-template-columns:1fr;gap:22px}#t4 li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:2px 16px}#t4 .porte{grid-row:1/3;height:100px;margin:0}}
+#croise{background:#411329;color:#fff0e6}#cr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px 40px;margin-top:22px}#cr p{font-size:21px;line-height:1.4;border-top:4px solid #ffc23d;padding-top:14px}
+/* Le film */
+#courbe svg{display:block;width:100%;height:auto;margin-top:22px;overflow:visible}#heures{position:relative;height:28px;font-weight:700;font-size:17px;margin-top:4px}#heures span{position:absolute;transform:translateX(-50%);white-space:nowrap}#heures span:first-child{transform:translateX(-30%)}
+#pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px 34px;margin-top:28px}#pics p{font-size:19px;margin-top:4px}#pics h3 svg{display:inline-block;margin-top:0;width:22px;height:22px;vertical-align:-4px;margin-right:7px}
+#faits,#secret{padding:0;margin:16px 0 0;list-style:none}#faits li,#secret li{padding:13px 0;border-top:2px solid var(--line);font-size:19px}
+/* La boucle */
+#boucle{background:#2c0b1c;color:#ffe9e2}#tour{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:30px 0 0;padding:0;list-style:none;border-top:5px solid #ff7184}#tour li{position:relative;padding:26px 22px 6px 0;font-size:18.5px;line-height:1.38}#tour li:before{content:"";position:absolute;top:-14px;left:0;width:22px;height:22px;border-radius:50%;background:#ffc23d;border:4px solid #2c0b1c}#tour h3{color:#ffb199;margin-bottom:6px}
+#stop{margin-top:34px;background:#ffc23d;color:#411329;border-radius:22px;padding:20px 24px 23px;font-size:20px;line-height:1.38}#stop b{display:block;font-size:22px;font-weight:900;margin-bottom:3px}
+@media (max-width:760px){#tour{grid-template-columns:1fr;border-top:0;border-left:5px solid #ff7184;margin-left:9px}#tour li{padding:0 0 24px 26px}#tour li:before{top:2px;left:-14px}}
+/* Avec les trois */
+#trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:24px}#trio>div{display:grid;grid-template-rows:auto 1fr;gap:14px}#trio .ph{height:230px;overflow:hidden;border-radius:24px;display:flex;justify-content:center;align-items:flex-start}#trio .ph svg,#trio .ph img{width:270px;height:auto;flex:none;margin-top:8px}#trio p{font-size:18.5px;margin-top:5px}#trio small{font-size:17px;font-weight:700;color:var(--hot);display:block}
+@media (max-width:760px){#trio{grid-template-columns:1fr}#trio>div{grid-template-rows:none;grid-template-columns:116px minmax(0,1fr);align-items:center}#trio .ph{height:142px;border-radius:20px}#trio .ph svg,#trio .ph img{width:168px}}
+/* La scène repassée */
+#replay{background:#411329;color:#fff0e6}#replay .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 40px;margin:24px 0 26px}#replay .duo p{font-size:clamp(22px,3vw,29px);line-height:1.2;font-weight:900}#replay .duo span{display:block;font-size:18px;font-weight:500;color:#ffc3b4;margin-bottom:5px}#replay q{quotes:none;font-size:20px;font-weight:700;color:#ffc23d}
+/* Mode d'emploi */
+#emploi dl{margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px 34px}#emploi dt{font-weight:900;font-size:22px;color:var(--hot)}#emploi dd{margin:4px 0 0;font-size:19px}
+/* Les théories */
+#theo{background:var(--sel)}#theo .d{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:26px 0 22px}#theo .d>div{display:grid;gap:12px;justify-items:center}#theo canvas{width:150px;height:150px}#theo blockquote{margin:0;background:light-dark(#fff,#431a2a);border-radius:24px;padding:16px 20px 18px;font-size:20px;line-height:1.35;font-weight:500;width:100%}#theo blockquote b{display:block;color:var(--hot);font-size:18px}
+@media (max-width:640px){#theo .d{grid-template-columns:1fr}#theo .d>div{grid-template-columns:78px minmax(0,1fr);align-items:center}#theo canvas{width:86px;height:86px;margin-left:-8px}}
+/* La suite */
+#suite2{background:linear-gradient(180deg,#1c0a1c,#411329);color:#fff0e6}#suite2 .chap{display:grid;grid-template-columns:62px minmax(0,1fr) minmax(0,1.1fr);gap:4px 22px;padding:20px 0;border-top:2px solid #6d3350;align-items:baseline}#suite2 .chap>b{font-size:42px;line-height:1;font-weight:900;color:#ff7184}#suite2 .chap h3{font-size:25px}#suite2 .chap span{font-size:18px;color:#ffc3b4}#suite2 .chap p{font-size:18.5px}
+#suite2 .kelly{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:20px;align-items:end;margin-top:34px;background:#d92b4b;border-radius:30px;padding:0 28px;overflow:hidden}#suite2 .kelly>div:first-child{padding:32px 0 34px}#suite2 .kelly p{font-size:20px;margin:6px 0 18px}#suite2 .kelly .ph{height:250px;overflow:hidden;display:flex;justify-content:center;align-items:flex-start}#suite2 .kelly .ph svg,#suite2 .kelly .ph img{width:290px;height:auto;flex:none}#bonus{background:#fff;color:#411329;box-shadow:0 5px 0 #8e1230}
+@media (max-width:700px){#suite2 .chap{grid-template-columns:44px minmax(0,1fr)}#suite2 .chap p{grid-column:2}#suite2 .chap>b{font-size:34px}#suite2 .kelly{grid-template-columns:1fr;padding:0 20px}#suite2 .kelly>div:first-child{padding-bottom:0}#suite2 .kelly .ph{height:210px}}
+/* Partage et sources */
+#fins{padding:0;margin:14px 0 0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}#fins li{border-radius:16px;padding:12px 14px;font-weight:700;background:var(--sel)}#fins li.non{background:none;box-shadow:inset 0 0 0 2px var(--line);font-weight:500}
+#partage .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:34px;align-items:center}#carte{display:block;width:min(100%,360px);margin:auto;border-radius:24px}.acts{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+details{border-top:2px solid var(--line);padding-top:6px}summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--hot)}details p,details li{font-size:16px;margin-bottom:8px}details ul{padding-left:20px}
+#ok{font-weight:700}#ok:empty{display:none}
+</style>
+<main id="bilan" hidden>
+<section id="couv"><div class="in"><div class="txt"><p id="ftitre"></p><h1 id="pn"></h1><p class="v" id="pv"></p><div id="tampon">Dossier incomplet : 1 chapitre sur 6</div></div><div class="avec" id="avecqui"></div></div></section>
+<section id="etat"><div class="in g"><div id="rosace"></div><div><h2 id="etath"></h2><p class="chapo" id="etatp"></p><ol id="sommaire"></ol></div></div></section>
+<section style="padding-top:20px"><div class="in"><h2 id="chh"></h2><p class="chapo" id="lead"></p></div></section>
+<section id="plan"><div class="in g"><div id="carteA"></div><div><h3 id="zn"></h3><p id="zt"></p><div id="jauges"></div></div></div><div class="in"><p class="note">La zone claire, c’est la marge d’erreur. Avec un seul épisode, elle est large, et on préfère te le montrer. Elle se resserrera à chaque chapitre.</p><p class="note" id="fait" hidden></p></div></section>
+<section id="temps4" hidden><div class="in"><h2>Ta confiance, à quatre moments</h2><p class="chapo">Faire confiance à un inconnu, à quelqu’un qui a menti, ou à quelqu’un qui s’excuse, c’est pas la même chose. Plus la porte est ouverte, plus t’as fait confiance.</p><ol id="t4"></ol></div></section>
+<section id="croise" hidden><div class="in"><h2>Ce que tes deux chapitres disent ensemble</h2><div id="cr"></div></div></section>
+<section id="film"><div class="in"><h2 id="filmt"></h2><p class="chapo" id="filmp"></p><div id="courbe"></div><div id="heures"></div><div id="pics"></div><h3 style="margin-top:36px">Les choix qui ont le plus compté</h3><ul id="faits"></ul></div></section>
+<section id="boucle"><div class="in"><h2>Ta boucle</h2><p class="chapo" id="bouclep"></p><ol id="tour"></ol><div id="stop"></div></div></section>
+<section><div class="in"><h2 id="trioh"></h2><div id="trio"></div></div></section>
+<section id="replay"><div class="in"><h2>La scène qu’on a repassée deux fois</h2><div class="duo" id="duo"></div><p><q id="mot"></q></p></div></section>
+<section id="vus"><div class="in"><h2>Ce que t’as pas dit, mais qu’on a vu</h2><ul id="secret"></ul></div></section>
+<section id="emploi"><div class="in"><h2>Ton mode d’emploi, pour l’autre</h2><p class="chapo">À envoyer discrètement. Ou à imprimer et coller sur le frigo.</p><dl id="desc"></dl></div></section>
+<section id="theo"><div class="in"><h2>Bob et Charline sont pas d’accord sur toi</h2><div class="d"><div><canvas id="cC" aria-hidden="true"></canvas><blockquote><b>Charline</b><span id="hC"></span></blockquote></div><div><canvas id="cO" aria-hidden="true"></canvas><blockquote><b>Bob</b><span id="hO"></span></blockquote></div></div><p class="chapo"><span id="combien"></span>, on peut pas trancher. Il faut te voir ailleurs, avec d’autres gens, quand l’enjeu change. C’est exactement à ça que servent les épisodes suivants.</p></div></section>
+<section id="suite2"><div class="in"><h2>Ce qu’on sait pas encore de toi</h2><p class="chapo" style="margin-bottom:26px">Chaque épisode change de décor et remplit un chapitre. À la fin, on relit tout ensemble, et on écrit ton vrai portrait.</p><div id="chaps"></div><div class="kelly"><div><h3 style="font-size:30px" id="kh"></h3><p id="kt"></p><button class="go" id="bonus">Ouvrir le message</button></div><div class="ph" id="kph"></div></div></div></section>
+<section id="partage"><div class="in"><div class="g"><img id="carte" alt=""><div><h2>Fais juger quelqu’un d’autre</h2><div class="acts"><button class="go" id="part" hidden>Partager ma carte</button><button class="opt" id="copie">Copier mon résultat</button><button class="opt" id="encore">Rejouer autrement</button><button class="opt" id="veut" hidden>Je veux l’épisode 3</button><a class="opt" id="mesp" href="../compte/" style="text-decoration:none;border-radius:18px;padding:13px 18px;font-weight:700;color:inherit" hidden></a></div><p id="ok" role="status"></p><h3 id="fvues" style="margin-top:26px"></h3><ul id="fins"></ul><p style="margin-top:20px"><a href="https://mezusky.github.io/montype/" style="color:var(--hot);font-weight:700">Et sinon, ton type existe ? Fais le quiz</a></p></div></div></div></section>
+<section style="padding-top:0"><div class="in"><details><summary>D’où ça vient, et ce que ça vaut</summary>
+<p><b>Treize choix dans une fausse télé-réalité, ça ne fait pas un diagnostic.</b> Ce résultat décrit tes réponses d’aujourd’hui, dans cette histoire. Il s’appuie sur de vraies recherches, mais notre jeu, lui, n’a pas été validé scientifiquement.</p>
+<p><b>Est-ce qu’une histoire peut mesurer une personnalité ?</b> Un peu. En 2019, des chercheurs ont caché un test dans une aventure de 27 choix. Les résultats ressemblaient à ceux d’un vrai questionnaire, avec des liens de 0,14 à 0,41 selon le trait (1 voudrait dire identique). C’est réel, mais modeste.</p>
+<p><b>Ce qu’on regardait pendant que tu jouais :</b></p>
+<ul><li><b>Le message en « vu » et la rumeur :</b> comment tu réagis quand c’est ambigu. C’est l’idée du test de sensibilité au rejet. Downey et Feldman, 1996.</li>
+<li><b>La vidéo, le café, le silence :</b> le besoin d’être rassuré et le besoin d’air, les deux grands axes de l’attachement amoureux, et ceux de ta carte. Hazan et Shaver, 1987 ; Fraley, Waller et Brennan, 2000. Quand l’un des deux est très fort, la relation en souffre en moyenne : 73 études, plus de 21 000 personnes. Li et Chan, 2012.</li>
+<li><b>Le contrat à Lisbonne :</b> comment tu accueilles une bonne nouvelle. Chez les couples étudiés, ça compte autant, voire plus, que le soutien dans les coups durs. Gable, Gonzaga et Strachman, 2006.</li>
+<li><b>La confidence dans la cuisine :</b> se sentir compris, au cœur de l’intimité. Reis et Shaver, 1988.</li>
+<li><b>L’aveu et le reproche :</b> parler, attendre, se désengager ou partir. Rusbult, Zembrodt et Gunn, 1982. Quand l’un réclame et que l’autre se ferme, le couple va en général moins bien : 74 études, plus de 14 000 personnes. Schrodt, Witt et Shimkowski, 2014.</li>
+<li><b>Ta discussion avec ton ex :</b> ce qu’on dit, et ce qu’on oublie de dire. Larson et Chastain, 1990.</li></ul>
+<p><b>Pourquoi un dossier en plusieurs chapitres ?</b> Parce qu’un comportement isolé dit peu de chose. C’est en regardant la même personne dans beaucoup de situations qu’on voit ce qui tient. Epstein, 1979.</p>
+<p><b>D’où sort la marge d’erreur ?</b> On regarde si tes réponses vont toutes dans le même sens. Plus elles se contredisent, plus la zone est large. Et après un seul épisode, on lui garde une taille minimum, parce que treize choix ne suffisent jamais à être sûr.</p>
+<p><b>Ta boucle, ton mode d’emploi, les théories :</b> c’est notre lecture, écrite à partir de ces recherches. À toi de voir ce qui sonne juste.</p>
+<p><b>L’épisode 2, la confiance :</b> elle repose sur trois choses, savoir à quoi s’attendre, pouvoir compter sur l’autre, et y croire sans preuve. Rempel, Holmes et Zanna, 1985. La jalousie, c’est à la fois des pensées, des émotions et des gestes. Pfeiffer et Wong, 1989. On pardonne plus facilement quand c’était pas voulu et qu’il y a de vraies excuses : 175 études, plus de 26 000 personnes. Fehr, Gelfand et Nag, 2010. Et on repère un mensonge 54 fois sur 100. Bond et DePaulo, 2006.</p>
+<p><b>Et l’amour, ça se calcule ?</b> Pas vraiment. Sur 43 études de couples, ce qui se vit entre les deux personnes comptait bien plus que la personnalité de chacun. Joel et ses collègues, 2020.</p>
+<p><b>Les voix et les images :</b> toutes les voix sont artificielles (Supertonic 3), et les personnages en 3D ont été dessinés avec une intelligence artificielle. Aucune vraie personne n’a été embarrassée pendant ce tournage.</p>
+<p>Tes choix sont gardés sur ton appareil, pour que l’épisode suivant s’en souvienne. Rien n’est envoyé, sauf si t’as dit oui aux statistiques ou créé ton espace. Dans ce cas, on envoie seulement tes choix, jamais ton temps de réflexion.</p></details></div></section>
+</main>
+
+<script src="espace.js"></script><script src="bonshommes.js"></script><script src="persos.js"></script><script src="decors.js"></script><script src="episode.js"></script><script src="dossier.js"></script><script src="episode2.js"></script><script src="voix.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),K='#411329';let E=EPISODE;EPISODE.n=1;const EPS=[EPISODE,EPISODE2];
+const LOGO='<svg viewBox="-1 0 102 102" aria-hidden="true"><path transform="translate(50 53) scale(1.38)" d="M0 30C-46 2-32-30-15-29C-6-28.5-1.5-22 0-17C1.5-22 6-28.5 15-29C32-30 46 2 0 30z" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><path transform="translate(50 53) scale(1.38)" d="M0 30C-46 2-32-30-15-29C-6-28.5-1.5-22 0-17C1.5-22 6-28.5 15-29C32-30 46 2 0 30z" fill="#d92b4b" stroke="#411329" stroke-width="5.07" stroke-linejoin="round"/><g transform="translate(34 48) scale(0.86)"><path d="M-12 0H12A12 12 0 0 1-12 0z" fill="#fff" stroke="#411329" stroke-width="4" stroke-linejoin="round"/><path d="M1 .5h10a5 6 0 0 1-10 0z" fill="#411329"/><path d="M-14.5 0H14.5" fill="none" stroke="#411329" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(66 48) scale(0.86)"><path d="M-12 0H12A12 12 0 0 1-12 0z" fill="#fff" stroke="#411329" stroke-width="4" stroke-linejoin="round"/><path d="M1 .5h10a5 6 0 0 1-10 0z" fill="#411329"/><path d="M-14.5 0H14.5" fill="none" stroke="#411329" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M23 35l19 4" fill="none" stroke="#411329" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path class="sourcil" d="M56 32q9-9 20-4" fill="none" stroke="#411329" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M41 69q9-5 18-1" fill="none" stroke="#411329" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* ---------- Son : tout est fabriqué ici, sans fichier ---------- */
+let AC=null,sonOn=true,amb=null;try{sonOn=localStorage.getItem('villa-son')!='0'}catch(e){}
+const ouvreSon=()=>{if(!sonOn)return null;try{AC??=new (window.AudioContext||webkitAudioContext)();if(AC.state=='suspended')AC.resume()}catch(e){AC=null}return AC};
+const note=(f,t=0,d=.08,v=.05,type='triangle',f2)=>{const a=ouvreSon();if(!a)return;const o=a.createOscillator(),g=a.createGain(),T=a.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,T);if(f2)o.frequency.exponentialRampToValueAtTime(f2,T+d);g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(v,T+.008);g.gain.exponentialRampToValueAtTime(.0008,T+d);o.connect(g).connect(a.destination);o.start(T);o.stop(T+d+.02)};
+const VOIX={A:[190,320],B:[150,290],E:[175,300],K:[0,380],C:[0,250],O:[130,0]};
+const babil=(q,t)=>{const v=vrai(q),h=v=='C'?250:v=='O'?128:VOIX[v][PERSOS.Q[id(v)].g],n=Math.min(9,2+Math.floor(t.length/9));for(let i=0;i<n;i++)note(h*(1+((i*7+t.length)%5-2)*.055),i*.072,.06,.028,'triangle')};
+const bruit=(d,v,f)=>{const a=ouvreSon();if(!a)return null;const b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1;const s=a.createBufferSource(),g=a.createGain(),q=a.createBiquadFilter();s.buffer=b;q.type='lowpass';q.frequency.value=f;g.gain.value=v;s.connect(q).connect(g).connect(a.destination);return {s,g,q}};
+const SONS={sirene(){for(let i=0;i<4;i++)note(i%2?620:880,i*.28,.27,.05,'square',i%2?880:620);if(!calme.matches){$('monde').classList.add('tremble');setTimeout(()=>$('monde').classList.remove('tremble'),1100)}},coeur(){for(const t of[0,.24,1,1.24])note(62,t,.2,.22,'sine',42)},plouf(){const b=bruit(.5,.05,900);if(b){b.g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.5);b.s.start()}},vibre(){for(const t of[0,.32])for(let i=0;i<6;i++)note(110,t+i*.035,.03,.09,'square')},choix(){note(520,0,.07,.045);note(780,.07,.1,.045)},titre(){note(98,0,1.1,.16,'sawtooth',49);note(196,0,.9,.05,'triangle')},clip(){note(1200,0,.03,.03,'square');note(900,.05,.03,.03,'square')},tic(){note(1500,0,.025,.03,'square')},fin(){[392,494,587,784].forEach((f,i)=>note(f,i*.11,.4,.05))}};
+/* ---------- Les voix : un fichier par personnage, découpé par voix.js ---------- */
+const PAQ={},charge=s=>PAQ[s]??=fetch(`voix/${s}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>null);
+let parole=null,jeton=0,bouchon=0;
+const couper=()=>{jeton++;clearTimeout(bouchon);const v=parole;parole=null;if(v)try{v.onended=null;v.stop()}catch(e){}bouge(0);$('jeu').classList.remove('voix')};
+const bouge=o=>{const s=$('scene').style;s.setProperty('--o',o.toFixed(2));s.setProperty('--m',o>.3?1:0);saut=o;if(!$('regie').hidden&&!calme.matches)studio(['','',''],1)};
+let saut=0;
+/* Dit une réplique. fin() est appelé à la fin de la voix ; renvoie faux si le son est coupé */
+const dire=(s,t,fin)=>{
+  couper();const a=ouvreSon(),l=window.VOIX?.[s]?.[t];if(!a||!l)return false;const j=jeton;
+  charge(l[2]||s).then(p=>{if(!p)throw 0;return new Promise((ok,non)=>a.decodeAudioData(p.slice(l[0],l[0]+l[1]),ok,non))}).then(b=>{
+    if(j!=jeton)return;const v=a.createBufferSource(),y=a.createAnalyser(),d=new Float32Array(y.fftSize=1024);v.buffer=b;v.connect(y).connect(a.destination);
+    parole=v;$('jeu').classList.add('voix');v.onended=()=>{if(j!=jeton)return;parole=null;bouge(0);fin?.()};v.start();
+    let t0=0;const f=t=>{if(parole!=v)return;if(t-t0>65){t0=t;y.getFloatTimeDomainData(d);let e=0;for(const x of d)e+=x*x;bouge(Math.min(1,Math.sqrt(e/d.length)*5))}requestAnimationFrame(f)};requestAnimationFrame(f);
+  }).catch(()=>{if(j==jeton)$('suite').hidden=false});return true};
+const apres=(ms=500)=>{const j=jeton;clearTimeout(bouchon);bouchon=setTimeout(()=>{if(j!=jeton||mode!='texte')return;if(document.hidden)return apres(600);const n=performance.now();const w=Math.max(lire-n,avis-n);w>0?apres(w):avance()},ms)};
+let avis=0;
+const ambiance=n=>{if(amb){try{amb.s.stop()}catch(e){}clearInterval(amb.i);amb=null}if(!sonOn)return;if(['piscine','ceremonie','midi'].includes(n)){const b=bruit(4,n=='piscine'?.012:.005,n=='piscine'?520:260);if(b){b.s.loop=true;b.s.start();amb=b;if(n!='piscine')amb.i=setInterval(()=>{if(document.hidden)return;for(let i=0;i<4;i++)note(4200,i*.055,.03,.006,'sine')},1500)}}};
+const calme=matchMedia('(prefers-reduced-motion:reduce)');
+/* ---------- Partie ---------- */
+let g=null,exg=1,H=[],tps=[],retours=0,J=null,file=[],prise=false,mode='';
+const id=q=>q=='K'?'KE':q+J.g[q],nom=q=>q=='X'||q=='Y'?PERSOS.Q[id(J[q])].nom:PERSOS.Q[id(q)].nom,vrai=q=>q=='X'||q=='Y'?J[q]:q;
+const T=t=>{if(typeof t=='object')t=t[J.X];return t.replace(/\{([ABXYE])\}/g,(_,q)=>nom(q)).replace(/\[([ABXYE]):([^|\]]*)\|([^\]]*)\]/g,(_,q,m,f)=>PERSOS.Q[id(vrai(q))].g?f:m).replace(/\b(d|qu)e (Inès|Enzo)/gi,'$1’$2').replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0')};
+/* Ce que l'épisode 2 retient du premier : avec qui tu es parti, ou qui te plaisait si tu as choisi la suite en solo */
+let suiteDe={X:'A',solo:false};
+const lisSave=n=>{try{const v=JSON.parse(localStorage.getItem('villa-ep'+n));return v&&Array.isArray(v.pris)&&v.pris.length==EPS[n-1].choix.length&&v.pris.every(x=>x>=0&&x<4)&&[0,1,2].includes(v.g)?v:null}catch(e){return null}},ecrisSave=()=>{try{localStorage.setItem('villa-ep'+E.n,JSON.stringify({g,exg,pris:J.pris,fin:J.fin,s:suiteDe}))}catch(e){}};
+let relit=false;const MEM={};/* même chose en mémoire, si le navigateur ne garde rien */
+const save=n=>MEM[n]||lisSave(n);
+const lienDe=v=>v.fin[0]=='S'?{X:['A','B','E','A'][v.pris[8]],solo:true}:{X:v.fin[0],solo:false};
+const plat=L=>L.flatMap(q=>q[0]=='si'?plat(q[1](J.pris,J)?q[2]:q[3]||[]):[q]);
+const neuf=()=>{setTimeout(()=>PERSOS.charge(['KE',...['A','B','E'].map(id)]));const m=g==2;J={g:{A:m?0:g,B:m?1:g,E:m?exg:g},X:E.n==2?suiteDe.X:'A',Y:'B',solo:E.n==2&&suiteDe.solo,t:0,n:-1,lieu:'',vus:[],pris:[],fin:''};file=[...E.debut]};
+const montre=q=>{const n=vrai(q);J.vus=J.vus.filter(v=>v!=n);J.vus.push(n);J.vus=J.vus.slice(-2)};
+let humeur={},vu='';
+const TEN={ceremonie:'soir',chambre:'nuit'};
+const objetDe=(k,l)=>l=='chambre'||l=='confess'?0:l=='ceremonie'?({KE:'tel',E0:'rose',E1:'rose'})[k]||0:k[0]=='B'?l=='piscine'?'crepe':l=='terrasse'?'verre':0:undefined;
+const lieu=n=>{$('jeu').classList.toggle('minuit',E.n==2&&['piscine','cuisine','couloir'].includes(n));if(vu==n)return;vu=n;$('d1').innerHTML=DECORS.fond(n);$('dev').innerHTML=DECORS.devant(n);$('gens').innerHTML='';for(const k of['d1','dev']){$(k).classList.remove('fondu');void $(k).offsetWidth;$(k).classList.add('fondu')}$('gens').style.filter=DECORS.teinte(n)?'brightness(.9) saturate(.92)':''};
+const vider=()=>{$('tel').hidden=$('clip').hidden=$('titre').hidden=true};
+const dessine=q=>{
+  const reg=J.lieu=='regie'||q[0]=='C'||q[0]=='O';$('regie').hidden=!reg;$('gens').hidden=reg;lieu(reg?'regie':J.lieu);const M=$('monde');M.classList.remove('zoom');if(reg){M.style.setProperty('--px',q[0]=='C'?.6:q[0]=='O'?-.6:0);return studio(q)}
+  if(q[0]){montre(q[0]);humeur[vrai(q[0])]=q[1]}const L=[...J.vus].sort(),qui=q[0]&&vrai(q[0]);
+  L.forEach((n,i)=>{let d=document.getElementById('p'+n);if(!d){d=document.createElement('div');d.id='p'+n;d.innerHTML='<div></div>';d.dataset.neuf=1;d.style.setProperty('--de',L.length>1&&i?'60%':'-60%');$('gens').append(d)}const I=PERSOS.IMG[id(n)];if(I?.ecoute&&n!=qui&&J.lieu!='ceremonie'&&E.n!=2)humeur[n]=I.ecoute;const k=id(n)+humeur[n];if(d.dataset.k!=k){d.firstChild.innerHTML=PERSOS.dessin(id(n),humeur[n],TEN[J.lieu],objetDe(id(n),J.lieu));d.dataset.k=k}else if(n==qui&&!PERSOS.IMG[id(n)])d.replaceChildren(d.firstChild.cloneNode(true));const ne=d.dataset.neuf;delete d.dataset.neuf;d.className='p'+(PERSOS.IMG[id(n)]?' img':'')+(ne?' entre':'')+(L.length>1?i?' dr':' g':'')+(qui&&n!=qui?' flou':'')+(n==qui?' parle':'')});
+  [...$('gens').children].forEach(d=>{if(!L.includes(d.id.slice(1)))d.remove()});
+  M.style.setProperty('--px',L.length>1&&qui?(L.indexOf(qui)?-1:1):0);if(q[1]=='choc'){M.style.transformOrigin=(L.length>1?(L.indexOf(qui)?71:29):50)+'% 45%';void M.offsetWidth;M.classList.add('zoom')}
+};
+/* La régie : Bob et Charline au casque */
+let etatR={C:'neutre',O:'neutre'},qreg='';
+const studio=(q,vif)=>{
+  if(vif)q=[qreg];else qreg=q[0];
+  if(!vif&&(q[0]=='C'||q[0]=='O'))etatR={C:q[0]=='C'?q[1]:'neutre',O:q[0]=='O'?q[1]:'neutre'};
+  const c=$('regie'),w=c.clientWidth,h=c.clientHeight,z=Math.min(2,devicePixelRatio||1),x=c.getContext('2d');c.width=w*z;c.height=h*z;x.scale(z,z);
+  const B=Math.min(h*(h>420?.62:.82),w*.86),yo=h*.88+B*.1,q0=q[0];
+  BON.bon(x,w*.29,yo-(q0=='C'?B*(.03+saut*.035):0),B,{c:'#ffb9ca',assis:1,f:etatR.C,g:[q0=='O'?1:0,0],a:[['chignon','#d92b4b'],['casque','#ffd45c']],cils:1});
+  BON.bon(x,w*.71,yo-(q0=='O'?B*(.03+saut*.035):0),B,{c:'#dcbcf3',assis:1,l:1.12,f:etatR.O,g:[q0=='C'?-1:0,0],a:[['houppe','#7a2748'],['casque','#ffd45c'],['moustache','#7a2748']]});
+  if(vif)return;c.classList.remove('parle');void c.offsetWidth;if(q0)c.classList.add('parle');
+};
+const pts=()=>$('pts').innerHTML=E.choix.map((_,i)=>`<i class="${i<J.pris.length?'ok':''}"></i>`).join('');
+const avance=(vite)=>{
+  if(!file.length){
+    if(J.bonus||J.fin)return bilan();
+    J.n++;const C=E.choix[J.n];if(C.avant){file=[...C.avant,['choix']];return avance(vite)}
+    return question(vite)}
+  let q=file.shift();
+  if(q[0]=='choix')return question(vite);
+  if(q[0]=='si'){file.unshift(...(q[1](J.pris,J)?q[2]:q[3]||[]));return avance(vite)}
+  if(q[0]=='entre'){montre(q[1]);humeur[vrai(q[1])]=q[2];return avance(vite)}
+  if(q[0]=='lieu'){J.lieu=q[1];J.vus=[];if(!vite){$('public').innerHTML='';ambiance(q[1])}return avance(vite)}
+  if(q[0]=='son'){if(!vite)SONS[q[1]]();return avance(vite)}
+  if(q[0]=='public'){if(!vite&&(avis=performance.now()+3800))$('public').innerHTML=q[1].map(([a,t])=>`<p><b>@${a}</b>${T(t)}</p>`).join('');return avance(vite)}
+  if(q[0]=='montage'){file.unshift(...montage());return avance(vite)}
+  if(vite)return q[0]&&!'CO'.includes(q[0])&&montre(q[0]),avance(vite);
+  mode='texte';prise=performance.now();$('temps').hidden=$('boite').hidden=$('bulle').hidden=true;$('scene').classList.add('parole');vider();couper();lire=0;const qui=q,A=()=>apres();
+  if(q[0]=='titre'){SONS.titre();$('titre').innerHTML=`${LOGO}<b>${q[1]}</b><span>${T(q[2])}</span>`;$('titre').hidden=false;lire=performance.now()+2600;dire('N',T(q[2]),A)||(sonOn&&apres(2600));$('suite').hidden=true;return}
+  if(q[0]=='clip'){SONS.clip();$('clip').innerHTML=`<b>${T(q[1])}</b><span>${T(q[2])}</span>`;$('clip').hidden=false;$('suite').hidden=dire('N',T(q[1]+'. '+q[2]),()=>apres(900));return}
+  else if(q[0]=='tel'){dessine(['','','']);$('tel').innerHTML='<div>'+q[2].map(([a,t])=>t=='photo'?`<p class="photo"><i>${PERSOS.dessin('KE','rire','soir','verre')}${PERSOS.dessin(id('E'),'rire','soir',0)}</i></p>`:`<p><b>${T(a)}</b>${T(t)}</p>`).join('')+'</div>';$('tel').hidden=false;$('tel').className='';lire=q[2].length>1?performance.now()+3000:0;q=['','',q[1]]}
+  else dessine(q)
+  const t=T(q[2]),s=!q[0]?'N':'CO'.includes(q[0])?q[0]:id(vrai(q[0]));bulle(q,t);
+  const ok=dire(s,t,A);if(!ok){if(q[0])babil(q[0],t);if(sonOn&&AC&&t.length<4){apres(1300);$('suite').hidden=true;return}}$('suite').hidden=ok;prise=performance.now();
+};
+/* La bulle se pose au-dessus de la tête de la personne qui parle */
+const bulle=(q,t)=>{
+  const b=$('bulle'),c=$('scene'),w=c.clientWidth,h=c.clientHeight;$('nom').textContent=!q[0]?'':q[0]=='C'?'Charline':q[0]=='O'?'Bob':nom(q[0]);if(q[0]&&J.n<(E.n==2?3:q[0]=='E'?8:4)&&!J.bonus)$('nom').insertAdjacentHTML('beforeend',`<i>, ${E.roles[vrai(q[0])]}</i>`);$('txt').textContent=t;
+  b.className=q[0]?'':'narr';b.hidden=false;b.style.animation='none';void b.offsetWidth;b.style.animation='';if(!q[0])return;
+  let x,y;if('CO'.includes(q[0])){const B=Math.min(h*(h>420?.62:.82),w*.86);x=w*(q[0]=='C'?.29:.71);y=h*.12-B*.1+B*TETE[q[0]]}else{const d=document.getElementById('p'+vrai(q[0]));x=w*(d.classList.contains('g')?.29:d.classList.contains('dr')?.71:.5);const I=PERSOS.IMG[id(vrai(q[0]))];y=d.offsetHeight*(I?1+(I.haut[q[1]]||0)/420:.93)+6}
+  const l=b.offsetWidth,H=b.offsetHeight,g=Math.max(12,Math.min(w-12-l,x-l/2));b.style.setProperty('--g',g+'px');b.style.setProperty('--t',Math.max(34,Math.min(l-34,x-g))+'px');b.style.setProperty('--b',Math.min(y+18,h-54-H)+'px');
+};
+const TETE={C:1.09,O:1};
+const question=vite=>{
+  const C=E.choix[J.n];if(vite)return;mode='choix';vider();couper();$('bulle').hidden=$('suite').hidden=true;$('scene').classList.remove('parole');$('boite').hidden=false;if(!J.n&&E.n==1)J.vus=['A','B'];dessine(['','','']);[...$('gens').children].forEach(d=>d.classList.remove('flou','parle'));
+  $('qst').textContent=T(C.q);if(C.ctx&&rapide)$('qst').innerHTML=`<small>${T(C.ctx)}</small>${T(C.q)}`;rapide||dire('N',T(C.q));$('retour').hidden=!H.length;
+  $('choix').innerHTML=C.o.map((o,i)=>o.cache?'':`<button class="opt" data-i="${i}" style="animation-delay:${i*60}ms">${T(o.t)}</button>`).join('');prise=performance.now();
+  clearInterval(minuteur);$('temps').hidden=!C.chrono;if(C.chrono){let reste=C.chrono*1000,av=performance.now(),s=0;$('temps').firstChild.style.width='100%';minuteur=setInterval(()=>{const n=performance.now();if(!document.hidden)reste-=n-av;av=n;$('temps').firstChild.style.width=Math.max(0,reste/C.chrono/10)+'%';if(++s%10==0)SONS.tic();if(reste<=0)choisir(C.o.findIndex(o=>o.cache))},100)}
+};
+/* Version rapide : les 13 questions sans les scènes, réservée aux essais (jamais sur le site public) */
+let rapide=false;
+let minuteur=0,lire=0;
+/* Le montage de la honte : on cherche une contradiction dans les vrais choix */
+const honte=()=>E.honte.find(h=>h[0](J.pris));
+const montage=()=>{const h=honte();return h?[['clip',h[1],h[2]],['clip',h[3],h[4]],['C','fier',h[5]]]:E.propre};
+const applique=i=>{const o=E.choix[J.n].o[i];J.pris.push(i);
+  if(E.n==2){file=[...o.s];if(J.pris.length==E.choix.length){J.fin='K'+J.pris[11];file.push(...E.fin)}return}
+  if(o.fin){const p=J.pris;J.fin=o.fin=='A'?(p[9]==1?'Anon':'Aoui'):o.fin=='B'?(p[10]==0||p[10]==2?'Boui':'Bnon'):o.fin;file=[...E.fins[J.fin].s,...E.revele]}else file=[...o.s]};
+/* Un premier toucher affiche tous les messages du téléphone, le suivant avance */
+const touche=()=>{if(!$('tel').hidden&&performance.now()<lire){lire=0;$('tel').className='tout';return}avance()};
+const choisir=i=>{const C=E.choix[J.n];tps[J.n]=Math.max(0,performance.now()-prise-1200-40*T(C.q+C.o.map(o=>o.t).join('')).length);clearInterval(minuteur);$('temps').hidden=true;couper();SONS.choix();$('public').innerHTML='';H.push(i);applique(i);pts();garde();if(rapide){if(J.fin){file=[];return bilan()}return vaChoix(1)}avance()};
+/* Revient au choix numéro L.length en réappliquant les précédents */
+const reprise=L=>{ // va au choix numéro L.length
+  neuf();H=[];humeur={};for(const i of L){vaChoix();H.push(i);applique(i)}vaChoix(1)};
+const vaChoix=mt=>{file=[];J.n++;const C=E.choix[J.n];for(const q of plat([...(J.n?[]:E.debut),...(C.avant||[])])){if(q[0]=='entre'){montre(q[1]);humeur[vrai(q[1])]=q[2]}else if(q[0]=='lieu'){J.lieu=q[1];J.vus=[]}else if(q[0].length==1&&!'CO'.includes(q[0])){montre(q[0]);humeur[vrai(q[0])]=q[1]}}
+  if(mt){clearInterval(minuteur);$('public').innerHTML='';if(!J.n&&E.n==1){J.lieu='piscine';J.vus=['A','B'];humeur={A:'drague',B:'gene'}}if(J.n==12&&E.n==1){J.vus=['A','B'];humeur={A:'gene',B:'gene'}}pts();question()}};
+/* Téléphone lent : on fige les détails des décors, les personnages continuent de vivre */
+const mesure=()=>{let n=0,t=0;const f=q=>{if(document.hidden||$('jeu').hidden)return;t||=q;n++;q-t<1600?requestAnimationFrame(f):n/1.6<38&&$('jeu').classList.add('leger')};setTimeout(()=>requestAnimationFrame(f),900)};
+const ecran=n=>{ONGLETS.joue(n=='jeu');if(n!='jeu')couper();if(n=='jeu')mesure();if(n!='jeu')ambiance('');for(const k of['accueil','jeu','bilan'])$(k).hidden=k!=n;scrollTo(0,0)};
+/* ---------- Le profil ---------- */
+/* Chaque axe est comparé à ce que donneraient des réponses au hasard : z = écart en « pas » habituels */
+const zed=(pris,E1=E)=>{const z={};for(const {k} of E1.axes){let v=0,m=0,s=0;E1.choix.forEach((C,n)=>{if(C.o[0].fin)return;const L=C.o.map(o=>o[k]||0),a=L.reduce((x,y)=>x+y)/L.length;m+=a;s+=L.reduce((x,y)=>x+(y-a)**2,0)/L.length;v+=L[pris[n]]||0});z[k]=(v-m)/Math.sqrt(s)}return z};
+const score=(pris,E1=E)=>{const z=zed(pris,E1),s={};for(const k in z)s[k]=Math.round(100/(1+Math.exp(-1.35*z[k])));return s};
+const profil=pris=>{const z=zed(pris),v={};for(const k in E.profils){const w=E.profils[k].w;v[k]=w?Object.keys(w).reduce((a,x)=>a+w[x]*z[x],0):Object.values(z).every(x=>Math.abs(x)<1.05)?.75:-9}return Object.keys(v).sort((a,b)=>v[b]-v[a])[0]};
+/* Les choix qui ont le plus pesé dans ce profil, pour montrer d'où il vient */
+const preuves=(pris,k)=>{const w=E.profils[k].w;return pris.slice(0,E.n==1?-1:99).map((i,n)=>{const L=E.choix[n].o,f=o=>w?Object.keys(w).reduce((a,x)=>a+w[x]*(o[x]||0),0):E.axes.reduce((a,x)=>a+Math.abs(o[x.k]||0),0);return [f(L[i])-L.reduce((a,o)=>a+f(o),0)/L.length,n,L[i]]}).filter(q=>q[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,4).sort((a,b)=>a[1]-b[1])};
+/* Les signaux silencieux : hésitation, retours en arrière, ce qu'on demande et ce qu'on donne */
+const signaux=p=>{const S=[],t=tps.slice(0,E.n==1?12:13).map((v,n)=>[v||0,n]).sort((a,b)=>b[0]-a[0]);
+  if(t.length>8&&t[0][0]>3500&&t[0][0]>1.5*t[Math.floor(t.length/2)][0])S.push(`Le moment où t’as le plus hésité, c’est ${E.choix[t[0][1]].h}.`);
+  if(retours)S.push(retours>1?`T’as changé d’avis ${retours} fois, en revenant sur tes réponses.`:'T’as fait marche arrière une fois, pour changer ta réponse.');
+  if(E.n==2){
+    if(p[2]==0&&p[6]==3)S.push('Deux fois, t’aurais pu écouter ou regarder en douce. Deux fois, t’as attendu qu’on vienne te parler.');else if(p[2]==2&&(p[6]==1||p[6]==2))S.push('Un téléphone ouvert, une porte entrouverte : quand l’info est à portée de main, tu la prends.');
+    if(p[5]!=2&&p[12]==3)S.push('T’as moins vérifié la parole de ton ex que le téléphone de quelqu’un qui avait rien fait.');else if((p[5]==2||p[3]==2)&&(p[12]==0||p[12]==1))S.push('Tu demandes des preuves à ceux qui t’ont déjà déçu, et pas aux autres. Tu mélanges pas les dossiers.');
+    if(p[9]==3&&p[11]<2)S.push('T’as refermé la porte à ton ex, et tu l’as rouverte à Kelly. Cette nuit, l’ancienne blessure a pesé plus lourd que la nouvelle.');else if(p[9]==0&&p[11]==0)S.push('Deux personnes t’ont demandé pardon. Aux deux, t’as laissé une place.');
+    if(p[8]==3)S.push('Dans le moment le plus difficile de la nuit, t’as pas voulu rester sans personne.');
+    return S.slice(0,3)}
+  const veut=(p[3]==2)+(p[5]==1)+(p[6]==2)+(p[9]==3),dit=(p[6]==1)+(p[9]==0)+(p[11]==0)+(p[7]==0||p[7]==2);
+  if(p[9]==1&&veut)S.push('Tu demandes la vérité assez vite. Pour donner la tienne, tu prends plus de temps.');else if(veut>=2&&dit>=2)S.push('Tu demandes la vérité, et tu la donnes aussi. C’est plus rare que ça en a l’air.');else if(!veut&&dit>=3)S.push('Tu dis la vérité plus souvent que tu la réclames.');
+  if(p[1]==0&&p[4]==0)S.push('T’as posé une question dans les bons moments comme dans les mauvais. Beaucoup de gens font seulement l’un des deux.');else if(p[4]==0&&(p[1]==2||p[1]==3))S.push('T’écoutes mieux quand l’autre va mal que quand l’autre va bien.');else if(p[1]==0&&(p[4]==2||p[4]==3))S.push('Tu partages facilement la joie des autres. Leur tristesse te met moins à l’aise.');
+  if(p[3]==1&&p[5]==2)S.push('Deux fois, tu pouvais imaginer le pire. Deux fois, t’as attendu de savoir.');else if((p[3]==0||p[3]==2)&&p[5]==1)S.push('Deux fois, la situation était floue. Deux fois, t’as eu besoin de savoir tout de suite.');
+  return S.slice(0,3)};
+const niv=v=>v<36?0:v<66?1:2;
+const coeur=(x,y,s,c,r=0)=>`<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0 10C-15 0-11-11-5-10C-2-10 0-8 0-6C0-8 2-10 5-10C11-11 15 0 0 10Z" fill="${c}" stroke="#411329" stroke-width="${2.4/s}" stroke-linejoin="round"/>`;
+/* Marge d'erreur d'un axe : dispersion des réponses d'une situation à l'autre (une erreur type) */
+const marge=pris=>{const o={},z=zed(pris),lo=x=>100/(1+Math.exp(-1.35*x));for(const {k} of E.axes){const c=[];let S=0;E.choix.forEach((C,n)=>{if(C.o[0].fin)return;const L=C.o.map(o=>o[k]||0),a=L.reduce((x,y)=>x+y)/4,v=L.reduce((x,y)=>x+(y-a)**2,0)/4;if(v){S+=v;c.push((L[pris[n]]||0)-a)}});const m=c.reduce((x,y)=>x+y,0)/c.length,e=Math.max(.35,Math.sqrt(c.reduce((x,y)=>x+(y-m)**2,0)*c.length/(c.length-1))/Math.sqrt(S));const u=lo(z[k]);o[k]=[Math.max(0,Math.min(lo(z[k]-e),u-17)),Math.min(100,Math.max(lo(z[k]+e),u+17))]}return o};
+const COUL=['#ff7184','#ffa152','#d92b4b','#ffc23d','#c98be0'];
+const rosace=SC=>{const C=220,pt=(r,a)=>{const t=(a-90)*Math.PI/180;return (C+r*Math.cos(t)).toFixed(1)+' '+(C+r*Math.sin(t)).toFixed(1)},sec=(r0,r1,a,b)=>`M${pt(r0,a)}L${pt(r1,a)}A${r1} ${r1} 0 0 1 ${pt(r1,b)}L${pt(r0,b)}A${r0} ${r0} 0 0 0 ${pt(r0,a)}Z`;
+  let h=`<svg viewBox="0 0 440 440" role="img" aria-label="Rosace à six parts, dont ${SC.filter(Boolean).length} remplies.">`;
+  h+=`<circle cx="${C}" cy="${C}" r="206" fill="none" stroke="var(--edge)" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>`;for(let i=0;i<12;i++)h+=coeur(...pt(206,i*30+15).split(' ').map(Number),.72,'#ffb9ca',i*30+15);
+  for(let i=0;i<6;i++){const a=i*60-28,b=i*60+28,s=SC[i];if(!s){h+=`<path d="${sec(64,178,a,b)}" fill="var(--opt)" stroke="var(--edge)" stroke-width="3" stroke-dasharray="9 8" stroke-linejoin="round"/><text x="${pt(122,i*60).split(' ')[0]}" y="${+pt(122,i*60).split(' ')[1]+15}" text-anchor="middle" style="font:900 44px Gabarito,sans-serif;fill:var(--edge)">${i+1}</text>`}
+    else{h+=`<path d="${sec(64,178,a,b)}" fill="var(--sel)" stroke="#411329" stroke-width="4" stroke-linejoin="round"/>`;EPS[i].axes.forEach((x,k)=>{const w=56/5;h+=`<path d="${sec(64,76+s[x.k]*1.02,a+k*w,a+(k+1)*w)}" fill="${COUL[k]}" stroke="#411329" stroke-width="3" stroke-linejoin="round"/>`})}}
+  return h+`<circle cx="${C}" cy="${C}" r="50" fill="var(--opt)" stroke="#411329" stroke-width="4"/>`+coeur(C,C,2.3,'#d92b4b')+'</svg>'};
+const carteA=(s,m)=>{const [kx,ky,tx,ty,zo]=E.n==2?['v','c','Besoin de vérifier','Plus t’es haut, plus tu crois les gens',['alerte','calme','deux','solo']]:['d','r','Besoin d’air','Plus t’es haut, plus t’as besoin qu’on te rassure',['deux','alerte','solo','calme']],ZO=dos().zones,P=v=>44+v*3.32,Q=v=>76+v*2.68,x=P(s[kx]),y=Q(100-s[ky]),M=m[kx],N=m[ky],rx=(M[1]-M[0])*1.66,ry=(N[1]-N[0])*1.34,cx=P((M[0]+M[1])/2),cy=Q(100-(N[0]+N[1])/2),Z=[['#c98be0',210,24],['#ff8f9d',24,24],['#ffbf7d',210,210],['#ffd97a',24,210]],F=tx.length>14?200:130;
+  return `<svg viewBox="0 0 420 470" role="img" aria-label="Carte à deux axes. Tu es en zone : ${ZO[zone(s)][0]}."><g>`+Z.map(([c,X,Y])=>`<rect x="${X+2}" y="${Y+2}" width="182" height="182" rx="22" fill="${c}"/>`).join('')+`</g><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#fff" fill-opacity=".62" stroke="#411329" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/>${Z.map(([c,X,Y],i)=>`<text x="${X+93}" y="${Y<100?Y+30:Y+172}" text-anchor="middle" style="font:900 ${ZO[zo[i]][0].length>21?15.5:17.5}px Gabarito,sans-serif;fill:#411329">${ZO[zo[i]][0]}</text>`).join('')}${coeur(x,y,2.1,'#d92b4b')}<text x="${x}" y="${y>300?y-28:y+43}" text-anchor="middle" style="font:900 21px Gabarito,sans-serif;fill:#411329">Toi</text><text x="24" y="424" style="font:700 18px Gabarito,sans-serif;fill:var(--ink)">${tx}</text><path d="M${F} 418H384M374 408L385 418L374 428" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="24" y="455" style="font:700 18px Gabarito,sans-serif;fill:var(--ink)">${ty}</text></svg>`};
+const D=DOSSIER,dos=()=>E.n==2?D.ep2:D,zone=s=>{const [x,y]=E.n==2?[s.v,s.c]:[s.d,s.r];if(Math.abs(x-50)<13&&Math.abs(y-50)<13)return 'milieu';return E.n==2?y>=50?x>=50?'alerte':'calme':x>=50?'deux':'solo':y>=50?x>=50?'deux':'alerte':x>=50?'solo':'calme'};
+/* Le film : à chaque scène, est-ce que la réponse va vers l'autre ou prend du recul ? */
+const elan=pris=>pris.slice(0,E.n==1?12:13).map((i,n)=>{const L=E.choix[n].o,f=o=>E.n==2?(o.c||0)*1.2+(o.g||0)-(o.v||0)*.6-(o.j||0)*.4-(o.l||0)*.3:(o.p||0)+(o.e||0)+(o.f||0)*.5-(o.d||0)*1.2,V=L.map(f),a=Math.min(...V),b=Math.max(...V);return b>a?(V[i]-a)/(b-a):.5});
+const courbe=v=>{const X=i=>20+i*600/(v.length-1),Y=q=>188-q*156;let d=`M${X(0)} ${Y(v[0])}`;for(let i=1;i<v.length;i++){const m=(X(i-1)+X(i))/2;d+=`C${m} ${Y(v[i-1])} ${m} ${Y(v[i])} ${X(i)} ${Y(v[i])}`}
+  return `<svg viewBox="0 0 640 214" role="img" aria-label="Courbe de la journée, scène par scène"><path d="${d}L620 212L20 212Z" fill="var(--sel)"/><path d="M20 110H620" stroke="var(--edge)" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#d92b4b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>${v.map((q,i)=>`<circle cx="${X(i)}" cy="${Y(q)}" r="8" fill="#ffc23d" stroke="#411329" stroke-width="4"/>`).join('')}</svg>`};
+let R=null;
+const bilan=()=>{
+  J.bonus=0;const N=E.n,DO=dos(),s=score(J.pris),k=profil(J.pris),p=E.profils[k],F=E.fins[J.fin];R={s,p,F};MEM[N]={g,exg,pris:[...J.pris],fin:J.fin,s:suiteDe};ecrisSave();ESPACE.sync();if(!relit&&!rapide)ESPACE.anonyme(N,J.pris);relit=false;
+  const S1=N==1?s:save(1)&&score(save(1).pris,EPS[0]),S2=N==2?s:save(2)&&score(save(2).pris,EPS[1]),SC=[S1,S2],fait=SC.filter(Boolean).length;
+  $('ftitre').textContent=T(F.t);$('pn').textContent=p.n;$('pv').textContent=T(p.v);$('veut').hidden=fait<2||!!ESPACE.get('mt-veut-villa');$('tampon').textContent=`Dossier incomplet : ${fait} chapitre${fait>1?'s':''} sur 6`;
+  const q=DO.profils[k],m=marge(J.pris),z=zone(s),pr=J.pris,hum=(x,h)=>PERSOS.dessin(id(x),h,0,0);
+  const seul=J.fin=='S',av=J.fin[0];$('avecqui').innerHTML=seul?`<svg viewBox="-16 -15 32 29" style="width:min(74%,300px);margin-bottom:46px" aria-hidden="true">${coeur(0,0,1.15,'#d92b4b')}</svg>`:hum(av,av=='K'?{K0:'rire',K1:'drague',K2:'gene',K3:'coeur'}[J.fin]:'sourire');
+  $('etath').textContent=fait>1?'Deux chapitres. Ça commence à te ressembler':'On commence à peine à te connaître';$('etatp').textContent=fait>1?'Ton dossier se remplit. Quand deux chapitres disent la même chose, on peut commencer à y croire. Quand ils se contredisent, c’est encore plus intéressant.':`La villa a rempli un chapitre de ton dossier. Il en reste cinq. Ce nom, au-dessus, c’est une première piste. Elle peut encore changer.`;
+  $('rosace').innerHTML=rosace(SC);$('sommaire').innerHTML=D.chapitres.map((c,i)=>`<li${SC[i]?'':' class="off"'}><b>${i+1}</b><span>${c.n}</span>${i+1==N?'<span class="on">Ici</span>':SC[i]?`<button data-ch="${i+1}">Relire</button>`:`<span>${i<2?'À jouer':'Vide'}</span>`}</li>`).join('');
+  $('chh').textContent=N==2?DO.titre:'Chapitre 1 : quand tu doutes';$('lead').textContent=T(q.l);$('carteA').innerHTML=carteA(s,m);const [zx,zy]=N==2?[s.v,s.c]:[s.d,s.r];$('zn').textContent=DO.zones[z][0];$('zt').textContent=T(DO.zones[z][1])+(z!='milieu'&&Math.min(Math.abs(zx-50),Math.abs(zy-50))<12?' Mais t’es tout près d’une frontière, alors c’est à confirmer.':'');
+  $('jauges').innerHTML=E.axes.filter(a=>(N==2?'jlg':'pef').includes(a.k)).map(a=>`<div class="jauge"><b>${a.n}</b><div class="rail"><i style="left:${m[a.k][0]}%;width:${m[a.k][1]-m[a.k][0]}%"></i><svg viewBox="-18 -18 36 36" style="left:${Math.min(96,Math.max(4,s[a.k]))}%">${coeur(0,0,1.25,COUL[E.axes.indexOf(a)])}</svg></div><p>${T(a.l[niv(s[a.k])])}.</p></div>`).join('');
+  $('fait').hidden=N!=2;$('fait').textContent=N==2?DO.note:'';
+  /* Chapitre 2 : la confiance à quatre moments, puis ce que les deux chapitres disent ensemble */
+  $('temps4').hidden=$('croise').hidden=true;
+  if(N==2){$('temps4').hidden=false;$('t4').innerHTML=DO.temps.map(t=>{let v=0,a=0,b=0;for(const n of t.q){const f=o=>(o.c||0)+(o.g||0)*.8-(o.v||0)*.5-(o.j||0)*.35,V=E.choix[n].o.map(f);v+=V[pr[n]];a+=Math.min(...V);b+=Math.max(...V)}const x=(v-a)/(b-a),i=x<.4?0:x<.72?1:2;return `<li><div class="porte" aria-hidden="true"><i style="width:${Math.round(12+x*82)}%"></i></div><h3>${t.n}</h3><p>${t.t[i]}</p></li>`}).join('');
+    if(S1){const C=DO.croise.filter(c=>c[0](S1,S2)).slice(0,3);$('croise').hidden=!C.length;$('cr').innerHTML=C.map(c=>`<p>${c[1]}</p>`).join('')}}
+  $('filmt').textContent=N==2?'Le film de ta nuit':'Le film de ta journée';$('filmp').textContent=N==2?'Quand la ligne monte, tu fais confiance. Quand elle descend, tu te protèges ou tu vérifies.':'Quand la ligne monte, tu vas vers les autres. Quand elle descend, tu prends du recul.';$('heures').innerHTML=(N==2?[[3.1,'23 h 47'],[26.5,'Minuit'],[73.4,'1 h'],[96.9,'2 h']]:[[3.1,'10 h'],[28.7,'14 h'],[79.8,'18 h']]).map(([x,t])=>`<span style="left:${x}%">${t}</span>`).join('');
+  const v=elan(pr),hi=v.lastIndexOf(Math.max(...v)),ba=v.lastIndexOf(Math.min(...v)),ic=c=>`<svg viewBox="-14 -14 28 28" aria-hidden="true">${coeur(0,0,1,c)}</svg>`;$('courbe').innerHTML=courbe(v);
+  $('pics').innerHTML=[[ic('#d92b4b')+(N==2?'Là, t’as laissé la porte ouverte':'Là, t’étais tout près'),hi],[ic('#c98be0')+(N==2?'Là, t’as mis le verrou':'Là, t’étais déjà loin'),ba]].map(([a,n])=>`<div><h3>${a}</h3><p>${T(E.choix[n].o[pr[n]].m)}.</p></div>`).join('');
+  $('faits').innerHTML=preuves(pr,k).filter(x=>x[1]!=hi&&x[1]!=ba).map(x=>`<li>${T(x[2].m)}.</li>`).join('');
+  $('bouclep').textContent=N==2?'Le scénario qui revient quand la confiance bouge. Voici le tien, vu d’ici.':'Le scénario qui revient quand tu doutes. Tout le monde en a un. Voici le tien, vu d’ici.';
+  $('tour').innerHTML=['Ça commence','Toi','Ce que l’autre voit','Et là'].map((a,i)=>`<li><h3>${a}</h3>${T(q.b[i])}</li>`).join('');$('stop').innerHTML=`<b>Pour casser la boucle</b>${T(q.s)}`;
+  $('trioh').textContent=N==2?'Trois personnes t’ont caché quelque chose':'T’es pas la même personne avec les trois';
+  $('trio').innerHTML=(N==2?['B','E','K']:['A','B','E']).map((x,i)=>{const [a,b]=DO.avec[x].t[pr[DO.avec[x].n]];return `<div><div class="ph" style="background:${['#ff9aa6','#ffd061','#d3a6e8'][i]}">${hum(x,(N==2?['gene','triste','coeur']:['drague','gene','triste'])[i])}</div><div><small>Avec ${x=='E'?T('{E}, ton ex'):x=='K'?'Kelly':T(`{${x}}`)}</small><h3>${a}</h3><p>${T(b)}</p></div></div>`}).join('');
+  const ho=honte();$('replay').hidden=!ho;if(ho){$('duo').innerHTML=[[ho[1],ho[2]],[ho[3],ho[4]]].map(([a,b])=>`<p><span>${T(a)}</span>${T(b)}</p>`).join('');$('mot').textContent='Charline : « '+T(ho[5])+' »'}
+  $('desc').innerHTML=[['À faire',q.m[0]],['À éviter',q.m[1]],['La phrase qui marche',q.m[2]],['Ta force',p.b],['La question à te poser',p.e]].map(([a,b])=>`<div><dt>${a}</dt><dd>${T(b)}</dd></div>`).join('');
+  $('combien').textContent=fait>1?'Avec deux histoires':'Avec une seule histoire';$('hC').textContent=T(q.h[0]);$('hO').textContent=T(q.h[1]);
+  $('chaps').innerHTML=D.chapitres.map((c,i)=>[c,i]).slice(1).filter(([c,i])=>!SC[i]).map(([c,i])=>`<div class="chap"><b>${i+1}</b><div><h3>${c.n}</h3><span>${c.ep}</span></div><p>${c.q}</p></div>`).join('');
+  $('kph').innerHTML=S2?hum('A','rire'):PERSOS.dessin('KE','secret',0,0);$('kh').textContent=S2?'Dimanche, midi et demi. Tu sonnes.':'Il est 23 h 47. Ton téléphone s’allume.';$('kt').textContent=S2?'Il y a un gratin au four, une belle-mère très souriante, et une chaise de trop. L’épisode 3 est en cours d’écriture.':'Quelqu’un a une photo de Kelly à te montrer. Et t’aurais préféré pas savoir.';$('bonus').textContent=S2?'Rejouer l’épisode 2':J.vu?'Jouer l’épisode 2':'Ouvrir le message';$('bonus').hidden=N==2;if(S2)J.vu=1;
+  const S=signaux(pr);$('vus').hidden=!S.length;$('secret').innerHTML=S.map(x=>`<li>${T(x)}</li>`).join('');
+  const CF=N==2?'villa2-fins':'villa1b-fins';let V=[];try{V=JSON.parse(localStorage.getItem(CF)||'[]')}catch(e){}if(!Array.isArray(V))V=[];if(!V.includes(J.fin))V.push(J.fin);try{localStorage.setItem(CF,JSON.stringify(V))}catch(e){}
+  const NF=E.fins,ks=Object.keys(NF),nv=ks.filter(k=>V.includes(k)).length;
+  $('fvues').textContent=nv==ks.length?'T’as vu toutes les fins':`T’as vu ${nv} fin${nv>1?'s':''} sur ${ks.length}`;$('fins').innerHTML=ks.map(k=>V.includes(k)?`<li>${NF[k].n}</li>`:'<li class="non">Pas encore vue</li>').join('');
+  SONS.fin();carte();ecran('bilan');for(const [c,o] of[['cC',{c:'#ffb9ca',f:'fier',a:[['chignon','#d92b4b']],cils:1}],['cO',{c:'#dcbcf3',l:1.12,f:'content',a:[['houppe','#7a2748'],['moustache','#7a2748']]}]]){const e=$(c),w=e.clientWidth,x=e.getContext('2d');e.width=e.height=w*2;x.scale(2,2);BON.bon(x,w/2,w*1.12,w*.98,{assis:1,g:[0,0],...o})}garde();
+};
+/* ---------- La carte ---------- */
+const carte=async()=>{
+  try{await document.fonts.load('900 40px Gabarito')}catch(e){}
+  const c=document.createElement('canvas'),x=c.getContext('2d');c.width=1080;c.height=1350;const G=x.createLinearGradient(0,0,1080,700);G.addColorStop(0,'#ff7184');G.addColorStop(1,'#ffa152');x.fillStyle=G;x.fillRect(0,0,1080,1350);
+  const w=(t,X,Y,s,p,col,mx,lh)=>{x.font=`${p} ${s}px Gabarito,system-ui,sans-serif`;x.fillStyle=col;let l='',y=Y;for(const m of t.split(' ')){if(l&&x.measureText(l+' '+m).width>mx){x.fillText(l,X,y);y+=lh;l=m}else l=l?l+' '+m:m}x.fillText(l,X,y);return y};
+  x.textAlign='left';w('Villa Mon type',84,120,46,900,K,900,50);x.textAlign='right';w(`Chapitre ${E.n} sur 6`,996,120,40,700,K,400,50);x.textAlign='left';
+  let y=w(R.p.n,84,270,104,900,K,912,104);y=w(T(R.p.v),84,y+88,52,700,K,912,60);
+  y=Math.max(y+60,610);x.fillStyle='#fff0e6';x.beginPath();x.roundRect(60,y,960,1180-y,48);x.fill();const pas=(1180-y-70)/5;
+  E.axes.forEach((a,i)=>{const Y=y+35+pas*(i+.5),v=R.s[a.k];w(a.n,110,Y+13,38,700,K,480,40);for(let q=0;q<5;q++){x.save();x.translate(640+q*76,Y);x.scale(2.7,2.7);x.beginPath();x.moveTo(0,10);x.bezierCurveTo(-15,0,-11,-11,-5,-10);x.bezierCurveTo(-2,-10,0,-8,0,-6);x.bezierCurveTo(0,-8,2,-10,5,-10);x.bezierCurveTo(11,-11,15,0,0,10);x.closePath();x.lineWidth=2;x.strokeStyle=K;x.fillStyle=q<Math.max(1,Math.round(v/20))?'#d92b4b':'#f3d3c8';x.fill();x.stroke();x.restore()}});
+  x.textAlign='center';w(T(R.F.t)+'.',540,1250,42,900,K,950,46);w(E.n==2?'Et toi, il te faut quoi pour croire quelqu’un ?':'Et toi, tu repars avec qui ?',540,1306,34,500,K,950,40);
+  $('carte').src=c.toDataURL('image/png');$('carte').alt=`${R.p.n}. ${T(R.p.v)} ${T(R.F.t)}.`;
+  c.toBlob(b=>{R.f=new File([b],'villa-mon-type.png',{type:'image/png'});$('part').hidden=!(navigator.canShare&&navigator.canShare({files:[R.f]}))});
+};
+/* ---------- Boutons ---------- */
+const garde=()=>window.claude?.hot?.snapshot?.(()=>({ep:E.n,s:suiteDe,g,exg,H,fin:!$('bilan').hidden}));
+$('veut').onclick=()=>{ESPACE.set('mt-veut-villa',1);ESPACE.api('/compter',{cles:['tous|veut|villa']});$('veut').disabled=true;$('veut').textContent='C’est noté, merci'};
+if(!ESPACE.essai){$('mesp').hidden=false;$('mesp').textContent=ESPACE.get('mt-code')?'Voir mon espace':'Retrouver mon bilan sur un autre appareil'}
+$('d0').innerHTML=DECORS.fond('piscine');$('troupe').innerHTML=['B0','A1','KE','A0','B1'].map((i,n)=>PERSOS.dessin(i,['sourire','drague','rire','drague','sourire'][n])).join('');
+if(/github\.io$/.test(location.hostname))$('vite').remove();else $('vite').onclick=()=>{$('entrer').onclick();rapide=true;$('b3').querySelector('h2').textContent='Version rapide : qui te fait craquer ?'};
+$('entrer').onclick=()=>{E=EPISODE;rapide=false;$('b3').querySelector('h2').textContent='Qui te fait craquer ?';PERSOS.charge(['KE']);if(sonOn)['KE','C','O','N'].forEach(charge);$('b1').hidden=true;$('b3').hidden=false;$('b3').scrollIntoView({block:'end'});$('b3').querySelector('button').focus({preventScroll:true})};
+const lance=()=>{if(!rapide&&ESPACE.get('mt-stats')==null){$('b1').hidden=$('b3').hidden=$('b4').hidden=true;$('b5').hidden=false;ecran('accueil');$('b5').scrollIntoView({block:'end'});return}
+  $('b5').hidden=true;H=[];tps=[];retours=0;neuf();if(sonOn)['A','B','E'].forEach(q=>charge(id(q)+(E.n==2?'-2':'')));pts();vu='';$('b4').hidden=true;ecran('jeu');rapide?vaChoix(1):avance();garde()};
+$('b3').onclick=e=>{const b=e.target.closest('button');if(!b)return;g=+b.dataset.g;exg=Math.random()<.5?0:1;
+  if(E.n==2){const G={A:g==2?0:g,B:g==2?1:g,E:g==2?exg:g};$('qui4').innerHTML=[['A',`${PERSOS.Q['A'+G.A].nom}, le coup de cœur du premier soir`],['B',`${PERSOS.Q['B'+G.B].nom}, le spécialiste des crêpes`.replace('le spécialiste',G.B?'la spécialiste':'le spécialiste')],['E',`${PERSOS.Q['E'+G.E].nom}, ton ex`],['S','Personne. La suite était pour toi']].map(([k,t])=>`<button class="opt" data-f="${k}">${t}</button>`).join('');$('b3').hidden=true;$('b4').hidden=false;$('b4').scrollIntoView({block:'end'});return}
+  lance()};
+$('b5').onclick=e=>{const b=e.target.closest('button');if(!b)return;ESPACE.set('mt-stats',b.dataset.s);lance()};
+$('b4').onclick=e=>{const b=e.target.closest('button');if(!b)return;suiteDe=b.dataset.f=='S'?{X:'A',solo:true}:{X:b.dataset.f,solo:false};lance()};
+/* Épisode 2 : on reprend la partie de l'épisode 1 si elle est sur cet appareil, sinon on demande */
+const ep2=()=>{E=EPISODE2;const v=save(1);if(sonOn)['KE','C','O','N'].forEach(x=>charge(x+'-2'));PERSOS.charge(['KE']);if(v){g=v.g;exg=v.exg??1;suiteDe=lienDe(v);return lance()}$('b1').hidden=true;$('b3').hidden=false;$('b3').querySelector('h2').textContent='Qui te fait craquer ?';ecran('accueil');$('b3').scrollIntoView({block:'end'})};
+$('ep2').onclick=()=>{rapide=false;ep2()};
+$('sommaire').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.ch,v=save(n);if(!v)return;g=v.g;exg=v.exg??1;E=EPS[n-1];suiteDe=v.s||suiteDe;neuf();J.pris=[...v.pris];J.fin=v.fin;H=[...v.pris];tps=[];retours=0;relit=true;bilan()};
+$('jeu').addEventListener('click',e=>{const b=e.target.closest('#choix button');if(b)return performance.now()-prise>250&&mode=='choix'&&choisir(+b.dataset.i);if(e.target.closest('#retour,#son,#boite'))return;if(mode=='texte'&&performance.now()-prise>220)touche()});
+addEventListener('keydown',e=>{if(!$('jeu').hidden&&mode=='texte'&&(e.key==' '||e.key=='Enter'||e.key=='ArrowRight')&&!e.target.closest?.('#son')){e.preventDefault();touche()}});
+const majSon=()=>{$('son').textContent=sonOn?'Son activé':'Son coupé';$('son').setAttribute('aria-pressed',sonOn)};majSon();
+$('son').onclick=()=>{sonOn=!sonOn;try{localStorage.setItem('villa-son',sonOn?'1':'0')}catch(e){}majSon();ambiance(sonOn&&J?J.lieu:'');if(!sonOn){couper();$('suite').hidden=mode!='texte'}};
+addEventListener('visibilitychange',()=>{if(AC)document.hidden?AC.suspend():sonOn&&AC.resume()});
+$('retour').onclick=()=>{retours++;reprise(H.slice(0,-1))};
+$('bonus').onclick=()=>{if(J.vu)return ep2();J.vu=1;J.bonus=1;file=[...E.suite];ecran('jeu');vu='';avance()};
+$('encore').onclick=()=>{$('b1').hidden=false;$('b3').hidden=$('b4').hidden=$('b5').hidden=true;ecran('accueil')};
+$('copie').onclick=async()=>{const t=`Villa Mon type : je suis « ${R.p.n} ». ${T(R.p.v)}`;try{await navigator.clipboard.writeText(t);$('ok').textContent='C’est copié. Colle-le où tu veux.'}catch(e){$('ok').textContent=t}};
+$('part').onclick=async()=>{try{await navigator.share({files:[R.f]})}catch(e){}};
+addEventListener('resize',()=>{if(!$('jeu').hidden&&!$('regie').hidden)studio(['','',''],1)});
+const boot=d=>{if(d&&d.g!=null&&d.H?.length){g=d.g;exg=d.exg??1;E=EPS[(d.ep||1)-1];if(d.s)suiteDe=d.s;if(d.fin&&d.H.length==E.choix.length){reprise(d.H.slice(0,-1));H=d.H;applique(d.H.at(-1));file=[];bilan()}else{ecran('jeu');reprise(d.H)}}};
+if(window.claude?.hot?.ready)window.claude.hot.ready(boot);
+window.VILLA={score,zed,signaux,preuves,profil,etat:()=>({J,H,mode,file:file.length,ep:E.n})};
+}
+</script>
+</body>
+</html>
