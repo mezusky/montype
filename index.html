@@ -156,7 +156,7 @@ footer li{margin-bottom:8px}footer ul{padding-left:20px}
 </style>
 <footer>
 <p style="margin:0" class="plus">Une estimation pour rire, construite sur des statistiques publiques. La probabilité que tu leur plaises n'a malheureusement pas pu être calculée. Tes réponses restent sur ton écran, sauf si tu as dit oui aux stats au début.</p>
-<p style="margin:8px 0 0"><a href="mentions.html">Mentions légales et données</a></p>
+<p style="margin:8px 0 0"><a href="mentions.html">Mentions légales et données</a> · <a href="sources.html">Nos sources</a></p>
 <details class="plus"><summary>D'où viennent les chiffres, et ce qui est approximatif</summary>
 <ul>
 <li><b>Âge et sexe :</b> Insee, 1er janvier 2026, de 18 à 59 ans.</li>
@@ -521,7 +521,7 @@ const passe=()=>{
   const pose=()=>{const libre=['tint','hair'].includes(Q[i][0]);$('moin').textContent=`Ton propre test, ${i+1} sur ${Q.length}`;$('moiq').textContent=Q[i][1].replace(/ \?/g,'\u00a0?');$('moib').innerHTML='<button>Oui</button><button>Non</button>'+(libre?'<button>Ça me concerne pas</button>':'')+'<button id="stop" class="nu">Arrêter le test</button>';[...$('moib').children].forEach((o,n)=>o.onclick=o.id?()=>{$('moi').hidden=true;tais()}:()=>suite([1,0,null][n]));$('moiq').focus({preventScroll:true})};
   const bilanFin=debut=>{
     const sur=R.length,oui=R.filter(q=>q[1]).length;if(!sur){$('moin').textContent='Ton propre test';$('moiq').textContent='Rien ne te concerne. Pratique.';$('moib').innerHTML='';return}
-    const s=oui/sur,ok=oui==sur,rate=ok?null:R.find(q=>!q[1])[0];bilan={oui,sur,mot:MOTS.find(q=>s<=q[0])[1]};surMoi=true;drawCard();if(debut)compteTest(R);
+    const s=oui/sur,ok=oui==sur,rate=ok?null:R.find(q=>!q[1])[0];bilan={oui,sur,mot:MOTS.find(q=>s<=q[0])[1]};surMoi=true;drawCard();if(debut)compteTest(R);retiens([oui,sur]);
     $('moin').textContent=`${oui} sur ${sur} de tes propres critères`;$('moiq').textContent=ok?'Tu passes.':"T'es pas sur ta propre liste.";
     $('moib').innerHTML='<p class="res"></p>'+(rate?'<div class="std"><p><b>Ton plus beau double standard</b><br><span></span></p></div>':'')+'<p class="vrai"></p>';
     const m=$('moib');m.querySelector('.res').textContent=bilan.mot;m.querySelector('.vrai').textContent='Blague à part. '+VRAI.find(q=>s<=q[0])[1];
@@ -591,7 +591,9 @@ const present=()=>{if(parti){trace('reprise',parti);parti=''}};
 addEventListener('visibilitychange',()=>document.visibilityState=='hidden'?absent():present());addEventListener('pagehide',absent);addEventListener('pageshow',present);
 /* « Et toi, tu es… » : facultatif, compté à part, sans rien qui dise le sexe recherché */
 const compteQui=cles=>S.qui&&post(cles.map(k=>k.slice(2)).filter(k=>!/hair/.test(k)).map(k=>S.qui+'|'+k)).catch(()=>{});
-const count=()=>{
+/* Le verdict est retenu sur l'appareil, pour « Mon espace ». Seulement le pourcentage et le nombre de critères */
+const retiens=moi=>{try{const r=calc(S);localStorage.setItem('mt-quiz',JSON.stringify({t:pct(r.n<1?0:r.p),nb:nbCrit(),...(moi?{moi}:{})}))}catch(e){}};
+const count=()=>{retiens();
   if(!ON||!S.ok||given)return;given=true;
   const cles=statKeys(); // les critères du verdict, avant tout « effort »
   post(cles).then(q=>{if(q?.v>1)compteQui(cles);$('sent').hidden=false;$('sent').textContent=CFG.demo?"Aperçu : ici, rien n'est envoyé. Sur le vrai site, tes choix seraient comptés.":'Tes choix sont comptés dans les stats, sans ton nom.'}).catch(()=>{given=false});
