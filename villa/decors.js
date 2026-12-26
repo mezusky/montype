@@ -45,5 +45,9 @@ a:`<path d="M-40 640V528L60 500H740L840 528V640Z" fill="#8a3a72" ${o(8)}/><path 
 const plan=(c,n,k)=>`<div class="plan ${k}"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${c.replace(/(\d)\.(\d)00\b/g,'$1.$2')}</svg></div>`;
 /* La terrasse, mais à midi : mêmes meubles, autre lumière */
 {const jour={'#2c1048':'#6fcfe8','#4d1c5c':'#8bdcf0','#7b2a62':'#b9ebf5','#3b1549':'#58bb86','#3f6fa8':'#2fb5cf','#8f3a5a':'#ffd2a0','#6d2546':'#eeb07a','#1f6a5c':'#2a9d74','#2f8a72':'#45b98a','#174f48':'#1f7d5c','#a8447a':'#ff8fa8','#f1d79a':'#ffe27a'},j=s=>s.replace(etoiles,'').replace(/#[0-9a-f]{6}/g,c=>jour[c]||c),t=D.terrasse;D.midi={f:j(t.f),m:j(t.m).split(guir(16,30)).join('').split(guir(74,38,'#ff9d94')).join(''),a:j(t.a)}}
-return {D,fond:n=>plan(D[n].f,n,'pf')+plan(D[n].m,n,'pm'),devant:n=>plan(D[n].a||'',n,'pa'),teinte:n=>D[n].t||''};
+/* Les décors en image. PH : ceux qui existent dans decor/. AV : les premiers plans, avec les lieux où ils servent. N : la nuit, on prend l'image « -nuit » si elle existe. */
+const PH=new Set(['piscine','piscine-nuit','chambre','cuisine','cuisine-nuit','terrasse','midi','plateau','confess','couloir','couloir-nuit','ceremonie','regie']),AV={piscine:'plantes',chambre:'couette',cuisine:'comptoir',plateau:'public',regie:'console'};
+/* PX : ce qu'on garde au milieu quand l'écran est étroit */
+const PX={terrasse:27,midi:27,plateau:79,confess:42,chambre:55},img=(f,k)=>`<div class="plan photo ${k}"><img decoding="sync" src="${`decor/${f}.webp`}"${PX[f]?` style="object-position:${PX[f]}% 78%"`:''} alt=""></div>`,cle=(n,N)=>N&&PH.has(n+'-nuit')?n+'-nuit':n;
+return {D,PH,AV,fond:(n,N)=>PH.has(n)?img(cle(n,N),'pf'):plan(D[n].f,n,'pf')+plan(D[n].m,n,'pm'),devant:n=>AV[n]?img(AV[n],'pa'):PH.has(n)?'':plan(D[n].a||'',n,'pa'),teinte:n=>PH.has(n)?'':D[n].t||'',nuit:n=>PH.has(n+'-nuit'),precharge:()=>{for(const f of[...PH,...Object.values(AV)])new Image().src=`decor/${f}.webp`}};
 })();

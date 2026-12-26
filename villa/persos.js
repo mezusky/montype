@@ -93,10 +93,12 @@ B1:{f:'naomi',h:['drague','gene','choc','rire','blase','triste'],y:['drague','ge
 E1:{f:'clara',h:['drague','gene','choc','rire','blase','triste'],y:['drague','gene','blase','triste'],muet:[],haut:{}},
 A0:{f:'kenzo',h:['drague','gene','choc','rire','blase','triste'],y:['drague','gene','blase'],muet:[],haut:{}},
 B0:{f:'malik',h:['drague','gene','choc','rire','blase','triste'],y:['drague','gene','blase'],muet:[],haut:{}},
-E0:{f:'enzo',h:['drague','gene','choc','rire','blase','triste'],y:['drague','gene','blase'],muet:[],haut:{}}},VERS={sourire:'drague',neutre:'drague',fier:'drague',blase:'gene',triste:'gene',peur:'choc'};
+E0:{f:'enzo',h:['drague','gene','choc','rire','blase','triste'],y:['drague','gene','blase'],muet:[],haut:{}},
+C:{f:'charline',h:['neutre','fier','blase','peur','triste'],y:['neutre','triste'],muet:[],haut:{}},
+O:{f:'bob',h:['neutre','content','gene','choc','peur','triste'],y:['neutre','gene'],muet:[],haut:{}}},NOMR={C:'Charline',O:'Bob'},VERS={sourire:'drague',neutre:'drague',fier:'drague',blase:'gene',triste:'gene',peur:'choc'};
 const src=(i,h,s='')=>`img/${IMG[i].f}-${h}${s}.webp`;
-const image=(i,m)=>{const h=IMG[i].h.includes(m)?m:VERS[m]||IMG[i].h[0],dy=-(IMG[i].haut[h]||0),t=(s,c)=>`<image href="${src(i,h,s)}" x="4" y="${dy}" width="392" height="469"${c?` class="${c}"`:''}/>`;return `<svg viewBox="0 0 400 420" style="overflow:visible" role="img" aria-label="${Q[i].nom}">${t('')}${IMG[i].muet.includes(h)?'':t('-b','ouvre')}${IMG[i].y.includes(h)?t('-y','ferme'):''}</svg>`};
+const image=(i,m)=>{const h=IMG[i].h.includes(m)?m:VERS[m]||IMG[i].h[0],dy=-(IMG[i].haut[h]||0),t=(s,c)=>`<image href="${src(i,h,s)}" x="4" y="${dy}" width="392" height="469"${c?` class="${c}"`:''}/>`;return `<svg viewBox="0 0 400 420" style="overflow:visible" role="img" aria-label="${NOMR[i]||Q[i].nom}">${t('')}${IMG[i].muet.includes(h)?'':t('-b','ouvre')}${IMG[i].y.includes(h)?t('-y','ferme'):''}</svg>`};
 /* Ne précharge que les personnages de la partie en cours */
 const garde=[],prets={},charge=L=>{for(const i of L)if(IMG[i]&&!prets[i]){prets[i]=1;for(const h of IMG[i].h)for(const s of['',...(IMG[i].muet.includes(h)?[]:['-b']),...(IMG[i].y.includes(h)?['-y']:[])]){const a=new Image();a.src=src(i,h,s);a.decode?.().catch(()=>{});garde.push(a)}}};
-return {Q,IMG,charge,dessin:(i,...a)=>IMG[i]?image(i,a[0]):dessin(i,...a)};
+return {R3:1,/* 1 quand les images de Charline ET de Bob sont dans img/ */Q,IMG,charge,dessin:(i,...a)=>IMG[i]?image(i,a[0]):dessin(i,...a)};
 })();
