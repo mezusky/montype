@@ -20,6 +20,8 @@ button{font:700 17px/1.25 Gabarito,system-ui,sans-serif;color:var(--ink);backgro
 @media (hover:hover){.opt:hover{background:var(--sel)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="large">/* Écrans larges (ordinateur, tablette) : les cinq personnages gardent une vraie taille et occupent la largeur, même si la fenêtre est basse */
+@media (min-width:641px){#accueil .affiche{min-height:clamp(330px,46vw,430px)!important}#troupe{display:flex!important;justify-content:center;align-items:flex-end;left:50%!important;right:auto!important;width:min(100%,900px)!important;transform:translateX(-50%);padding:0 2%!important;gap:0!important}#troupe>*{flex:0 0 auto!important;width:clamp(150px,25%,215px)!important;max-width:none!important;margin:0 -2.6%!important}}</style>
 </head>
 <body>
 <style>
