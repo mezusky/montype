@@ -15,3 +15,15 @@ const sommaire=(bo,avant,T)=>{const o=document.createElement('nav');o.className=
   new MutationObserver(M=>{if(M.some(m=>m.target==bo||m.target.parentNode==bo))fais()}).observe(bo,{attributes:true,attributeFilter:['hidden'],subtree:true});fais();return fais};
 return {L,cible,sommaire,joue:v=>document.documentElement.classList.toggle('joue',v)};
 })();
+
+/* Prix des modules complets, en euros. Un seul endroit à changer. Mettre null pour cacher un prix. Rien n'est vendu tant que le paiement n'est pas branché. */
+window.PRIX={villa:14.99,ciel:12.99,lettres:9.99,integrale:29.99,abo:4.99,an:39.99,paie:'../paiement/',
+  /* ouvert : false tant que la vente n'est pas ouverte. Les prix et les extraits sont visibles, mais personne ne peut commander. */
+  ouvert:false,
+  /* arret : modules retirés de la vente, par exemple ['ciel','abo']. L'intégrale contient le ciel, donc elle s'arrête avec lui. À couper aussi côté serveur (COUPE). */
+  arret:[],vend(k){return !this.arret.includes(k)&&!(k=='integrale'&&this.arret.some(x=>x!='abo'))},
+  avis:'Pour s’amuser et réfléchir. Ce n’est ni un avis de psy, ni une prédiction.',
+  /* paie : adresse de la page d'achat. null tant que la vente n'est pas ouverte. */
+  t(k){const p=this[k];return p==null?'':String(p.toFixed(2)).replace('.',',')+'\u00a0€'+(k=='abo'?'\u00a0par\u00a0mois':'')},
+  svg:'<svg viewBox="0 0 24 24" width="1.05em" height="1.05em" aria-hidden="true" style="vertical-align:-.15em;margin-right:.35em"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="4" y="10.5" width="16" height="11" rx="3" fill="currentColor"/></svg>',
+  cad(k){const p=this.t(k);return `<span class="cad" style="display:inline-block;background:#411329;color:#fff0e6;border-radius:999px;padding:5px 14px;font-size:16px;font-weight:700;white-space:nowrap">${this.svg}Verrouillé${p?' · '+p:''}</span>`}};

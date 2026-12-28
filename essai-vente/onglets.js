@@ -18,6 +18,8 @@ return {L,cible,sommaire,joue:v=>document.documentElement.classList.toggle('joue
 
 /* Prix des modules complets, en euros. Un seul endroit à changer. Mettre null pour cacher un prix. Rien n'est vendu tant que le paiement n'est pas branché. */
 window.PRIX={villa:14.99,ciel:12.99,lettres:9.99,integrale:29.99,abo:4.99,an:39.99,paie:'../paiement/',
+  /* ouvert : false tant que la vente n'est pas ouverte. Les prix et les extraits sont visibles, mais personne ne peut commander. */
+  ouvert:true,
   /* arret : modules retirés de la vente, par exemple ['ciel','abo']. L'intégrale contient le ciel, donc elle s'arrête avec lui. À couper aussi côté serveur (COUPE). */
   arret:[],vend(k){return !this.arret.includes(k)&&!(k=='integrale'&&this.arret.some(x=>x!='abo'))},
   avis:'Pour s’amuser et réfléchir. Ce n’est ni un avis de psy, ni une prédiction.',
