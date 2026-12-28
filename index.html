@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><script src="reprise.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="icon" type="image/png" href="onglet.png?v=2"><link rel="apple-touch-icon" href="icone.png"><title>Mon type</title>
+<link rel="icon" type="image/png" href="onglet.png?v=2"><link rel="apple-touch-icon" href="icone.png"><title>Mon type : ton type existe-t-il ? Le quiz gratuit</title>
 <meta name="description" content="Choisis tes critères, regarde l'amphi se vider, et découvre combien de personnes correspondent vraiment en France.">
 <link rel="canonical" href="https://cestmontype.com/"><meta property="og:type" content="website"><meta property="og:url" content="https://cestmontype.com/"><meta property="og:title" content="Mon type. L'amour est aveugle. Visiblement, pas toi."><meta property="og:description" content="Choisis tes critères, regarde l'amphi se vider, et découvre combien de personnes correspondent vraiment en France."><meta property="og:image" content="https://cestmontype.com/partage.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Quiz de dating humoristique en français : dix-neuf questions en cinq chapitres sur la personne idéale (âge, taille, silhouette, salaire, diplôme, tabac, type, religion, signe astro) pendant qu'une foule de silhouettes se réduit. Verdict à la fin : le pourcentage et le nombre estimé de personnes en France, une carte à partager et une vanne par critère. Dégradé rose orangé et fond pêche. Aussi appelé calculateur de critères ou delusion calculator français.">
@@ -153,14 +153,17 @@ footer{border-top:2px solid var(--line);margin-top:26px;padding-top:18px;font-si
 summary{cursor:pointer;font-weight:700;font-size:16px;min-height:44px;display:flex;align-items:center}
 footer a,#okp a{color:var(--hot);font-weight:700}
 footer li{margin-bottom:8px}footer ul{padding-left:20px}
+.lire{list-style:none;padding:0!important;margin:4px 0 18px}.lire li{margin:0}.lire a{display:flex;align-items:center;min-height:44px;font-size:17px}
 </style>
 <footer>
+<h2 style="font-size:21px">Pour aller plus loin</h2>
+<ul class="lire"><li><a href="quel-est-mon-type/">Quel est mon type de partenaire&nbsp;? Le test</a></li><li><a href="trop-exigeant-en-amour/">Suis-je trop exigeant(e) en amour&nbsp;?</a></li><li><a href="hommes-plus-de-1m80/">Combien d’hommes font plus de 1,80 m&nbsp;?</a></li><li><a href="celibataires-en-france/">Combien de célibataires selon l’âge&nbsp;?</a></li><li><a href="calculateur-de-criteres/">Combien de gens cochent ton critère&nbsp;?</a></li></ul>
 <p style="margin:0" class="plus">Une estimation pour rire, construite sur des statistiques publiques. La probabilité que tu leur plaises n'a malheureusement pas pu être calculée. Tes réponses restent sur ton écran, sauf si tu as dit oui aux stats au début.</p>
 <p style="margin:8px 0 0"><a href="mentions.html">Mentions légales et données</a> · <a href="sources.html">Nos sources</a></p>
 <details class="plus"><summary>D'où viennent les chiffres, et ce qui est approximatif</summary>
 <ul>
 <li><b>Âge et sexe :</b> Insee, 1er janvier 2026, de 18 à 59 ans.</li>
-<li><b>Célibat :</b> Insee, recensement 2018 (2011 pour les 18-19 ans). « Libre » veut dire : ne vit pas en couple.</li>
+<li><b>Célibat :</b> Insee, recensement 2022 (2011 pour les 18-19 ans). « Libre » veut dire : ne vit pas en couple.</li>
 <li><b>Enfants :</b> pour les femmes, Ined, recensement 2021 (sans enfant à la maison). Pour les hommes, Ined (87 % sans enfant à 25-29 ans) et Insee (21 % en fin de parcours). Entre les deux, c'est estimé.</li>
 <li><b>Taille :</b> Santé publique France, mesures de 2006-2007, reportées sur les mêmes générations aujourd'hui.</li>
 <li><b>Silhouette :</b> étude Obépi-Roche 2020, à partir de l'indice de masse corporelle. Mince : moins de 18,5. Normale : 18,5 à 25. Ronde : 25 à 30. Très ronde : 30 ou plus. L'effet de l'âge est en partie estimé. L'indice ne distingue pas le muscle du gras.</li>
@@ -187,9 +190,9 @@ footer li{margin-bottom:8px}footer ul{padding-left:20px}
 const $=i=>document.getElementById(i);
 /* ---------- Données. Index 0 = hommes, 1 = femmes ---------- */
 const POP=[[2223,2013,2001,2007,2136,2131,2090,2205,2177],[2077,1922,1994,2060,2222,2243,2157,2255,2255]]; // milliers, 15-19 à 55-59 ans
-const COUPLE=[ // % vivant en couple, 18 à 59 ans
-[2.5,2.5,5.1,9,13.6,19.1,25.3,32.2,38.7,44.9,50.3,55.1,59.1,62.4,64.8,66.8,68,69.1,70.2,70.9,71.2,70.8,71.8,72,71.5,71.3,71.2,70.4,70.2,69.9,69.6,69.6,69.3,69.3,69.3,69.4,69.5,69.8,70.1,70.4,70.9,71.2],
-[8,8,11.5,17.8,24.5,31.9,39.3,46.5,52.5,58,62,65,67.5,69.5,70.6,71.5,72.2,72.6,72.7,72.8,72.6,71.9,71.9,71.4,70.5,70.2,69.1,68.2,67.6,67.4,66.6,66.1,65.8,65.6,65.6,65.5,65.6,65.4,65.3,65,64.8,64.8]];
+const COUPLE=[ // % vivant en couple, 18 à 59 ans : Insee, recensement 2022
+[2.5,2.5,5.3,9,13.5,18.7,24.4,30.5,36.5,42.2,47.1,51.7,56.2,59.1,62.4,64.8,66.2,67.9,68.9,69.6,69.5,69.1,70.4,70.3,70.5,70.4,70.5,70,69.8,69.3,69,68.7,68.3,68.1,67.9,67.8,67.9,68.2,68.2,68.6,68.7,69],
+[8,8,10.6,16.3,22.5,29.5,36.9,43.6,49.6,55.2,59.1,62.1,65.1,67.2,69.1,70.3,70.8,71.4,71.8,72,72,70.9,71,70.6,70.1,69.6,68.7,68.4,67.9,66.8,65.9,65.3,65.1,64.6,64.4,64.3,64,63.8,63.3,63.4,63.3,63]];
 const SIZE=[[[177.8,8.2],[174.4,7]],[[164.2,6.1],[162.1,6.4]]]; // [moyenne, écart-type] : nés après 1977, puis avant
 const QP=[.1,.2,.3,.4,.5,.6,.7,.8,.9,.95,.99];
 const QV=[[1534,1741,1916,2105,2328,2609,2993,3579,4737,6171,11743],[1506,1660,1799,1951,2128,2353,2664,3132,4028,5099,8776]];
