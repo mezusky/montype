@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" href="onglet.png?v=2"><link rel="apple-touch-icon" href="icone.png"><title>Mon type</title>
 <meta name="description" content="Choisis tes critères, regarde l'amphi se vider, et découvre combien de personnes correspondent vraiment en France.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://mezusky.github.io/montype/"><meta property="og:title" content="Mon type. L'amour est aveugle. Visiblement, pas toi."><meta property="og:description" content="Choisis tes critères, regarde l'amphi se vider, et découvre combien de personnes correspondent vraiment en France."><meta property="og:image" content="https://mezusky.github.io/montype/partage.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://cestmontype.com/"><meta property="og:type" content="website"><meta property="og:url" content="https://cestmontype.com/"><meta property="og:title" content="Mon type. L'amour est aveugle. Visiblement, pas toi."><meta property="og:description" content="Choisis tes critères, regarde l'amphi se vider, et découvre combien de personnes correspondent vraiment en France."><meta property="og:image" content="https://cestmontype.com/partage.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Quiz de dating humoristique en français : dix-neuf questions en cinq chapitres sur la personne idéale (âge, taille, silhouette, salaire, diplôme, tabac, type, religion, signe astro) pendant qu'une foule de silhouettes se réduit. Verdict à la fin : le pourcentage et le nombre estimé de personnes en France, une carte à partager et une vanne par critère. Dégradé rose orangé et fond pêche. Aussi appelé calculateur de critères ou delusion calculator français.">
 <script src="config.js?v=16"></script>
 <script src="bonshommes.js?v=16"></script>
@@ -402,7 +402,7 @@ const SECRETS=[
 ['Le milliardaire mystique',"Tu veux que les planètes et les virements soient alignés.",()=>PAY[S.pay]>=5000&&S.astro.length>0&&S.astro.length<4]];
 const secret=()=>SECRETS.find(q=>q[2]());
 const verdict=()=>{const r=calc(S),t=tier(r.p),q=secret();return {r,rank:q?q[0]:t[1],joke:q?q[1]:say(t[2],S.J),secret:!!q}};
-const SITE='https://mezusky.github.io/montype/';
+const SITE='https://cestmontype.com/';
 /* À quoi ressemble ce nombre de gens, en vrai */
 const image=n=>n<1?"Même l'ascenseur est vide.":n<=8?'Ça tient dans un ascenseur.':n<=60?'Ça tient dans un bus.':n<=500?'Ça tient dans un TGV.':n<=2000?'Ça tient dans une salle des fêtes. Une grande.':n<=20000?'Ça tient dans une salle de concert.':n<=80000?'Ça tient dans le Stade de France.':`De quoi remplir ${nf(round(n/80000))} Stade${n>=120000?'s':''} de France.`;
 let format='post',cache=false,fichier=null;
@@ -434,8 +434,8 @@ const dessine1=(fmt,e,nb)=>{const E=Math.min(e,240);
   }
   dessine.marge=bas-y;
   x.textAlign='center';
-  if(st){write(x,"Et toi, c'est quoi ton type ?",540,bas+28,952,50,900,'#411329',1,1);x.fillStyle='#411329';x.beginPath();x.roundRect(190,bas+92,700,74,37);x.fill();write(x,'mezusky.github.io/montype',540,bas+107,660,40,700,'#fff',1,1)}
-  else write(x,'mezusky.github.io/montype',540,bas+22,952,40,900,'#411329',1,1);
+  if(st){write(x,"Et toi, c'est quoi ton type ?",540,bas+28,952,50,900,'#411329',1,1);x.fillStyle='#411329';x.beginPath();x.roundRect(190,bas+92,700,74,37);x.fill();write(x,'cestmontype.com',540,bas+107,660,40,700,'#fff',1,1)}
+  else write(x,'cestmontype.com',540,bas+22,952,40,900,'#411329',1,1);
   return c;
 };
 /* La carte « et moi ? » : seulement le score, jamais le détail des réponses */
@@ -453,7 +453,7 @@ const dessineMoi=fmt=>{
   x.font=`700 46px ${FF}`;const n=Math.min(3,lines(x,bilan.mot,640).length),q=Math.max(150,n*54+56),R=bas-z,P=Math.min(R-40,360),t=z+(R-P)/2-14;
   x.fillStyle='#ffd6df';x.beginPath();x.roundRect(290,t+20,714,q,34);x.fill();x.beginPath();x.moveTo(302,t+86);x.lineTo(258,t+112);x.lineTo(302,t+132);x.closePath();x.fill();write(x,bilan.mot,330,t+20+(q-n*53)/2,640,46,700,'#411329',1.16,3);
   BON.bon(x,160,t+P,P*.84,{...GAGS.perso(!S.sex),f:ok?'choc':'rire',g:[1,0]});dessineMoi.marge=Math.min(R-P,bas-(t+20+q));
-  x.textAlign='center';if(st){write(x,'Et toi, tu coches tes critères ?',540,bas+28,952,50,900,'#411329',1,1);x.fillStyle='#411329';x.beginPath();x.roundRect(190,bas+92,700,74,37);x.fill();write(x,'mezusky.github.io/montype',540,bas+107,660,40,700,'#fff',1,1)}else write(x,'mezusky.github.io/montype',540,bas+22,952,40,900,'#411329',1,1);
+  x.textAlign='center';if(st){write(x,'Et toi, tu coches tes critères ?',540,bas+28,952,50,900,'#411329',1,1);x.fillStyle='#411329';x.beginPath();x.roundRect(190,bas+92,700,74,37);x.fill();write(x,'cestmontype.com',540,bas+107,660,40,700,'#fff',1,1)}else write(x,'cestmontype.com',540,bas+22,952,40,900,'#411329',1,1);
   return c;
 };
 /* L'addition : ce que chaque critère a coûté, l'un après l'autre, dans l'ordre du quiz. Silhouette, type et religion sont regroupés, sans les nommer */
@@ -473,7 +473,7 @@ const dessineAdd=fmt=>{
   li(0,`${S.sex?'Femmes':'Hommes'} ${ages()}`,nf(round(base)),700,'#411329');L.forEach(([t,n],i)=>li(i+1,t,n,500,'#b8193f'));
   tir(z+8);ff('RESTE',g+44,z+104,60,900,'#411329','left');ff(r.n<1?'personne':cnt(r.n),d-44,z+112,88,900,'#b8193f','right',560);
   ff(r.n<1?'Service non compris. Amour non plus.':"Tu veux le ticket, ou tu regrettes déjà ?",540,z+190,40,700,'#411329','center',820);ff('Chiffres arrondis. Pourboire refusé.',540,z+238,28,500,'#7d5560','center',820);
-  if(st){ff("Et toi, c'est quoi ton type ?",540,h1+76,50,900,'#411329','center',900)}ff('mezusky.github.io/montype',540,st?h1+146:H-44,40,900,'#411329','center',900);x.textAlign='left';return c;
+  if(st){ff("Et toi, c'est quoi ton type ?",540,h1+76,50,900,'#411329','center',900)}ff('cestmontype.com',540,st?h1+146:H-44,40,900,'#411329','center',900);x.textAlign='left';return c;
 };
 /* Avant le test, on pousse le test. Après, on pousse le partage */
 const boutons=()=>{const q=mesQ().length>0;$('encmoi').hidden=!q;$('testp').textContent='On te repose tes questions, mais sur toi. '+(testCompte()?'Sois honnête : on compte juste, sans ton nom, qui coche ses propres critères, chez les filles et chez les garçons.':"Sois honnête, rien n'est envoyé.");$('test').className=bilan?'sec':'go';$('test').textContent=bilan?'Refaire mon test':'Je me teste'};
