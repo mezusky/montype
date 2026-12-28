@@ -1,7 +1,7 @@
 /* Mon espace : ce que les modules partagent. Tout reste sur l'appareil, sauf si la personne crée un espace ou dit oui aux statistiques.
    Le serveur ne reçoit jamais : qui te fait craquer, ton prénom, ton adresse mail. */
 window.ESPACE=(()=>{
-const URL_S=/^mezusky\.github\.io$/.test(location.hostname)?'https://montype.mezusky.workers.dev':'';// ailleurs : version d'essai, rien ne part
+const URL_S=/^(mezusky\.github\.io|(www\.)?cestmontype\.com)$/.test(location.hostname)?'https://montype.mezusky.workers.dev':'';// ailleurs : version d'essai, rien ne part
 const lit=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},ecrit=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 const MEM={},get=k=>k in MEM?MEM[k]:lit(k),set=(k,v)=>{MEM[k]=v;ecrit(k,v)};
 /* Version d'essai : un faux serveur, sur cet appareil */

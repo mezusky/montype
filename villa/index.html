@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="../reprise.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" href="../onglet.png?v=2"><link rel="apple-touch-icon" href="../icone.png"><title>Villa Mon type</title>
 <meta name="claude:search" content="Villa Mon type, un petit jeu à choix en français, façon télé-réalité. On entre dans une villa, on choisit ses répliques face à des prétendants, à Kelly et à son ex, et on reçoit un profil amoureux piquant avec un arbre et une carte à partager. Toutes les répliques sont dites à voix haute dans des bulles de bande dessinée. Personnages en rendu 3D, décors animés, jouable sur téléphone.">
@@ -459,7 +459,7 @@ const garde0=()=>window.claude?.hot?.snapshot?.(()=>({ep:E.n,s:suiteDe,g,exg,H,f
 $('veut').onclick=()=>{ESPACE.set('mt-veut-villa',1);ESPACE.api('/compter',{cles:['tous|veut|villa']});$('veut').disabled=true;$('veut').textContent='C’est noté, merci'};
 if(!ESPACE.essai){$('mesp').hidden=false;$('mesp').textContent=ESPACE.get('mt-code')?'Voir mon espace':'Retrouver mon bilan sur un autre appareil'}
 $('d0').innerHTML=DECORS.fond('piscine');$('troupe').innerHTML=['B0','A1','KE','A0','B1'].map((i,n)=>PERSOS.dessin(i,['sourire','drague','rire','drague','sourire'][n])).join('');
-if(/github\.io$/.test(location.hostname))$('vite').remove();else $('vite').onclick=()=>{$('entrer').onclick();rapide=true;$('b3').querySelector('h2').textContent='Version rapide : qui te fait craquer ?'};
+if(/github\.io$|cestmontype\.com$|workers\.dev$/.test(location.hostname))$('vite').remove();else $('vite').onclick=()=>{$('entrer').onclick();rapide=true;$('b3').querySelector('h2').textContent='Version rapide : qui te fait craquer ?'};
 $('entrer').onclick=()=>{E=EPISODE;rapide=false;$('b3').querySelector('h2').textContent='Qui te fait craquer ?';PERSOS.charge(['KE']);if(sonOn)['KE','C','O','N'].forEach(charge);$('b1').hidden=true;$('b3').hidden=false;$('b3').scrollIntoView({block:'end'});$('b3').querySelector('button').focus({preventScroll:true})};
 const lance=()=>{if(!rapide&&ESPACE.get('mt-stats')==null){$('b1').hidden=$('b3').hidden=$('b4').hidden=$('b6').hidden=true;$('b5').hidden=false;ecran('accueil');$('b5').scrollIntoView({block:'end'});return}
   $('b5').hidden=true;H=[];tps=[];retours=0;neuf();if(sonOn)['A','B','E',...(E.n>2?['V']:[])].forEach(q=>charge(id(q)+(E.n>1?'-'+E.n:'')));pts();vu='';$('b4').hidden=true;installe().then(()=>{ecran('jeu');rapide?vaChoix(1):avance();garde()})};

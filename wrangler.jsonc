@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "site-montype",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "none"
+  },
+  "routes": [
+    {
+      "pattern": "cestmontype.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.cestmontype.com",
+      "custom_domain": true
+    }
+  ]
+}

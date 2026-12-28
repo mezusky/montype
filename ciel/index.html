@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/png" href="../onglet.png?v=2"><link rel="apple-touch-icon" href="../icone.png"><title>Mon type : ta carte du ciel</title>
+<html lang="fr"><head><meta charset="utf-8"><script src="../reprise.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/png" href="../onglet.png?v=2"><link rel="apple-touch-icon" href="../icone.png"><title>Mon type : ta carte du ciel</title>
 <style>
 @font-face{font-family:Gabarito;src:url(gabarito.woff2) format('woff2');font-weight:400 900;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff0e6,#260b16);--ink:light-dark(#411329,#ffe9e2);--opt:light-dark(#fff,#431a2a);--edge:light-dark(#ba6171,#b56c80);--line:light-dark(#f0c8bb,#5a2a3a);--hot:light-dark(#b8193f,#ff9a8f);--sel:light-dark(#ffd6df,#6d2140)}
@@ -135,7 +135,7 @@ const lisH=(s,doux)=>{const H=HORO.jour(s),d=new Date(),J=['dimanche','lundi','m
   if(!doux)$('hor').scrollIntoView({behavior:'smooth',block:'start'})};
 $('tb3').onclick=()=>horo(true);$('signes').innerHTML=SIGNES.map((n,i)=>`<button type="button" aria-pressed="false" data-s="${i}">${ico(S[i])}${n}</button>`).join('');$('signes').onclick=e=>{const b=e.target.closest('button');if(b)lisH(+b.dataset.s)};
 $('dif2').textContent=typeof COMPAT=='undefined'?'C’est l’horoscope personnel : on pose les planètes du jour sur ta propre carte, au lieu de parler à tout ton signe. Il arrivera avec la lecture complète.':'C’est l’horoscope personnel : on pose les planètes du jour sur ta propre carte. Fais ta carte, il est dedans.';
-document.querySelectorAll('.src').forEach(a=>{a.href=/github\.io$|^localhost$|^127\./.test(location.hostname)?'../sources.html':'https://mezusky.github.io/montype/sources.html'});
+document.querySelectorAll('.src').forEach(a=>{a.href=/github\.io$|cestmontype\.com$|workers\.dev$|^localhost$|^127\./.test(location.hostname)?'../sources.html':'https://mezusky.github.io/montype/sources.html'});
 let deux=false;const lit1=pers('P1',1),lit2=pers('P2',2);
 const mode=d=>{deux=d;$('tb1').setAttribute('aria-pressed',!d);$('tb2').setAttribute('aria-pressed',d);$('P2').hidden=!d;document.querySelectorAll('.pre').forEach(x=>x.hidden=!d);$('lire').textContent=d?'Comparer nos ciels':'Lire mon ciel';$('sous').textContent=d?'Deux naissances, deux ciels superposés : votre point fort, votre chantier, et un truc à essayer cette semaine.':'Où étaient les planètes à ta naissance, et ce que l’astrologie y lit.';$('err').textContent=''};mode(false);$('tb1').onclick=()=>{horo(false);mode(false)};$('tb2').onclick=()=>{horo(false);mode(true)};
 /* Lecture */
