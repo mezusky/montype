@@ -26,10 +26,11 @@
   const page = async () => {
     if (m === 'ciel') return prend('ciel/' + ['ciel', 'abo'].filter((k) => a.d.includes(k)).join('-') + '.txt');
     const [h, ...L] = await Promise.all([fetch(location.pathname, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw r.status; return r.text(); }),
-      ...(m === 'villa' ? [prend('villa/saison.js'), prend('villa/voix.js')] : m === 'lettres' ? [prend('lettres/lettres.js')] : [a.d.includes('lettres') ? prend('lettres/lettres.js') : '', a.d.includes('bilan') ? prend('espace/bilan.js') : ''])]);
+      ...(m === 'villa' ? [prend('villa/saison.js'), prend('villa/voix.js')] : m === 'lettres' ? [prend('lettres/lettres.js'), prend('lettres/metiers.js').catch(() => '')] : [a.d.includes('lettres') ? prend('lettres/lettres.js') : '', a.d.includes('bilan') ? prend('espace/bilan.js') : ''])]);
     const met2 = (s, re, f) => { if (!re.test(s)) throw 'page'; return s.replace(re, f); };
     if (m === 'villa') return met2(met2(h, /<script src="debut3\.js"><\/script>/, () => ''), /<script src="voix\.js"><\/script>/, (x) => colle(L[0]) + x + colle(L[1]));
     const s = L[0] ? met2(h, /<script src="[^"]*lettres\.js"><\/script>/, () => colle(L[0])) : h;
+    if (m === 'lettres' && L[1]) return met2(s, /<script src="metiers\.js"><\/script>/, () => colle(L[1]));
     return m === 'espace' && L[1] ? met2(s, /<script src="espace\.js"><\/script>/, (x) => x + colle(L[1])) : s;
   };
   const libre = () => { try { sessionStorage.setItem('mt-gratuit', '1'); } catch {} location.reload(); };
