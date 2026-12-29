@@ -57,4 +57,5 @@ main a{color:var(--hot);font-weight:700}li{margin-bottom:7px}ul{padding-left:20p
 <h2>Tes droits</h2>
 <p>Pour toute question ou demande sur tes données, écris à l'adresse de contact ci-dessus. Tu peux aussi t'adresser à la <a href="https://www.cnil.fr">CNIL</a>.</p>
 <p style="margin-top:34px"><a href="index.html">Retour au quiz</a></p>
-</div></main></body></html>
+</div></main><script>/* Le jour où la vente ouvre, le site n'est plus « non professionnel » : on renvoie vers l'identité du vendeur */
+fetch('https://montype.mezusky.workers.dev/vente').then(r=>r.json()).then(v=>{if(!v.ouvert)return;const e=document.getElementById('editeur'),n=e.nextElementSibling;if(/ne pas publier son identité/.test(n.textContent))n.remove();e.innerHTML='Site édité à titre professionnel. Le nom, l’adresse et le téléphone de l’éditeur, aussi directeur de la publication, sont dans les <a href="conditions.html">conditions de vente</a>, partie 1. Contact : <a href="mailto:contact.mezusky@gmail.com">contact.mezusky@gmail.com</a>.'}).catch(()=>{})</script></body></html>
