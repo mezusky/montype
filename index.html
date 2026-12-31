@@ -69,7 +69,7 @@ body:not(.verdict) .plus{display:none}
 #trans{margin:0 0 14px;font-size:clamp(19px,3.6vw,23px);font-weight:700;line-height:1.25;color:var(--hot)}
 #help{margin:6px 0 0;max-width:60ch}
 #body{margin-block:22px 26px}
-.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}.refus [data-i]:not([data-i="-1"])[aria-pressed=true]{text-decoration:line-through;text-decoration-thickness:2px}.refus [data-i]:not([data-i="-1"])[aria-pressed=true]::before{content:'✕';display:inline-block;color:var(--hot);font-weight:900;margin-right:7px}#gard{margin-top:14px;font-weight:700;min-height:1.5em}
 button small{font-weight:500;font-size:15px}
 .pick{display:grid;gap:10px}.pick small{display:block;font-size:14.5px;line-height:1.25;margin-top:2px;opacity:.85}
 .pick button{font-size:19px;min-height:60px;text-align:left;padding-inline:24px}
@@ -171,7 +171,7 @@ footer li{margin-bottom:8px}footer ul{padding-left:20px}
 <li><b>Cheveux :</b> Société française de dermatologie, calvitie même débutante : 15 % à 20 ans, 30 % à 30 ans, 50 % à 50 ans.</li>
 <li><b>Yeux et cheveux :</b> revue scientifique de 2019 (Forensic Science International: Genetics). Yeux en France : 34 % marron, 44 % intermédiaires, 22 % bleus. Cheveux : 84 % bruns ou châtains, 12 % blonds, 4 % roux, mais ce chiffre-là remonte à un livre de 1939. Couleur naturelle. La variation selon le type est notre estimation. C'est la donnée la plus fragile du site.</li>
 <li><b>Diplôme :</b> Insee, 2025. Avant 25 ans, c'est estimé, beaucoup étudient encore. Le lien entre diplôme et salaire est pris en compte (revenus par diplôme, Insee, 2023).</li>
-<li><b>Salaire :</b> Insee, secteur privé 2025, net en équivalent temps plein, ajusté selon l'âge et appliqué à toutes les personnes en emploi. Au-delà d'environ 12 000 € par mois, c'est extrapolé. Loyers, dividendes et patrimoine ne comptent pas.</li>
+<li><b>Salaire :</b> Insee, secteur privé 2025, net en équivalent temps plein, ajusté selon l'âge et appliqué à toutes les personnes en emploi. « Juste un travail » compte toutes les personnes en emploi, quel que soit le salaire. Au-delà d'environ 12 000 € par mois, c'est extrapolé. Loyers, dividendes et patrimoine ne comptent pas.</li>
 <li><b>Vivre chez ses parents :</b> Insee, 2018, jusqu'à 29 ans. Ensuite, estimé d'après des données régionales de 2012.</li>
 <li><b>Tabac :</b> Santé publique France, 2024. <b>Alcool :</b> Santé publique France, 2021. « Toutes les semaines » veut dire au moins une fois par semaine. « Zéro alcool » : rien bu depuis douze mois.</li>
 <li><b>Tatouages :</b> sondage Ifop, 2018. Le chiffre a sans doute augmenté depuis.</li>
@@ -208,7 +208,7 @@ const TYPE=[ // nom, précision, % (Ifop 2025, hors sans réponse), religion (or
 ['Asiatique','Chine, Vietnam, Japon…',.9,[62,6,4,1,27],[98,1.8,.2],[99.6,.3,.1]],
 ['[Indien|Indienne]','Inde, Pakistan, Sri Lanka…',.3,[29,10.5,9.5,23.5,27.5],[94,5,1],[99.6,.3,.1]],
 ['Autre','Latino, Polynésien…',3.6,[51,29,9,10,1],[70,22,8],[94,5,1]]];
-const PAY=[0,1500,1750,2000,2250,2500,2750,3000,3500,4000,5000,6000,7500,10000,15000,20000,30000,50000,83333,250000];
+const PAY=[0,1,1500,1750,2000,2250,2500,2750,3000,3500,4000,5000,6000,7500,10000,15000,20000,30000,50000,83333,250000];
 const BMI=[[2.2,44.2,36.9,16.7],[6.7,52,23.9,17.4]], EXC=[.49,.76,.97,1.1,1.18]; // 18-24, 25-34, 35-44, 45-54, 55+
 const DIP=[[[75,20,15],[74.9,51.9,39.7],[66.4,45,30.8],[61,41.2,25],[41.5,28.3,17.5]],[[80,25,18],[79.7,58.8,48],[73.2,54.4,37.1],[67.2,47.4,29],[48,31.8,17.5]]]; // bac, bac+2, bac+3 et plus
 const NOKID=[[98,87,65,38,26,21],[94.1,72.7,40.5,22.4,16,15]]; // <25, 25-29, 30-34, 35-39, 40-44, 45+
@@ -310,6 +310,7 @@ sport:()=>['Sport',PICKS.sport[S.sport],S.sport==2?["Tu veux quelqu'un qui court
 hair:()=>['Cheveux',PICKS.hair[S.hair],S.hair==1?["Profites-en bien, ça ne va pas durer.","Tu cherches une belle chevelure. Le mec en dessous, tu t'en fous.","Regarde son père. C'est la bande-annonce.","Tu veux vieillir à deux, mais lui, il n'a pas le droit de perdre un cheveu."]:["Tu aimes voir ton reflet pendant qu'il te parle.","Bon plan : zéro shampoing, budget resto.","Au moins, lui, il a déjà tout perdu. Il est prêt pour toi."]],
 dip:()=>['Diplôme',PICKS.dip[S.dip],S.dip==3?["Bac+5 en théorie, bac à vaisselle en pratique.","[Il|Elle] a un master. Toi, t'as un abonnement.","Prépare-toi à perdre toutes les disputes, avec sources.","Tu veux quelqu'un d'intelligent. Donc quelqu'un qui verra vite le problème : toi.","Heureusement que l'amour ne passe pas par Parcoursup. T'aurais fini en attente."]:S.dip==2?["Tu veux quelqu'un qui a fait des études, mais pas trop, pour ne pas te vexer.","Deux ans d'études et déjà trop bien pour toi.","Bac+2. Assez pour lire tes messages, pas assez pour comprendre qu'il faut fuir."]:["Le bac. T'as mis la barre à 10 sur 20, avec le rattrapage.","Le bac, tout le monde l'a. Sauf ceux qui vont te répondre."]],
 pay:()=>{const p=PAY[S.pay];return ['Salaire',payTxt(),
+ p==1?["Un travail, n'importe lequel. Tu veux surtout la télé pour toi la journée.","Tu ne demandes pas combien. Juste un réveil le matin."]:
  p<2000?["En gros, tu demandes un boulot. Ça se tient.","Le minimum. Comme les efforts dans ta bio."]:
  p<3000?["Tu veux partager le loyer, pas ta vie.","Tu cherches l'amour ou quelqu'un pour la caution ?","Ce n'est pas de l'amour, c'est une coloc avec bisous.","Même ta banque s'intéresse davantage à ta personnalité."]:
  p<4000?["T'as déjà essayé de le gagner toi-même, cet argent ?","Tu dis « ambitieux ». On a compris « riche ».","Avec ce salaire, on peut te payer le resto. Te supporter, c'est plus cher.","Cupidon vient de transmettre ton dossier au service comptabilité."]:
@@ -324,21 +325,23 @@ drink:()=>['Alcool',PICKS.drink[S.drink],S.drink==1?["Boit toutes les semaines. 
 ink:()=>S.ink==1?['Tatouages','Avec',["Un lion, une boussole ou une date en chiffres romains. Choisis.","Tu veux un bad boy. T'auras un papillon de 2009.|Tu veux une rebelle. T'auras un infini sur le poignet.","Le prénom de son ex sera tatoué sur son bras. Bon réveil."]]:['Tatouages','Sans',["Pas de tatouage. Tu seras donc sa première grosse erreur.","Pas de tatouage : [il|elle] réfléchit avant de s'engager. Mauvaise nouvelle pour toi.","Tu cherches l'amour comme une voiture d'occasion : sans une rayure.","T'as déjà du mal à trouver quelqu'un, et tu chipotes pour un dauphin sur l'épaule."]],
 typ:()=>['Type',S.typ.map(i=>g(TYPE[i][0])).join(', '),["T'as filtré les gens comme des baskets sur Vinted.","L'amour est aveugle. Toi, t'as pris l'option lunettes.","T'as un type. Dommage, ce n'est pas réciproque.","Tu cherches l'amour comme on filtre une recherche sur Leboncoin.","T'as coché une case. Et toi, tu rentres dans laquelle ?"]],
 rel:()=>['Religion',S.rel.map(i=>REL[i]).join(', '),["Avec cette liste, il va surtout te falloir un miracle.","Tu peux toujours prier pour que ça marche.","Côté foi, il en faut surtout pour croire en tes chances."]],
-astro:()=>['Signe astro',S.astro.map(i=>SIGNS[i]).join(', '),S.astro.length<3?["T'as viré la quasi-totalité du pays à cause des étoiles. Lunaire.","Mercure rétrograde trois fois par an. Toi, c'est toute l'année.","Tu rates l'amour de ta vie pour une histoire de mois de naissance.","Tu laisses des cailloux dans l'espace choisir à ta place.","Il y a douze signes, et t'as raté le plus clair : le problème, c'est toi."]:["Tu tries les gens par mois de naissance. Même ta voyante trouve que t'exagères.","Le ciel est grand. Ta liste d'excuses aussi."]]};
+astro:()=>['Signe astro',S.astro.length>6?'Pas '+REFUS().join(', ni '):S.astro.map(i=>SIGNS[i]).join(', '),S.astro.length>8?["Une seule mauvaise histoire, et c'est tout un signe qui trinque.","T'as banni des gens pour un mois de naissance. Ton ex a marqué les esprits.","Ce n'est pas la faute des étoiles. Mais bien essayé."]:S.astro.length<3?["T'as viré la quasi-totalité du pays à cause des étoiles. Lunaire.","Mercure rétrograde trois fois par an. Toi, c'est toute l'année.","Tu rates l'amour de ta vie pour une histoire de mois de naissance.","Tu laisses des cailloux dans l'espace choisir à ta place.","Il y a douze signes, et t'as raté le plus clair : le problème, c'est toi."]:["Tu tries les gens par mois de naissance. Même ta voyante trouve que t'exagères.","Le ciel est grand. Ta liste d'excuses aussi."]]};
 
 /* ---------- Questions ---------- */
 const EYES=['Marron ou noisette','Verts ou entre deux','Bleus ou gris'],TINTS=['Bruns ou châtains','Blonds','Roux'];
 const BODY=['Mince','Normale','Ronde','Très ronde'];
 const CFG=window.TROP_CONFIG||{},ON=!!(CFG.demo||CFG.url);
-const PICKS={sex:['Un homme','Une femme'],solo:["Je m'en fous",'Libre, évidemment'],kid:["Je m'en fous",'Sans enfant','Déjà parent'],sport:["Je m'en fous",'Au moins une fois par semaine','Au moins deux fois par semaine'],hair:["Je m'en fous",'Tous ses cheveux','Dégarni ou chauve'],dip:["Je m'en fous",'Le bac ou plus','Bac+2 ou plus','Bac+3 ou plus'],nest:["Je m'en fous",'A quitté le nid'],smoke:["Je m'en fous",'Ne fume pas','Fume'],drink:["Je m'en fous",'Boit toutes les semaines','Boit peu ou pas','Zéro alcool'],ink:["Je m'en fous",'Avec','Sans']};
+/* Signes astro : on touche ceux qu'on refuse. S.astro garde toujours la liste des signes acceptés (vide : tous), donc le calcul ne change pas */
+const REFUS=()=>S.astro.length?SIGNS.filter((n,i)=>!S.astro.includes(i)):[];
+const PICKS={sex:['Un homme','Une femme'],solo:["Je m'en fous",'Oui, évidemment'],kid:["Je m'en fous",'Sans enfant','Déjà parent'],sport:["Je m'en fous",'Au moins une fois par semaine','Au moins deux fois par semaine'],hair:["Je m'en fous",'Tous ses cheveux','Dégarni ou chauve'],dip:["Je m'en fous",'Le bac ou plus','Bac+2 ou plus','Bac+3 ou plus'],nest:["Je m'en fous",'Oui'],smoke:["Je m'en fous",'Ne fume pas','Fume'],drink:["Je m'en fous",'Boit toutes les semaines','Boit peu ou pas','Zéro alcool'],ink:["Je m'en fous",'Avec','Sans']};
 /* Précisions affichées sous une réponse : exactement ce que mesurent les enquêtes */
-const PREC={drink:['','au moins une fois par semaine',"moins d'une fois par semaine, ou jamais","pas un verre dans l'année"],smoke:['','même pas de temps en temps','tous les jours ou de temps en temps']};
+const PREC={solo:['','ne vit pas en couple'],drink:['','au moins une fois par semaine',"moins d'une fois par semaine, ou jamais","pas un verre dans l'année"],smoke:['','même pas de temps en temps','tous les jours ou de temps en temps']};
 const CHAP=[
-['Les bases','L\'amour est aveugle. Visiblement, pas toi.',[['ok','On peut compter tes réponses dans nos stats ?',"C'est anonyme. Dis oui seulement si t'as 18 ans ou plus. Si tu dis non, tu joues pareil."],['qui','Et toi, tu es… ?','Pour comparer filles et garçons dans nos stats. Facultatif.'],['sex','Tu cherches qui ?','Décris la personne idéale. On va voir si elle existe.'],['age','Quel âge ?','Fais glisser les deux bouts.'],['solo',"Libre, ou on s'en arrange ?"],['kid','Des enfants ?']]],
+['Les bases','L\'amour est aveugle. Visiblement, pas toi.',[['ok','On peut compter tes réponses dans nos stats ?',"C'est anonyme. Dis oui seulement si t'as 18 ans ou plus. Si tu dis non, tu joues pareil."],['qui','Et toi, tu es… ?','Pour comparer filles et garçons dans nos stats. Facultatif.'],['sex','Tu cherches qui ?','Décris la personne idéale. On va voir si elle existe.'],['age','Quel âge ?','Fais glisser les deux bouts.'],['solo','La personne doit être célibataire ?','On demande. On ne juge pas.'],['kid','La personne a déjà des enfants ?']]],
 ['Le physique',"Maintenant, voyons si c'est vraiment l'intérieur qui compte.",[['size','Quelle taille ?','Le minimum à gauche, le maximum à droite.'],['body','Quelle silhouette ?','Coche tout ce qui te va.'],['eye','Quelle couleur, les yeux ?','Coche tout ce qui te va.'],['hair','Et niveau cheveux ?'],['tint','Quelle couleur, les cheveux ?','Coche tout ce qui te va. Couleur naturelle.']]],
 ['Le quotidien','La personne est jolie. Reste à lui expliquer comment vivre.',[['sport','Du sport ?'],['smoke','Et la clope ?'],['drink',"Et l'alcool ?"],['ink','Des tatouages ?']]],
-['La situation',"L'argent ne fait pas le bonheur. Mais tu vas quand même demander.",[['dip','Quel diplôme, minimum ?'],['pay','Combien par mois, minimum ?','Salaire net. Aucun plafond.'],['nest','Encore chez ses parents ?']]],
-['Les derniers caprices','Il reste quelques personnes. Tu veux finir le travail ?',[['typ','Quel type ?',"Coche tout ce qui te va. On parle d'apparence, pas de nationalité."],['rel','Quelle religion ?',"Celle à laquelle la personne s'identifie, pratiquante ou non."],['astro','Allez, le signe astro','Coche tout ce qui te va. Oui, on en est là.']]]];
+['La situation',"L'argent ne fait pas le bonheur. Mais tu vas quand même demander.",[['dip','Quel diplôme, minimum ?'],['pay','Combien par mois, minimum ?','Salaire net. Aucun plafond.'],['nest','La personne doit avoir quitté le nid ?','Donc ne plus vivre chez ses parents.']]],
+['Les derniers caprices','Il reste quelques personnes. Tu veux finir le travail ?',[['typ','Quel type physique ?',"Coche tout ce qui te va. On parle d'apparence, pas de nationalité."],['rel','Quelle religion ?',"Celle à laquelle la personne s'identifie, pratiquante ou non."],['astro','Un signe astro à éviter ?','Touche ceux que tu refuses. Oui, on en est là.']]]];
 const ALL=CHAP.flatMap((c,i)=>c[2].map((q,j)=>[...q.concat(['']).slice(0,3),i,j]));
 const steps=()=>ALL.filter(([k])=>k=='ok'?ON:k=='qui'?ON&&S.ok===true:k=='hair'?!S.sex:k=='tint'?S.sex||S.hair!=2:true);
 const FRESH=()=>({k:ON?'ok':'sex',seen:[],sex:0,a0:25,a1:35,solo:0,kid:0,h0:HMIN,h1:HMAX,body:[],eye:[],tint:[],sport:0,hair:0,dip:0,pay:0,nest:0,smoke:0,drink:0,ink:0,typ:[],rel:[],astro:[],J:0,ok:null,qui:null});
@@ -355,7 +358,7 @@ const pct=p=>{p*=100;return p<=0?'0 %':p<.00001?'< 0,00001 %':p.toLocaleString('
 const cm=h=>`${Math.floor(h/100)},${String(h%100).padStart(2,'0')} m`;
 const who=()=>S.sex?'femmes':'hommes';
 const ages=()=>S.a0==S.a1?`de ${S.a0} ans`:`de ${S.a0} à ${S.a1} ans`;
-const payTxt=()=>!S.pay?'Peu importe':PAY[S.pay]>=83333?`${nf(Math.round(PAY[S.pay]*12/1e6))} million${PAY[S.pay]>9e4?'s':''} € par an ou plus`:`${nf(PAY[S.pay])} € ou plus`;
+const payTxt=()=>!S.pay?'Peu importe':PAY[S.pay]==1?'Juste un travail':PAY[S.pay]>=83333?`${nf(Math.round(PAY[S.pay]*12/1e6))} million${PAY[S.pay]>9e4?'s':''} € par an ou plus`:`${nf(PAY[S.pay])} € ou plus`;
 const sizeTxt=()=>S.h0==HMIN&&S.h1==HMAX?'Peu importe':S.h1==HMAX?`${cm(S.h0)} ou plus`:S.h0==HMIN?`${cm(S.h1)} ou moins`:`${cm(S.h0)} à ${cm(S.h1)}`;
 
 /* ---------- L'amphi ---------- */
@@ -508,8 +511,8 @@ const mesQ=()=>{
   const bas=a=>a.map(q=>q.toLowerCase()).join(' ou '),Q={
   age:()=>S.a0==S.a1?`T'as pile ${S.a0} ans ?`:`T'as entre ${S.a0} et ${S.a1} ans ?`,solo:()=>"T'es libre, toi, au moins ?",kid:()=>S.kid==1?"T'as zéro enfant ?":"T'as déjà des enfants ?",
   size:()=>`Tu fais ${sizeTxt()} ? Sans les chaussures.`,eye:()=>`T'as les yeux ${bas(S.eye.map(i=>EYES[i]))} ?`,hair:()=>S.hair==1?"T'as encore tous tes cheveux ?":'Toi aussi, ça se dégarnit ?',tint:()=>`T'as les cheveux ${bas(S.tint.map(i=>TINTS[i]))} ? Au naturel.`,
-  sport:()=>`Tu fais du sport ${PICKS.sport[S.sport].toLowerCase()} ? L'abonnement seul, ça ne compte pas.`,dip:()=>`T'as ${PICKS.dip[S.dip].replace('Le','le').replace('Bac','bac')} ?`,pay:()=>`Tu gagnes ${payTxt()}${PAY[S.pay]<83333?' par mois':''} ?`,nest:()=>"T'as quitté tes parents, toi ?",
-  smoke:()=>S.smoke==1?'Tu ne fumes jamais ? Même en soirée ?':'Tu fumes ?',drink:()=>['','Tu bois au moins une fois par semaine ?',"Tu bois moins d'une fois par semaine ? Vraiment ?",'Pas un verre depuis un an ? Vraiment ?'][S.drink],ink:()=>S.ink==1?"T'as des tatouages ?":"T'as zéro tatouage ?",astro:()=>`T'es ${S.astro.map(i=>SIGNS[i]).join(' ou ')} ?`};
+  sport:()=>`Tu fais du sport ${PICKS.sport[S.sport].toLowerCase()} ? L'abonnement seul, ça ne compte pas.`,dip:()=>`T'as ${PICKS.dip[S.dip].replace('Le','le').replace('Bac','bac')} ?`,pay:()=>PAY[S.pay]==1?"T'as un travail, toi ?":`Tu gagnes ${payTxt()}${PAY[S.pay]<83333?' par mois':''} ?`,nest:()=>"T'as quitté tes parents, toi ?",
+  smoke:()=>S.smoke==1?'Tu ne fumes jamais ? Même en soirée ?':'Tu fumes ?',drink:()=>['','Tu bois au moins une fois par semaine ?',"Tu bois moins d'une fois par semaine ? Vraiment ?",'Pas un verre depuis un an ? Vraiment ?'][S.drink],ink:()=>S.ink==1?"T'as des tatouages ?":"T'as zéro tatouage ?",astro:()=>S.astro.length>6?`Et ton signe à toi, c'est autre chose que ${REFUS().join(' ou ')} ?`:`T'es ${S.astro.map(i=>SIGNS[i]).join(' ou ')} ?`};
   const T=ranked().map(q=>q.k).filter(k=>k!='age'&&Q[k]&&used(k)),sur=T.filter(k=>k=='pay'||k=='dip'),autres=T.filter(k=>!sur.includes(k)).slice(0,6-sur.length); // salaire et diplôme toujours posés
   return T.filter(k=>sur.includes(k)||autres.includes(k)).concat('age').map(k=>[k,Q[k]()]);
 };
@@ -520,7 +523,7 @@ const NON={age:"Le calendrier, ce n'est que pour les autres ?",solo:"Ah. Et la p
 const VRAI=[[.2,"Et si t'accordais aux autres un peu de la souplesse que tu t'accordes ?"],[.4,"Quelqu'un de différent de toi, ce n'est pas un défaut. C'est même souvent le principe."],[.6,"Dans toute ta liste, qu'est-ce qui compte vraiment pour être bien à deux ?"],[.8,"Tu sais ce que tu cherches. Garde juste une place pour les bonnes surprises."],[1,"Tu cherches quelqu'un qui te ressemble. Pense aussi à ce qui serait différent."]];
 const passe=()=>{
   GAGS.stop();tais();const Q=mesQ(),R=[];let i=0;$('lache').hidden=true;$('said').textContent='';$('moi').hidden=false;haut();
-  const suite=v=>{const k=Q[i][0];if(v!==null)R.push([k,v]);if(v===0){GAGS.mine('rire');bulle('a',NON[k],3800)}else{$('egg').hidden=true;if(v)GAGS.mine('amour')}i++;i<Q.length?pose():bilanFin(1)};
+  const suite=v=>{const k=Q[i][0];if(v!==null)R.push([k,v]);if(v===0){GAGS.mine('rire');bulle('a',k=='pay'&&PAY[S.pay]==1?"Tu demandes un travail. Toi, t'es plutôt dans la supervision.":NON[k],3800)}else{$('egg').hidden=true;if(v)GAGS.mine('amour')}i++;i<Q.length?pose():bilanFin(1)};
   const pose=()=>{const libre=['tint','hair'].includes(Q[i][0]);$('moin').textContent=`Ton propre test, ${i+1} sur ${Q.length}`;$('moiq').textContent=Q[i][1].replace(/ \?/g,'\u00a0?');$('moib').innerHTML='<button>Oui</button><button>Non</button>'+(libre?'<button>Ça ne me concerne pas</button>':'')+'<button id="stop" class="nu">Arrêter le test</button>';[...$('moib').children].forEach((o,n)=>o.onclick=o.id?()=>{$('moi').hidden=true;tais()}:()=>suite([1,0,null][n]));$('moiq').focus({preventScroll:true})};
   const bilanFin=debut=>{
     const sur=R.length,oui=R.filter(q=>q[1]).length;if(!sur){$('moin').textContent='Ton propre test';$('moiq').textContent='Rien ne te concerne. Pratique.';$('moib').innerHTML='';return}
@@ -555,7 +558,7 @@ const result=()=>{
 const deals=()=>{
   const now=calc(S).n,o=[];
   if(S.h0>HMIN)o.push(['size',`Accepter ${Math.min(5,S.h0-HMIN)} cm de moins`,{h0:Math.max(HMIN,S.h0-5)},"Quelques centimètres, et regarde tout ce monde qui revient."]);
-  if(S.pay>1)o.push(['pay',`Descendre à ${nf(PAY[S.pay-1])} € par mois`,{pay:S.pay-1},"Tu vois, même en amour, ça se négocie."]);
+  if(S.pay>1)o.push(['pay',PAY[S.pay-1]==1?'Demander juste un travail, sans salaire minimum':`Descendre à ${nf(PAY[S.pay-1])} € par mois`,{pay:S.pay-1},"Tu vois, même en amour, ça se négocie."]);
   if(S.a1<59||S.a0>18)o.push(['age','Élargir de 3 ans',{a0:Math.max(18,S.a0-3),a1:Math.min(59,S.a1+3)},"Trois ans de plus. T'as grandi. Un peu."]);
   const L={solo:'Oublier le célibat',kid:'Oublier les enfants',body:'Oublier la silhouette',eye:'Oublier la couleur des yeux',tint:'Oublier la couleur des cheveux',hair:'Oublier la calvitie',sport:'Oublier le sport',dip:'Oublier le diplôme',nest:'Accepter ses parents dans le salon',smoke:'Oublier la clope',drink:"Oublier l'alcool",ink:'Oublier les tatouages',typ:'Oublier le type',rel:'Oublier la religion',astro:'Oublier les astres'};
   for(const k in L)if(used(k))o.push([k,L[k],OFF[k],["Tu vois, quand tu veux.","Un caprice de moins. Il en reste.","Ça fait mal, hein ?"][k.length%3]]);
@@ -646,6 +649,12 @@ const chips=(k,names)=>{
   const bs=[...$('body').querySelectorAll('button')];
   bs.forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i<0){S[k]=[];return step(1)}S[k]=S[k].includes(i)?S[k].filter(x=>x!=i):[...S[k],i].sort((a,b)=>a-b);bs.forEach(o=>o.setAttribute('aria-pressed',S[k].includes(+o.dataset.i)));live()});
 };
+const astres=()=>{
+  const N=SIGNS.length,non=new Set(S.astro.length?SIGNS.map((n,i)=>i).filter(i=>!S.astro.includes(i)):[]);
+  $('body').innerHTML='<div class="opts refus">'+SIGNS.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('')+'<button data-i="-1">Je m\'en fous</button></div><p id="gard" role="status"></p>';
+  const bs=[...$('body').querySelectorAll('button')],dit=t=>{bs.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i<0?S.seen.includes('astro')&&!non.size:non.has(+b.dataset.i)));$('gard').textContent=t||(non.size?`${non.size} refusé${non.size>1?'s':''}, ${N-non.size} gardé${N-non.size>1?'s':''}.`:'Pour l\'instant, tu gardes les douze.')};
+  bs.forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i<0){S.astro=[];return step(1)}if(!non.has(i)&&non.size==N-1)return dit('Il faut en garder au moins un. Sinon, on ferme.');non.has(i)?non.delete(i):non.add(i);S.astro=non.size?SIGNS.map((n,j)=>j).filter(j=>!non.has(j)):[];dit();live()});dit();
+};
 const pick=k=>{
   const o=PICKS[k].map((n,i)=>[n,i]);if(k!='sex')o.push(o.shift());
   $('body').innerHTML='<div class="pick">'+o.map(([n,i])=>`<button data-i="${i}" aria-pressed="${S.seen.includes(k)&&S[k]===i}"><span>${n}${PREC[k]?.[i]?`<small>${PREC[k][i]}</small>`:''}</span></button>`).join('')+'</div>';
@@ -675,6 +684,7 @@ const draw=()=>{
     else if(k=='age')dual(18,59,'a0','a1','Âge minimum','Âge maximum');
     else if(k=='size')dual(HMIN,HMAX,'h0','h1','Taille minimum en centimètres','Taille maximum en centimètres');
     else if(k=='pay'){$('body').innerHTML=`<div class="val" id="v"></div><div class="one"><input type="range" id="r0" min="0" max="${PAY.length-1}" value="${S.pay}" aria-label="Salaire net minimum"></div>`;$('r0').oninput=e=>{S.pay=+e.target.value;e.target.setAttribute('aria-valuetext',payTxt());live()}}
+    else if(k=='astro')astres();
     else chips(k,k=='body'?BODY:k=='eye'?EYES:k=='tint'?TINTS:k=='typ'?TYPE.map(o=>g(o[0])+(o[1]?` <small>${o[1]}</small>`:'')):k=='rel'?REL.map((n,i)=>n+['','',' <small>protestant, orthodoxe…</small>','',' <small>juif, bouddhiste…</small>'][i]):SIGNS);
   }
   live();
