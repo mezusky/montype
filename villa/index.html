@@ -22,6 +22,16 @@ button{font:700 17px/1.25 Gabarito,system-ui,sans-serif;color:var(--ink);backgro
 </style>
 <style id="large">/* Écrans larges (ordinateur, tablette) : les cinq personnages gardent une vraie taille et occupent la largeur, même si la fenêtre est basse */
 @media (min-width:641px){#accueil .affiche{min-height:clamp(330px,46vw,430px)!important}#troupe{display:flex!important;justify-content:center;align-items:flex-end;left:50%!important;right:auto!important;width:min(100%,900px)!important;transform:translateX(-50%);padding:0 2%!important;gap:0!important}#troupe>*{flex:0 0 auto!important;width:clamp(150px,25%,215px)!important;max-width:none!important;margin:0 -2.6%!important}}</style>
+<style>@media (min-width:1200px) and (min-height:600px){
+#accueil:not([hidden]){display:grid;grid-template-columns:minmax(0,1.45fr) minmax(400px,1fr);max-width:min(1700px,calc(100vw - 460px),94vw);gap:0 clamp(28px,3vw,56px);min-height:calc(100vh - 68px);padding-block:32px;align-items:start}
+#accueil .affiche{border-radius:34px;height:calc(100vh - 132px);max-height:1150px;min-height:0!important;position:sticky;top:32px}
+#accueil>:not(.affiche):not(.dgc){max-width:none;margin:0;padding:6px 0 0}
+#accueil h1{font-size:clamp(64px,5vw,104px)!important;padding-top:34px}
+#troupe>*{width:clamp(170px,26%,270px)!important}#troupe{width:100%!important;max-width:none!important}
+.bas h2{font-size:34px!important}.bas p{font-size:18px}
+}
+@media (min-width:2200px) and (min-height:900px){.bas h2{font-size:42px!important}.bas p{font-size:21px}.bas button,.bas a{font-size:21px!important;min-height:62px}}
+@media (max-width:1759px) and (min-width:1200px){#accueil:not([hidden]){max-width:94vw}}</style>
 </head>
 <body>
 <style>
@@ -504,5 +514,18 @@ setTimeout(()=>{for(const n of['piscine','terrasse','regie','cuisine'])try{for(c
 window.VILLA={joue:SA&&epS,save,score,zed,signaux,preuves,profil,etat:()=>({J,H,mode,file:file.length,ep:E.n})};
 }
 </script>
+<style>/*grand*/
+@media (min-width:1200px) and (min-height:600px){
+#accueil:not([hidden]){display:grid;grid-template-columns:minmax(0,1.45fr) minmax(400px,1fr);max-width:min(1700px,calc(100vw - 460px),94vw);gap:0 clamp(28px,3vw,56px);min-height:calc(100vh - 68px);padding-block:32px;align-items:start}
+#accueil .affiche{border-radius:34px;height:calc(100vh - 132px);max-height:1150px;min-height:0!important;position:sticky;top:32px}
+#accueil>:not(.affiche):not(.dgc){max-width:none;margin:0;padding:6px 0 0}
+#accueil h1{font-size:clamp(64px,5vw,104px)!important;padding-top:34px}
+#troupe>*{width:clamp(170px,26%,270px)!important}#troupe{width:100%!important;max-width:none!important}
+.bas h2{font-size:34px!important}.bas p{font-size:18px}
+}
+@media (min-width:2200px) and (min-height:900px){.bas h2{font-size:42px!important}.bas p{font-size:21px}.bas button,.bas a{font-size:21px!important;min-height:62px}}
+@media (max-width:1759px) and (min-width:1200px){#accueil:not([hidden]){max-width:94vw}}
+</style>
+<script>{const q=matchMedia('(min-width:1760px) and (min-height:600px)'),f=()=>{if(!q.matches||f.x)return;f.x=1;const s=document.createElement('script');s.src='../decor-grand.js';s.dataset.n='villa';s.dataset.r='../';document.body.append(s)};q.addEventListener('change',f);f()}</script>
 </body>
 </html>

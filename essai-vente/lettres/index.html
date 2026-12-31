@@ -21,7 +21,12 @@ select{font:inherit;color:inherit;min-height:52px;border-radius:16px;border:2px 
 #fin{padding-top:20px}.frigo{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:26px 14px;margin-top:24px;background:#ffd9c2;border:5px solid #411329;border-radius:30px;padding:24px 10px}.frigo button{background:none;color:#411329;padding:0;display:grid;justify-items:center;align-content:start;gap:8px;font-weight:700;font-size:16px;line-height:1.1}.frigo .cn{width:100%;max-width:96px;height:auto;transition:transform .2s;filter:drop-shadow(0 8px 7px #41132940)}.frigo span{display:none}.frigo button:hover .cn,.frigo button:focus-visible .cn{transform:translateY(-6px) rotate(-5deg)}
 @media (max-width:640px){.frigo{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 10px;padding:20px 12px}}
 .fen{margin:auto;border:0;padding:0;border-radius:30px;width:min(92vw,620px);max-height:92dvh;overflow:auto;color:#411329;background:#fff0e6}.fen::backdrop{background:#2c0b1ccc}.fen .f{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;height:0}.fen .f button{width:48px;height:48px;padding:0;margin:12px;border-radius:50%;background:#411329;color:#fff0e6;font-size:22px;flex:none}.fen .h{display:grid;place-items:center;padding:26px 20px 22px}.fen .h .cn{width:auto;height:min(38dvh,340px);filter:drop-shadow(0 14px 14px #41132950)}.fen .t{padding:22px 24px 26px;text-align:center}.fen .t h2{font-size:clamp(32px,8vw,44px)}.fen .t p{margin:8px auto 0;max-width:36ch}.fen .l{font-weight:700;display:grid;grid-template-columns:auto auto;justify-content:center;gap:6px 26px;margin-top:16px;text-align:left}.fen .rang{justify-content:center;margin-top:20px}.fen .err:empty{display:none}#neuf .h{padding:16px 20px 14px}#neuf .h .cn{height:min(24dvh,220px)}#neuf .t{padding-top:16px}.fen .pt{font-size:17px}
-</style></head><body><script src="onglets.js" data-ici="lettres"></script>
+</style><style>@media (min-width:1200px){
+.in{max-width:min(1400px,90vw)}.q4{grid-template-columns:repeat(4,minmax(0,1fr))}
+#haut img.cer{width:clamp(320px,24vw,460px)}#haut .v{font-size:clamp(22px,1.5vw,27px)}
+.in>p{max-width:66ch}
+}</style>
+</head><body><script src="onglets.js" data-ici="lettres"></script>
 <div id="acc">
 <section id="haut"><div class="in g"><div><h1 class="nom" aria-label="Sodatype"><i>S</i><i>O</i><i>D</i><i>A</i><span>type</span></h1><p class="v">Un test en quatre lettres, qui te donne quatre lettres. Seize goûts. Et toi, c’est quoi, ton soda ?</p><div class="rang"><button class="go" data-go>Remplir ma canette</button></div><p style="margin-top:14px;font-weight:700">20 situations, environ quatre minutes</p></div><img class="cer" src="ico-lettres.webp" alt="" width="320" height="320"></div></section>
 <main><section><div class="in"><h2>Quatre questions, c’est tout</h2><p>INTJ, ENFP, ISTP… T’as sûrement déjà vu quelqu’un se présenter comme ça. Chaque lettre répond à une question. À la fin, t’en as quatre : c’est ton Sodatype.</p><div class="q4" id="q4"></div>
@@ -85,4 +90,12 @@ $('frigo').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b
 $('oubli').onclick=()=>{for(const k of['mt-type','mt-lettres','mt-lettres-r','mt-gouts'])X.set(k,null);X.sync();peins(1)};
 peins();accorde();
 {const c=$('vitc'),cal=matchMedia('(prefers-reduced-motion:reduce)').matches;let t0=performance.now();const b=n=>{const t=(n-t0)/1000,i=Math.floor(t/2.6)%30;if(c.clientWidth){const q=c.getBoundingClientRect();if(q.bottom>0&&q.top<innerHeight)SCENES.scene(c,cal?0:i,cal?1.3:t,!cal&&t%2.6>1.5?2:null,t%2.6-1.5)}if(!cal)requestAnimationFrame(b)};requestAnimationFrame(b);if(cal)document.fonts.ready.then(()=>requestAnimationFrame(b))}
-</script></body></html>
+</script><style>/*grand*/
+@media (min-width:1200px){
+.in{max-width:min(1400px,90vw)}.q4{grid-template-columns:repeat(4,minmax(0,1fr))}
+#haut img.cer{width:clamp(320px,24vw,460px)}#haut .v{font-size:clamp(22px,1.5vw,27px)}
+.in>p{max-width:66ch}
+}
+</style>
+<script>{const q=matchMedia('(min-width:1760px) and (min-height:600px)'),f=()=>{if(!q.matches||f.x)return;f.x=1;const s=document.createElement('script');s.src='../decor-grand.js';s.dataset.n='soda';s.dataset.r='../';document.body.append(s)};q.addEventListener('change',f);f()}</script>
+</body></html>

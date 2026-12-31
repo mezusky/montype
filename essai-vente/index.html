@@ -33,6 +33,32 @@ button.sec{background:var(--opt);box-shadow:inset 0 0 0 1.5px var(--edge)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>@media (min-width:1200px) and (min-height:600px){
+body:not(.verdict){display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);grid-template-rows:auto minmax(0,1fr);min-height:100vh;background:var(--bg)}
+body:not(.verdict)>#onglets{grid-column:1/-1}
+body:not(.verdict)>#haut{height:calc(100vh - 68px);top:0;background:linear-gradient(135deg,var(--g1),var(--g2))}
+html.joue body:not(.verdict)>#haut{height:100vh}
+body:not(.verdict)>#haut>.in{max-width:1240px;height:100%;display:flex;flex-direction:column;justify-content:center;padding-inline:40px}
+body:not(.verdict) #scene{border-radius:30px;overflow:hidden;margin-block:18px 20px}
+body:not(.verdict) #crowd{height:min(48vh,32vw,680px)}
+body:not(.verdict) header h1{font-size:28px}body:not(.verdict) #stepn{font-size:20px}body:not(.verdict) #prog i{height:10px}
+body:not(.verdict)>main{border-radius:0;padding-block:clamp(28px,calc(24vh - 150px),230px) 30px}
+body:not(.verdict)>main>.in{max-width:clamp(640px,36vw,860px);margin:0 auto;padding-inline:48px}
+body:not(.verdict) #quiz h2{font-size:clamp(34px,2.2vw,52px)}body:not(.verdict) #trans{font-size:21px}body:not(.verdict) #help{font-size:19px}
+body:not(.verdict) .pick button,body:not(.verdict) .opts button{font-size:19px;min-height:62px}
+body.verdict #haut .in,body.verdict main>.in{max-width:min(1400px,92vw);padding-inline:0}
+body.verdict #crowd{height:clamp(180px,26vh,320px)}
+body.verdict #res:not([hidden]){display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:0 clamp(40px,5vw,90px);align-items:start}
+#res>*{grid-column:1/-1}#res>#gch{grid-column:1;position:sticky;top:20px}#res>#drt{grid-column:2}#drt>:first-child{margin-top:0}
+#res>#moi,#res>#lache{width:min(100%,760px);margin-inline:auto}
+#card{width:min(100%,460px,calc((100vh - 300px)*.8))}#card.story{max-width:min(100%,340px,calc((100vh - 300px)*.5625))}
+#drt .row p,#drt .enc p{max-width:62ch}
+}
+@media (min-width:2200px) and (min-height:900px){
+body:not(.verdict) main{font-size:20px}body:not(.verdict) .pick button,body:not(.verdict) .opts button,body:not(.verdict) .nav button{font-size:23px;min-height:72px}
+body:not(.verdict) #quiz h2{font-size:58px}body:not(.verdict) #trans{font-size:26px}body:not(.verdict) #help{font-size:22px}body:not(.verdict) header h1{font-size:34px}body:not(.verdict) #stepn{font-size:24px}
+}
+@media (min-width:1200px) and (min-height:600px){#haut>.in{position:relative;z-index:1}body:not(.verdict)>main>.in{position:relative;z-index:1}body:not(.verdict)>#haut>.in,body:not(.verdict)>main>.in{pointer-events:none}body:not(.verdict)>#haut>.in>*,body:not(.verdict)>main>.in>*{pointer-events:auto}#quiz.gele{pointer-events:none!important}}</style>
 </head>
 <body>
 <script src="onglets.js" data-ici="quiz"></script>
@@ -88,6 +114,7 @@ input[type=range]::-moz-range-track{background:none}
 <main><div class="in">
 <p id="hint" hidden>Touche pour continuer</p>
 <section id="quiz">
+<div class="enc" id="reprend" style="margin:0 0 24px" hidden><p id="rept" style="font-size:20px;font-weight:700;line-height:1.3"></p><div id="repb" style="display:grid;gap:10px"></div><p style="margin:14px 0 0">Ou recommence de zéro, juste en dessous.</p></div>
 <p id="defi" hidden></p><p id="trans"></p><h2 id="q" tabindex="-1"></h2><p id="help"></p>
 <div id="body"></div>
 <div class="nav"><button id="back">Retour</button><button id="next" class="go">Suivant</button></div>
@@ -129,13 +156,14 @@ input[type=range]::-moz-range-track{background:none}
 <div id="moi" hidden><p id="moin"></p><h2 id="moiq" tabindex="-1"></h2><div class="pick" id="moib"></div></div>
 <div id="lache" hidden><h2>Tu lâches quoi ?</h2><div id="deal"></div></div>
 <p id="said" role="status"></p>
-<img id="card" alt="" tabindex="-1">
+<div id="gch"><img id="card" alt="" tabindex="-1">
 <div class="form"><div class="seg" role="group" aria-label="Quelle carte" id="quelle"><button data-c="0">Verdict</button><button data-c="2">Addition</button><button data-c="1">Et moi ?</button></div><div class="seg" role="group" aria-label="Format de la carte" id="formats"><button data-f="post">Publication</button><button data-f="story">Story</button></div></div>
 <div class="acts" style="margin-top:12px"><button id="share" class="go">Partager ma carte</button><button id="effort" class="sec">OK, je fais un effort</button></div>
 <div class="acts petit"><button id="save" class="nu">Télécharger la carte</button><label><input type="checkbox" id="cache"> Cacher mes critères</label></div>
 <p id="partage" role="status"></p>
 <p id="garde" style="font-weight:700;margin:10px 0 0"></p>
 <p id="sent" role="status" hidden></p>
+</div><div id="drt">
 <div class="enc" id="encmoi"><h2>Et toi, tu coches tes propres critères ?</h2><p id="testp"></p><button id="test" class="go">Je me teste</button></div>
 <h2>Tout ton dossier</h2>
 <p style="margin:0">Mêmes réponses, même chiffre. Mais un an ou un centimètre de différence, et ça change vite.</p>
@@ -144,6 +172,7 @@ input[type=range]::-moz-range-track{background:none}
 <div class="enc"><h2>Combien de rencards pour trouver quelqu'un qui coche tout ?</h2><p id="dates"></p><small>C'est une moyenne, si tu rencontres des gens de cet âge au hasard. Dans la vraie vie, tu choisis avec qui tu sors, donc ça peut aller bien plus vite.</small></div>
 <div class="enc"><h2>Et ton pote, il est pire que toi ?</h2><p>Envoie-lui ton score. Il joue, et on voit qui est le plus difficile.</p><button id="defier" class="go">Défier un pote</button><p id="defit" role="status"></p></div>
 <div class="enc" id="avis"><h2>Alors, tu t'es marré ?</h2><div class="opts"><button data-v="2" aria-pressed="false">Oui, trop</button><button data-v="1" aria-pressed="false">Un peu</button><button data-v="0" aria-pressed="false">Pas vraiment</button></div><p id="avisr" role="status" style="margin:14px 0 0;font-weight:700"></p></div>
+</div>
 <style>#loin{margin-top:34px}#loin p{margin:0;max-width:60ch}#loin .deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:16px}#loin a{color:var(--ink);text-decoration:none;display:block}#loin img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:22px;margin-bottom:12px}#loin h3{font-size:24px;margin-bottom:4px}#loin span{display:inline-block;margin-top:8px;color:var(--hot);font-weight:700;text-decoration:underline;text-underline-offset:4px}</style>
 <div id="loin"><h2>Et si on parlait de toi ?</h2><p>Ici, t'as dit qui tu cherches. La suite raconte comment tu aimes. C'est gratuit, et tu n'as besoin d'aucun compte.</p><div class="deux"><a id="lv"><img src="suite-villa.webp" alt="" loading="lazy"><h3>Villa Mon type</h3><p>Ton ex saute dans la piscine. Tu fais quoi ? Tes choix dessinent ton portrait.</p><span>Entrer dans la villa</span></a><a id="lc"><img src="suite-ciel.webp" alt="" loading="lazy"><h3>Ta carte du ciel</h3><p>Le vrai ciel de ta naissance, et ce que l'astrologie y lit. À faire seul ou à deux.</p><span>Voir mon ciel</span></a></div></div>
 <div class="acts petit" style="margin-top:22px"><button id="revoir" class="nu">Revoir la fin</button><button id="reset" class="nu">Recommencer</button></div>
@@ -255,7 +284,7 @@ const calc=c=>{
   }
   let t=0,ok=0;
   TYPE.forEach(([,,share,r,ey,ti],i)=>{const tot=r.reduce((x,y)=>x+y);r.forEach((v,j)=>{const x=share*v/tot;t+=x;if((!c.typ.length||c.typ.includes(i))&&(!c.rel.length||c.rel.includes(j)))ok+=x*mix(c.eye,ey)*mix(c.tint,ti)})});
-  let n=sum*ok/t;if(c.astro.length)n*=c.astro.length/12;
+  let n=sum*ok/t;if(c.astro.length)n*=c.astro.length/12;n*=c.f??1;
   if(n<1)n=0;
   return {base,n,p:n/base};
 };
@@ -367,7 +396,7 @@ BON.init(cv);GAGS.init($('gag'));
 const crowd=BON.vise,still=matchMedia('(prefers-reduced-motion:reduce)');
 
 /* Bob et Charline, au premier rang (répliques dans duo.js) */
-const nbCrit=()=>ALL.filter(([k])=>OFF[k]&&used(k)).length;
+const nbCrit=()=>ALL.filter(([k])=>OFF[k]&&used(k)).length+(S.h||0);
 let dernier='';
 let dn=0,dt1=0,dt2=0;
 const bulle=(q,t,ms)=>{
@@ -598,7 +627,21 @@ addEventListener('visibilitychange',()=>document.visibilityState=='hidden'?absen
 /* « Et toi, tu es… » : facultatif, compté à part, sans rien qui dise le sexe recherché */
 const compteQui=cles=>S.qui&&post(cles.map(k=>k.slice(2)).filter(k=>!/hair/.test(k)).map(k=>S.qui+'|'+k)).catch(()=>{});
 /* Le verdict est retenu sur l'appareil, pour « Mon espace ». Seulement le pourcentage et le nombre de critères */
-const retiens=moi=>{setTimeout(()=>{let ok=false;try{ok=!!localStorage.getItem('mt-quiz')}catch(e){}const g=document.getElementById('garde');if(g)g.textContent=ok?'✓ Ton verdict est enregistré dans « Mon espace », sur cet appareil. Tes critères, eux, ne sont gardés nulle part.':''});try{const r=calc(S);localStorage.setItem('mt-quiz',JSON.stringify({t:pct(r.n<1?0:r.p),nb:nbCrit(),...(moi?{moi}:{})}))}catch(e){}};
+/* Ton bilan reste sur cet appareil, pour le revoir ou te tester plus tard. Le type physique et la religion ne sont jamais écrits : on garde seulement leur effet sur le chiffre. Ni l'accord pour les stats, ni ton sexe. */
+const GARDE='mt-criteres',COURS='mt-quiz-encours',VERS=1,relis=k=>{try{const x=JSON.parse(localStorage.getItem(k));return x&&x.v===VERS&&x.k&&['body','eye','tint','typ','rel','astro','seen'].every(a=>Array.isArray(x[a]))?x:null}catch(e){return null}};
+const note=()=>{try{
+  const fini=S.k=='end',x={...S,v:VERS,typ:[],rel:[]},h=['typ','rel'].filter(k=>S[k].length).length;delete x.ok;delete x.qui;x.seen=S.seen.filter(k=>!['ok','qui','typ','rel'].includes(k));
+  if(fini){if(h){const b=calc({...S,typ:[],rel:[]}).n;x.f=(S.f??1)*(b?calc(S).n/b:1);x.h=(S.h||0)+h}localStorage.setItem(GARDE,JSON.stringify(x));localStorage.removeItem(COURS)}
+  else if(!['ok','qui','sex'].includes(S.k)){if(h)x.k='typ';localStorage.setItem(COURS,JSON.stringify(x))}
+}catch(e){}};
+const rends=(k,test)=>{const x=relis(k);if(!x)return;const n=x.k;S={...FRESH(),...x};$('reprend').hidden=true;go(n);if(test&&n=='end'&&mesQ().length)passe()};
+const revient=i=>{
+  const r=$('reprend'),b=relis(GARDE),c=relis(COURS);r.hidden=i!=0||!(b||c);if(r.hidden)return;let q=null;try{q=JSON.parse(localStorage.getItem('mt-quiz'))}catch(e){}
+  $('rept').textContent=c?"T'étais au milieu du quiz.":`Te revoilà. Ton dernier verdict : ${(q?.t||pct(calc({...FRESH(),...b}).p)).replace(/ /g,"\u00a0")}.`;
+  $('repb').innerHTML=(c?'<button class="go" data-c>Reprendre où j\'en étais</button>':'')+(b?`<button class="${c?'sec':'go'}" data-b>Revoir mon bilan</button>${c||q?.moi?'':'<button class="sec" data-t>Et moi, je coche mes critères ?</button>'}`:'');
+  const f=(s,g)=>{const e=$('repb').querySelector(s);if(e)e.onclick=g};f('[data-c]',()=>rends(COURS));f('[data-b]',()=>rends(GARDE));f('[data-t]',()=>rends(GARDE,1));
+};
+const retiens=moi=>{note();setTimeout(()=>{const g=document.getElementById('garde');if(g)g.textContent=relis(GARDE)?'✓ Ton bilan est gardé sur cet appareil. Tu peux revenir quand tu veux.'+(S.h||S.typ.length||S.rel.length?' Pour le type physique et la religion, on garde seulement leur effet sur ton chiffre, pas ta réponse.':''):''});try{const r=calc(S),t=pct(r.n<1?0:r.p),nb=nbCrit(),av=JSON.parse(localStorage.getItem('mt-quiz'));moi=moi||(av&&av.t==t&&av.nb==nb?av.moi:null);localStorage.setItem('mt-quiz',JSON.stringify({t,nb,...(moi?{moi}:{})}))}catch(e){}};
 const count=()=>{retiens();
   if(!ON||!S.ok||given)return;given=true;
   const cles=statKeys(); // les critères du verdict, avant tout « effort »
@@ -662,7 +705,7 @@ const pick=k=>{
 };
 const draw=()=>{
   const L=steps(),i=L.findIndex(x=>x[0]==S.k),end=i<0;
-  $('quiz').hidden=end;$('res').hidden=!end;ONGLETS.joue(!end&&i>0);
+  $('quiz').hidden=end;$('res').hidden=!end;revient(i);ONGLETS.joue(!end&&i>0);
   const ch=end?5:L[i][3],inC=L.filter(x=>x[3]==ch);
   $('stepn').textContent=end?'Verdict':`${ch+1}/5 · ${CHAP[ch][0]}`;
   [...$('prog').children].forEach((b,j)=>b.style.setProperty('--p',(j<ch?100:j>ch?0:(inC.indexOf(L[i])+1)/inC.length*100)+'%'));
@@ -689,7 +732,7 @@ const draw=()=>{
   }
   live();
 };
-const go=(k,garde)=>{S.k=k;if(!garde){tais();GAGS.stop()}document.body.classList.toggle('verdict',k=='end');if(k=='end'){S.J=Math.floor(Math.random()*840);S.eff=0;tout=false;$('defit').textContent='';$('lache').hidden=true;$('moi').hidden=true;bilan=null;surMoi=false;$('said').textContent='';$('partage').textContent=''}draw();if(k=='end')fin();scrollTo(0,0);$(k=='end'?'card':'q').focus({preventScroll:true})};
+const go=(k,garde)=>{S.k=k;if(!garde){tais();GAGS.stop()}document.body.classList.toggle('verdict',k=='end');if(k=='end'){S.J=Math.floor(Math.random()*840);S.eff=0;tout=false;$('defit').textContent='';$('lache').hidden=true;$('moi').hidden=true;bilan=null;surMoi=false;$('said').textContent='';$('partage').textContent=''}draw();if(k=='end')fin();else note();scrollTo(0,0);$(k=='end'?'card':'q').focus({preventScroll:true})};
 const NB={body:BODY.length,eye:EYES.length,tint:TINTS.length,typ:TYPE.length,rel:REL.length,astro:SIGNS.length};
 const step=d=>{
   if(passe1)return;const L=steps(),i=L.findIndex(x=>x[0]==S.k),q=S.k;
@@ -734,9 +777,38 @@ addEventListener('hashchange',()=>{defi=lireDefi();draw()});
 tire();
 const start=d=>{if(d?.S?.k)S={...FRESH(),...d.S};if(S.k=='ori')S.k='typ';draw()};
 window.claude?.hot?.snapshot(()=>({S}));
-start(window.claude?.hot?.data);/* on affiche tout de suite, puis on restaure s'il y a quelque chose */
+start(window.claude?.hot?.data);if(/^#(bilan|test)$/.test(location.hash)&&relis(GARDE)){const t=location.hash=='#test';history.replaceState(null,'',location.pathname);rends(GARDE,t)}/* on affiche tout de suite, puis on restaure s'il y a quelque chose */
 window.claude?.hot?.ready?.(d=>{if(d?.S?.k)start(d)});
 }
 </script>
+<style>/*grand*/
+@media (min-width:1200px) and (min-height:600px){
+body:not(.verdict){display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);grid-template-rows:auto minmax(0,1fr);min-height:100vh;background:var(--bg)}
+body:not(.verdict)>#onglets{grid-column:1/-1}
+body:not(.verdict)>#haut{height:calc(100vh - 68px);top:0;background:linear-gradient(135deg,var(--g1),var(--g2))}
+html.joue body:not(.verdict)>#haut{height:100vh}
+body:not(.verdict)>#haut>.in{max-width:1240px;height:100%;display:flex;flex-direction:column;justify-content:center;padding-inline:40px}
+body:not(.verdict) #scene{border-radius:30px;overflow:hidden;margin-block:18px 20px}
+body:not(.verdict) #crowd{height:min(48vh,32vw,680px)}
+body:not(.verdict) header h1{font-size:28px}body:not(.verdict) #stepn{font-size:20px}body:not(.verdict) #prog i{height:10px}
+body:not(.verdict)>main{border-radius:0;padding-block:clamp(28px,calc(24vh - 150px),230px) 30px}
+body:not(.verdict)>main>.in{max-width:clamp(640px,36vw,860px);margin:0 auto;padding-inline:48px}
+body:not(.verdict) #quiz h2{font-size:clamp(34px,2.2vw,52px)}body:not(.verdict) #trans{font-size:21px}body:not(.verdict) #help{font-size:19px}
+body:not(.verdict) .pick button,body:not(.verdict) .opts button{font-size:19px;min-height:62px}
+body.verdict #haut .in,body.verdict main>.in{max-width:min(1400px,92vw);padding-inline:0}
+body.verdict #crowd{height:clamp(180px,26vh,320px)}
+body.verdict #res:not([hidden]){display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:0 clamp(40px,5vw,90px);align-items:start}
+#res>*{grid-column:1/-1}#res>#gch{grid-column:1;position:sticky;top:20px}#res>#drt{grid-column:2}#drt>:first-child{margin-top:0}
+#res>#moi,#res>#lache{width:min(100%,760px);margin-inline:auto}
+#card{width:min(100%,460px,calc((100vh - 300px)*.8))}#card.story{max-width:min(100%,340px,calc((100vh - 300px)*.5625))}
+#drt .row p,#drt .enc p{max-width:62ch}
+}
+@media (min-width:2200px) and (min-height:900px){
+body:not(.verdict) main{font-size:20px}body:not(.verdict) .pick button,body:not(.verdict) .opts button,body:not(.verdict) .nav button{font-size:23px;min-height:72px}
+body:not(.verdict) #quiz h2{font-size:58px}body:not(.verdict) #trans{font-size:26px}body:not(.verdict) #help{font-size:22px}body:not(.verdict) header h1{font-size:34px}body:not(.verdict) #stepn{font-size:24px}
+}
+@media (min-width:1200px) and (min-height:600px){#haut>.in{position:relative;z-index:1}body:not(.verdict)>main>.in{position:relative;z-index:1}body:not(.verdict)>#haut>.in,body:not(.verdict)>main>.in{pointer-events:none}body:not(.verdict)>#haut>.in>*,body:not(.verdict)>main>.in>*{pointer-events:auto}#quiz.gele{pointer-events:none!important}}
+</style>
+<script>{const q=matchMedia('(min-width:1500px) and (min-height:600px)'),f=()=>{if(!q.matches||f.x)return;f.x=1;const s=document.createElement('script');s.src='decor-grand.js';s.dataset.n='quiz';s.dataset.r='';document.body.append(s)};q.addEventListener('change',f);f()}</script>
 </body>
 </html>
