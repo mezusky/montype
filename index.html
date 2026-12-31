@@ -34,31 +34,13 @@ button.sec{background:var(--opt);box-shadow:inset 0 0 0 1.5px var(--edge)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>@media (min-width:1200px) and (min-height:600px){
-body:not(.verdict){display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);grid-template-rows:auto minmax(0,1fr);min-height:100vh;background:var(--bg)}
-body:not(.verdict)>#onglets{grid-column:1/-1}
-body:not(.verdict)>#haut{height:calc(100vh - 68px);top:0;background:linear-gradient(135deg,var(--g1),var(--g2))}
-html.joue body:not(.verdict)>#haut{height:100vh}
-body:not(.verdict)>#haut>.in{max-width:1240px;height:100%;display:flex;flex-direction:column;justify-content:center;padding-inline:40px}
-body:not(.verdict) #scene{border-radius:30px;overflow:hidden;margin-block:18px 20px}
-body:not(.verdict) #crowd{height:min(48vh,32vw,680px)}
-body:not(.verdict) header h1{font-size:28px}body:not(.verdict) #stepn{font-size:20px}body:not(.verdict) #prog i{height:10px}
-body:not(.verdict)>main{border-radius:0;padding-block:clamp(28px,calc(24vh - 150px),230px) 30px}
-body:not(.verdict)>main>.in{max-width:clamp(640px,36vw,860px);margin:0 auto;padding-inline:48px}
-body:not(.verdict) #quiz h2{font-size:clamp(34px,2.2vw,52px)}body:not(.verdict) #trans{font-size:21px}body:not(.verdict) #help{font-size:19px}
-body:not(.verdict) .pick button,body:not(.verdict) .opts button{font-size:19px;min-height:62px}
-body.verdict #haut .in,body.verdict main>.in{max-width:min(1400px,92vw);padding-inline:0}
-body.verdict #crowd{height:clamp(180px,26vh,320px)}
+body.verdict main>.in{max-width:min(1400px,92vw);padding-inline:0}
 body.verdict #res:not([hidden]){display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:0 clamp(40px,5vw,90px);align-items:start}
 #res>*{grid-column:1/-1}#res>#gch{grid-column:1;position:sticky;top:20px}#res>#drt{grid-column:2}#drt>:first-child{margin-top:0}
 #res>#moi,#res>#lache{width:min(100%,760px);margin-inline:auto}
 #card{width:min(100%,460px,calc((100vh - 300px)*.8))}#card.story{max-width:min(100%,340px,calc((100vh - 300px)*.5625))}
 #drt .row p,#drt .enc p{max-width:62ch}
-}
-@media (min-width:2200px) and (min-height:900px){
-body:not(.verdict) main{font-size:20px}body:not(.verdict) .pick button,body:not(.verdict) .opts button,body:not(.verdict) .nav button{font-size:23px;min-height:72px}
-body:not(.verdict) #quiz h2{font-size:58px}body:not(.verdict) #trans{font-size:26px}body:not(.verdict) #help{font-size:22px}body:not(.verdict) header h1{font-size:34px}body:not(.verdict) #stepn{font-size:24px}
-}
-@media (min-width:1200px) and (min-height:600px){#haut>.in{position:relative;z-index:1}body:not(.verdict)>main>.in{position:relative;z-index:1}body:not(.verdict)>#haut>.in,body:not(.verdict)>main>.in{pointer-events:none}body:not(.verdict)>#haut>.in>*,body:not(.verdict)>main>.in>*{pointer-events:auto}#quiz.gele{pointer-events:none!important}}</style>
+}</style>
 </head>
 <body>
 <script src="onglets.js" data-ici="quiz"></script>
@@ -783,32 +765,14 @@ window.claude?.hot?.ready?.(d=>{if(d?.S?.k)start(d)});
 </script>
 <style>/*grand*/
 @media (min-width:1200px) and (min-height:600px){
-body:not(.verdict){display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);grid-template-rows:auto minmax(0,1fr);min-height:100vh;background:var(--bg)}
-body:not(.verdict)>#onglets{grid-column:1/-1}
-body:not(.verdict)>#haut{height:calc(100vh - 68px);top:0;background:linear-gradient(135deg,var(--g1),var(--g2))}
-html.joue body:not(.verdict)>#haut{height:100vh}
-body:not(.verdict)>#haut>.in{max-width:1240px;height:100%;display:flex;flex-direction:column;justify-content:center;padding-inline:40px}
-body:not(.verdict) #scene{border-radius:30px;overflow:hidden;margin-block:18px 20px}
-body:not(.verdict) #crowd{height:min(48vh,32vw,680px)}
-body:not(.verdict) header h1{font-size:28px}body:not(.verdict) #stepn{font-size:20px}body:not(.verdict) #prog i{height:10px}
-body:not(.verdict)>main{border-radius:0;padding-block:clamp(28px,calc(24vh - 150px),230px) 30px}
-body:not(.verdict)>main>.in{max-width:clamp(640px,36vw,860px);margin:0 auto;padding-inline:48px}
-body:not(.verdict) #quiz h2{font-size:clamp(34px,2.2vw,52px)}body:not(.verdict) #trans{font-size:21px}body:not(.verdict) #help{font-size:19px}
-body:not(.verdict) .pick button,body:not(.verdict) .opts button{font-size:19px;min-height:62px}
-body.verdict #haut .in,body.verdict main>.in{max-width:min(1400px,92vw);padding-inline:0}
-body.verdict #crowd{height:clamp(180px,26vh,320px)}
+body.verdict main>.in{max-width:min(1400px,92vw);padding-inline:0}
 body.verdict #res:not([hidden]){display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:0 clamp(40px,5vw,90px);align-items:start}
 #res>*{grid-column:1/-1}#res>#gch{grid-column:1;position:sticky;top:20px}#res>#drt{grid-column:2}#drt>:first-child{margin-top:0}
 #res>#moi,#res>#lache{width:min(100%,760px);margin-inline:auto}
 #card{width:min(100%,460px,calc((100vh - 300px)*.8))}#card.story{max-width:min(100%,340px,calc((100vh - 300px)*.5625))}
 #drt .row p,#drt .enc p{max-width:62ch}
 }
-@media (min-width:2200px) and (min-height:900px){
-body:not(.verdict) main{font-size:20px}body:not(.verdict) .pick button,body:not(.verdict) .opts button,body:not(.verdict) .nav button{font-size:23px;min-height:72px}
-body:not(.verdict) #quiz h2{font-size:58px}body:not(.verdict) #trans{font-size:26px}body:not(.verdict) #help{font-size:22px}body:not(.verdict) header h1{font-size:34px}body:not(.verdict) #stepn{font-size:24px}
-}
-@media (min-width:1200px) and (min-height:600px){#haut>.in{position:relative;z-index:1}body:not(.verdict)>main>.in{position:relative;z-index:1}body:not(.verdict)>#haut>.in,body:not(.verdict)>main>.in{pointer-events:none}body:not(.verdict)>#haut>.in>*,body:not(.verdict)>main>.in>*{pointer-events:auto}#quiz.gele{pointer-events:none!important}}
 </style>
-<script>{const q=matchMedia('(min-width:1500px) and (min-height:600px)'),f=()=>{if(!q.matches||f.x)return;f.x=1;const s=document.createElement('script');s.src='decor-grand.js';s.dataset.n='quiz';s.dataset.r='';document.body.append(s)};q.addEventListener('change',f);f()}</script>
+<script>{const q=matchMedia('(min-width:1200px) and (min-height:600px)'),f=()=>{if(!q.matches||f.x)return;f.x=1;const s=document.createElement('script');s.src='decor-grand.js';s.dataset.n='quiz';s.dataset.r='';document.body.append(s)};q.addEventListener('change',f);f()}</script>
 </body>
 </html>
