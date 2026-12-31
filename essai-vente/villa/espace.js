@@ -20,5 +20,7 @@ const entre=async(nom,mdp)=>{const t=await tire(nom,mdp),r=await api('/compte/en
 const anonyme=(ep,pris)=>{if(get('mt-stats')!='oui')return;const F=get('mt-envoye')||[];if(F.includes(ep))return;set('mt-envoye',[...F,ep]);api('/reponses',{ep,pris})};
 /* Demande au serveur ce que cet espace a acheté, et garde le ticket sur l'appareil. Répond vrai si quelque chose a changé. */
 const acces=async()=>{const c=get('mt-code');if(!c)return false;const r=await api('/achat/ouvre',{code:c});if(!r.ok||!Array.isArray(r.d))return false;if(r.num)set('mt-num',r.num);const av=(get('mt-acces')?.d||[]).join(),n=r.d.length?{d:r.d,j:r.j,fin:r.fin,c:c.slice(-4)}:null;set('mt-acces',n);return av!=(n?.d||[]).join()};
+/* Une canette regardée sans faire le test n'est pas un résultat : on oublie celles enregistrées avant */
+if(get('mt-type')&&!get('mt-lettres')&&!get('mt-lettres-r'))set('mt-type',null);
 return {acces,get,set,api,paquet,sync,anonyme,nomme,entre,nomPropre,nomOK,essai:!URL_S};
 })();
