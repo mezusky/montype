@@ -34,6 +34,7 @@ button.sec{background:var(--opt);box-shadow:inset 0 0 0 1.5px var(--edge)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>@media (min-width:1200px) and (min-height:600px){
+#haut>.in{position:relative;z-index:1}
 body.verdict main>.in{max-width:min(1400px,92vw);padding-inline:0}
 body.verdict #res:not([hidden]){display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:0 clamp(40px,5vw,90px);align-items:start}
 #res>*{grid-column:1/-1}#res>#gch{grid-column:1;position:sticky;top:20px}#res>#drt{grid-column:2}#drt>:first-child{margin-top:0}
@@ -765,6 +766,7 @@ window.claude?.hot?.ready?.(d=>{if(d?.S?.k)start(d)});
 </script>
 <style>/*grand*/
 @media (min-width:1200px) and (min-height:600px){
+#haut>.in{position:relative;z-index:1}
 body.verdict main>.in{max-width:min(1400px,92vw);padding-inline:0}
 body.verdict #res:not([hidden]){display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:0 clamp(40px,5vw,90px);align-items:start}
 #res>*{grid-column:1/-1}#res>#gch{grid-column:1;position:sticky;top:20px}#res>#drt{grid-column:2}#drt>:first-child{margin-top:0}
