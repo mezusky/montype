@@ -22,9 +22,15 @@ window.PRIX={villa:14.99,ciel:12.99,lettres:9.99,integrale:29.99,abo:4.99,an:39.
   /* ouvert : false tant que la vente n'est pas ouverte. Les prix et les extraits sont visibles, mais personne ne peut commander. */
   ouvert:true,
   /* arret : modules retirés de la vente, par exemple ['ciel','abo']. L'intégrale contient le ciel, donc elle s'arrête avec lui. À couper aussi côté serveur (COUPE). */
-  arret:[],vend(k){return !this.arret.includes(k)&&!(k=='integrale'&&this.arret.some(x=>x!='abo'))},
+  arret:[],vend(k){const R=this.arret,mo=x=>x!='abo'&&x!='cadeau'&&x!='duo';return this[k]!=null&&!R.includes(k)&&!(['integrale','cadeau','duo'].includes(k)&&R.some(mo))&&!(k=='ciel'&&R.some(x=>x=='planetes'||x=='animaux'))&&!((k=='planetes'||k=='animaux')&&R.includes('ciel'))},
+  /* tout : montrer dès maintenant ce qui sort en février. Seulement sur les versions d'essai. */
+  tout:true,
   avis:'Pour s’amuser et réfléchir. Ce n’est ni un avis de psy, ni une prédiction.',
   /* paie : adresse de la page d'achat. null tant que la vente n'est pas ouverte. */
+  /* Ce qui reste à payer pour l'autre moitié du ciel, quand on en a déjà une */
+  moitie(k){const d=window.PAYE?.d||[];return this.animaux&&(k=='ciel'&&d.includes('animaux')&&!d.includes('planetes')?['Les planètes',this.ciel-this.animaux]:k=='animaux'&&d.includes('planetes')&&!d.includes('animaux')?['Les animaux',this.ciel-this.planetes]:null)},
   t(k){const p=this[k];return p==null?'':String(p.toFixed(2)).replace('.',',')+'\u00a0€'+(k=='abo'?'\u00a0par\u00a0mois':'')},
   svg:'<svg viewBox="0 0 24 24" width="1.05em" height="1.05em" aria-hidden="true" style="vertical-align:-.15em;margin-right:.35em"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="4" y="10.5" width="16" height="11" rx="3" fill="currentColor"/></svg>',
-  cad(k){const p=this.t(k);return `<span class="cad" style="display:inline-block;background:#411329;color:#fff0e6;border-radius:999px;padding:5px 14px;font-size:16px;font-weight:700;white-space:nowrap">${this.svg}Verrouillé${p?' · '+p:''}</span>`}};
+  cad(k){const mi=this.moitie(k),p=mi?mi[1].toFixed(2).replace('.',',')+'\u00a0€':this.t(k);return `<span class="cad" style="display:inline-block;background:#411329;color:#fff0e6;border-radius:999px;padding:5px 14px;font-size:16px;font-weight:700;white-space:nowrap">${this.svg}${mi?mi[0]:{villa:'Épisodes 3 à 6',ciel:'Ciel complet',planetes:'Les planètes',animaux:'Les animaux',lettres:'Bilan complet',integrale:'L’intégrale',abo:'Abonnement'}[k]||'Version complète'}${p?' · '+p:''}</span>`}};
+/* Le 6 février 2027 : les animaux, le ciel en deux parties et l'intégrale à deux. Le 1er février : le cadeau. Mêmes dates côté serveur (paiement.js). */
+{const j=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris'}).format(new Date());if(PRIX.tout||j>='2027-02-06')Object.assign(PRIX,{ciel:16.99,planetes:12.99,animaux:7.99,duo:49.99});if(PRIX.tout||j>='2027-02-01')PRIX.cadeau=29.99}

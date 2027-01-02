@@ -7,7 +7,7 @@
   const lit = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, met = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   let a = lit('mt-acces'); const code = lit('mt-code');
   if (!a || !code || a.c !== code.slice(-4)) return;
-  const veut = (d) => m === 'espace' ? d.length : m === 'ciel' ? d.includes('ciel') || d.includes('abo') : d.includes(m);
+  const veut = (d) => m === 'espace' ? d.length : m === 'ciel' ? ['ciel', 'planetes', 'animaux', 'abo'].some((k) => d.includes(k)) : d.includes(m);
   if (!Array.isArray(a.d) || !veut(a.d)) return;
   try { if (sessionStorage.getItem('mt-gratuit')) { sessionStorage.removeItem('mt-gratuit'); return; } } catch {}
   document.write('<plaintext style="display:none">');
@@ -23,11 +23,17 @@
     throw r.erreur || 'non';
   };
   const colle = (t) => '<script>' + t.replace(/<\/script/gi, '<\\/script') + '<\/script>';
+  const met2 = (s, re, f) => { if (!re.test(s)) throw 'page'; return s.replace(re, f); };
   const page = async () => {
-    if (m === 'ciel') return prend('ciel/' + ['ciel', 'abo'].filter((k) => a.d.includes(k)).join('-') + '.txt');
-    const [h, ...L] = await Promise.all([fetch(location.pathname, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw r.status; return r.text(); }),
+    const publique = () => fetch(location.pathname, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw r.status; return r.text(); });
+    if (m === 'ciel') {
+      // Les planètes et l'abonnement sont des pages entières. Les animaux sont un texte en plus, glissé dans la page.
+      const f = [(a.d.includes('planetes') || a.d.includes('ciel')) && 'ciel', a.d.includes('abo') && 'abo'].filter(Boolean).join('-');
+      const [s, an] = await Promise.all([f ? prend('ciel/' + f + '.txt') : publique(), a.d.includes('animaux') ? prend('ciel/animaux.js') : '']);
+      return an ? met2(s, /<script src="chinois\.js"><\/script>/, (x) => colle(an) + x) : s;
+    }
+    const [h, ...L] = await Promise.all([publique(),
       ...(m === 'villa' ? [prend('villa/saison.js'), prend('villa/voix.js')] : m === 'lettres' ? [prend('lettres/lettres.js'), prend('lettres/metiers.js').catch(() => '')] : [a.d.includes('lettres') ? prend('lettres/lettres.js') : '', a.d.includes('bilan') ? prend('espace/bilan.js') : ''])]);
-    const met2 = (s, re, f) => { if (!re.test(s)) throw 'page'; return s.replace(re, f); };
     if (m === 'villa') return met2(met2(h, /<script src="debut3\.js"><\/script>/, () => ''), /<script src="voix\.js"><\/script>/, (x) => colle(L[0]) + x + colle(L[1]));
     const s = L[0] ? met2(h, /<script src="[^"]*lettres\.js"><\/script>/, () => colle(L[0])) : h;
     if (m === 'lettres' && L[1]) return met2(s, /<script src="metiers\.js"><\/script>/, () => colle(L[1]));
